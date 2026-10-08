@@ -19,6 +19,11 @@ const baseSeo = {
 const pageSeo = {
   pt: {
     home: baseSeo.pt,
+    web: {
+      title: 'Sites & Experiências Web | Paloma Albieri',
+      description: 'Sites institucionais, landing pages, portfólios, agendamento e sites PT/JP. Conheça entregas, etapas e responsabilidades e comece pela triagem gratuita.',
+      ogLocale: baseSeo.pt.ogLocale
+    },
     servicos: {
       title: 'Serviços digitais | Presença e estrutura | Paloma Albieri',
       description:
@@ -58,6 +63,11 @@ const pageSeo = {
   },
   jp: {
     home: baseSeo.jp,
+    web: {
+      title: 'Webサイト・Web体験 | パロマ・アルビエリ',
+      description: '企業サイト、ランディングページ、実績紹介、予約、多言語サイト。提供内容と制作の流れを確認し、無料の初回相談から始められます。',
+      ogLocale: baseSeo.jp.ogLocale
+    },
     servicos: {
       title: 'デジタルサービス | Web・自動化・システム | パロマ・アルビエリ',
       description:
@@ -99,8 +109,10 @@ const pageSeo = {
 
 export function buildMetadata(lang: Locale, path = ''): Metadata {
   const base = process.env.SITE_URL ?? 'https://palomaalbieri.com';
-  const pageKey = path.replace(/^\/+/, '').split('/')[0] || 'home';
+  const route = path.replace(/^\/+/, '');
+  const pageKey = route === 'servicos/sites-experiencias-web' ? 'web' : route.split('/')[0] || 'home';
   const current =
+    pageKey === 'web' ||
     pageKey === 'servicos' ||
     pageKey === 'presenca' ||
     pageKey === 'estrutura' ||

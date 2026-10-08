@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/jp',
     '/pt/servicos',
     '/jp/servicos',
+    '/pt/servicos/sites-experiencias-web',
+    '/jp/servicos/sites-experiencias-web',
     '/pt/presenca',
     '/jp/presenca',
     '/pt/estrutura',

@@ -1,10 +1,11 @@
 {
   "analytics": {
-    "title": "Preferências de medição",
-    "description": "Com sua autorização, usamos Google Analytics para medir visitas e ações de contato. Os campos do formulário não são enviados ao Analytics. Você pode recusar e continuar usando o site normalmente.",
-    "accept": "Permitir medição",
-    "reject": "Recusar",
-    "preferences": "Preferências de medição"
+    "title": "Cookies e privacidade",
+    "description": "Usamos armazenamento necessário para lembrar suas preferências e a origem do contato. Com sua autorização, usamos também cookies do Google Analytics para analisar visitas e ações de contato. Nomes, e-mails e respostas do formulário não são enviados ao Analytics. Você pode usar o site com somente os necessários e mudar sua escolha no rodapé.",
+    "accept": "Aceitar cookies de análise",
+    "reject": "Somente necessários",
+    "preferences": "Preferências de cookies",
+    "close": "Fechar sem alterar preferências"
   },
   "marker": {
     "top_left": "PALOMA ALBIERI · BRASIL ⇄ JAPÃO",

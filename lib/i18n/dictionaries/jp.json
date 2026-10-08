@@ -1,10 +1,11 @@
 {
   "analytics": {
-    "title": "アクセス解析の設定",
-    "description": "同意いただいた場合、Google Analyticsで訪問と問い合わせに関する操作を測定します。フォームの入力内容はAnalyticsに送信しません。同意しなくてもサイトをご利用いただけます。",
-    "accept": "測定に同意する",
-    "reject": "同意しない",
-    "preferences": "アクセス解析の設定"
+    "title": "Cookieとプライバシー",
+    "description": "設定と問い合わせの流入元を記録するために必要な保存機能を使います。同意いただいた場合、Google AnalyticsのCookieで訪問と問い合わせに関する操作を分析します。お名前、メールアドレス、フォームの回答はAnalyticsに送信しません。必要なものだけでもサイトをご利用いただけます。設定はフッターから変更できます。",
+    "accept": "分析用Cookieを許可する",
+    "reject": "必要なもののみ",
+    "preferences": "Cookieの設定",
+    "close": "設定を変更せず閉じる"
   },
   "marker": {
     "top_left": "パロマ・アルビエリ · BRASIL ⇄ JAPAN",

@@ -46,6 +46,11 @@ export function TrackPage({ lang, trackKey }: { lang: Locale; trackKey: TrackKey
                 <ScrollReveal key={service} delay="short">
                   <div className="border border-line bg-paper-2 p-5">
                     <p className="font-display text-3xl font-semibold leading-none">{service}</p>
+                    {(service === 'Sites & Experiencias Web' || service === 'Webサイト・Web体験') && (
+                      <a href={`/${lang}/servicos/sites-experiencias-web`} className="mt-4 inline-block text-sm underline underline-offset-4">
+                        {lang === 'pt' ? 'Conhecer o serviço' : 'サービスの詳細を見る'}
+                      </a>
+                    )}
                   </div>
                 </ScrollReveal>
               ))}

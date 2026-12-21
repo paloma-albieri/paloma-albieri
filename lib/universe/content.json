@@ -1,0 +1,477 @@
+{
+  "map": {
+    "kicker": "faça parte do meu universo",
+    "title": "Um universo, vários estabelecimentos!",
+    "text": "Eu sou a Paloma. Aqui, cada frente do meu trabalho — e da minha vida — tem o seu próprio endereço. Passeie pela cidadezinha, clique num prédio para entrar, ou vá direto ao que você procura."
+  },
+  "pages": {
+    "quem": {
+      "roomSign": "Casinha da Paloma",
+      "speech": "Bem-vindo à minha casinha! Café, gatos e pole — tudo eu.",
+      "hero": {
+        "kicker": "eu sou a Paloma",
+        "title": "Estratégia digital, *com essência.*",
+        "text": "Desenvolvedora web e empreendedora. Construo presença digital para empresas — social media, sites, sistemas e agentes de IA — sem apagar quem está por trás da marca. A começar por mim: este universo é a prova."
+      },
+      "sections": [
+        {
+          "kicker": "As frentes",
+          "title": "Por onde você quer *começar?*",
+          "services": [
+            {
+              "title": "Social Media",
+              "text": "Assessoria estratégica e social media para empresas. [Entrar →](go:social)"
+            },
+            {
+              "title": "Sites e Sistemas",
+              "text": "Sites, sistemas, agentes de IA, automação e assessoria tecnológica. [Entrar →](go:sites)"
+            },
+            {
+              "title": "UGC Creator",
+              "text": "Conteúdo para marcas de beleza, moda e afins. [Entrar →](go:ugc)"
+            },
+            {
+              "title": "INZAGGI Store",
+              "text": "O mundo dos gatinhos: a minha loja de produtos para gatos, aberta e vendendo. [Entrar →](go:inzaggi)"
+            },
+            {
+              "title": "Mãe de Pet · PokerCat",
+              "text": "Os outros endereços da minha vida, em construção neste mapa."
+            }
+          ]
+        },
+        {
+          "kicker": "Como eu penso",
+          "title": "Autenticidade não é enfeite. *É estratégia.*",
+          "lead": "Na era da IA, o que diferencia uma empresa — e uma pessoa — é a essência. Eu trabalho várias frentes ao mesmo tempo, e em vez de esconder isso, organizei cada uma no seu estabelecimento. Quem chega entende rápido o que eu faço, como eu penso e onde me contratar. No fim, eu sou a minha maior prova viva: a minha primeira cliente sou eu mesma.",
+          "principles": [
+            {
+              "title": "Uma frente, um endereço",
+              "text": "Social media de um lado, sites e sistemas de outro, UGC em outro. Nada misturado, nada genérico — cada portfólio fala com o cliente certo."
+            },
+            {
+              "title": "Vida real faz parte",
+              "text": "Os gatos, a loja, o canal de poker, o processo. A rotina não é bastidor escondido: é o que faz as pessoas quererem fazer parte do universo."
+            },
+            {
+              "title": "Clareza para contratar",
+              "text": "Bonito, sim — mas ninguém deveria precisar decifrar um site para pedir um orçamento. Cada estabelecimento tem um caminho direto até mim."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "kicker": "faça parte",
+        "title": "Quer construir o seu universo?",
+        "text": "Me chama no Instagram **@paloma.albieri** com a palavra **AGENDA** e me conta o que a sua empresa precisa."
+      },
+      "eggs": [
+        {
+          "label": "Abrir a geladeira",
+          "text": "Tem café gelado, bolo e o petisco dos gatos!",
+          "fx": "wiggle"
+        },
+        {
+          "label": "Girar no pole",
+          "text": "Girando! O processo também é diversão.",
+          "fx": "spin"
+        },
+        {
+          "label": "Fazer carinho no gato",
+          "text": "Miau! (ele aprovou a visita)",
+          "fx": "hop"
+        }
+      ]
+    },
+    "social": {
+      "roomSign": "Salinha Social Media",
+      "speech": "Estratégia antes do post — sempre!",
+      "hero": {
+        "kicker": "estratégia antes do post",
+        "title": "Social *Media*",
+        "text": "Assessoria estratégica e social media para empresas que não querem só postar — querem ser lembradas, escolhidas e contratadas. Conteúdo com direção, falando direto com quem compra."
+      },
+      "sections": [
+        {
+          "kicker": "Serviços",
+          "title": "O que você encontra *aqui dentro*",
+          "services": [
+            {
+              "title": "Assessoria estratégica",
+              "text": "Posicionamento, linhas editoriais e direção de conteúdo para a sua marca saber o que dizer, para quem e por quê."
+            },
+            {
+              "title": "Social media",
+              "text": "Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade."
+            },
+            {
+              "title": "Séries de conteúdo",
+              "text": "Formatos recorrentes que constroem autoridade episódio a episódio, em vez de posts soltos que ninguém lembra."
+            },
+            {
+              "title": "Diagnóstico de perfil",
+              "text": "Leitura do seu perfil atual: o que está afastando o cliente certo e o que mudar primeiro."
+            }
+          ]
+        },
+        {
+          "kicker": "Trabalhos e provas",
+          "title": "Eu sou a minha maior *prova viva*",
+          "lead": "A minha vitrine é o meu próprio perfil: [@paloma.albieri ↗](https://www.instagram.com/paloma.albieri). Antes de aplicar em clientes, eu testo em mim — as séries editoriais seguem exatamente este método: apresentação, social media e sites/sistemas, cada frente com a sua linha, falando direto com quem contrata. É o mesmo raciocínio que entra no seu negócio, adaptado à sua realidade."
+        },
+        {
+          "kicker": "Como eu penso",
+          "title": "Estrategista não cria *estratégia* do nada.",
+          "lead": "Estratégia nasce do negócio: quem é o cliente, o que ele perde quando não te escolhe, e qual caminho ele percorre até fechar. O conteúdo vem depois — e vem com função.",
+          "stepsTitle": "Como funciona, passo a passo:",
+          "principles": [
+            {
+              "title": "Falar com quem contrata",
+              "text": "Nada de conteúdo para iniciante curioso. Cada peça fala com o dono do negócio que pode te contratar — na linguagem da decisão dele."
+            },
+            {
+              "title": "A jornada de compra manda",
+              "text": "O calendário segue o caminho do cliente: descobrir, confiar, comparar, fechar. Cada post sabe em que etapa está trabalhando."
+            },
+            {
+              "title": "Essência com direção",
+              "text": "Autenticidade não é postar qualquer coisa. É mostrar quem você é com intenção — para o cliente certo se reconhecer e ficar."
+            }
+          ],
+          "steps": [
+            {
+              "title": "Diagnóstico",
+              "text": "Entendo o negócio, o cliente e o que hoje trava a venda."
+            },
+            {
+              "title": "Direção",
+              "text": "Posicionamento e linhas editoriais aprovados com você."
+            },
+            {
+              "title": "Produção",
+              "text": "Calendário, roteiros e legendas prontos para gravar e postar."
+            },
+            {
+              "title": "Leitura",
+              "text": "Análise do que gerou salvamento, envio e conversa — e ajuste de rota."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "kicker": "agenda aberta",
+        "title": "Seu cliente já está te procurando.",
+        "text": "Me chama no Instagram **@paloma.albieri** com a palavra **AGENDA** e me conta sobre a sua empresa. Eu respondo com os próximos passos."
+      },
+      "eggs": [
+        {
+          "label": "Ver o quadro de ideias",
+          "text": "Ideia anotada! Agora ela vira calendário.",
+          "fx": "wiggle"
+        },
+        {
+          "label": "Acender a ring light",
+          "text": "Luz, câmera… estratégia!",
+          "fx": "glow"
+        },
+        {
+          "label": "Fazer carinho no gato",
+          "text": "Miau! Aprovado pelo diretor de conteúdo.",
+          "fx": "hop"
+        }
+      ]
+    },
+    "sites": {
+      "roomSign": "Salinha Sites e Sistemas",
+      "speech": "Site, sistema ou agente de IA? Eu construo!",
+      "hero": {
+        "kicker": "o seu endereço na internet",
+        "title": "Sites *e Sistemas*",
+        "text": "Sites que apresentam, sistemas que trabalham por você, agentes de IA que atendem enquanto você dorme — e assessoria tecnológica para você decidir com clareza o que o seu negócio realmente precisa. Tecnologia com a cara da sua marca, e caminho claro até a venda."
+      },
+      "sections": [
+        {
+          "kicker": "Serviços",
+          "title": "O que você encontra *aqui dentro*",
+          "services": [
+            {
+              "title": "Sites e landing pages",
+              "text": "Site institucional, portfólio ou página de venda — rápido no celular, com a identidade da sua marca."
+            },
+            {
+              "title": "Sistemas sob medida",
+              "text": "Agendamento, atendimento, painel de controle: o sistema desenhado para o jeito que o seu negócio funciona."
+            },
+            {
+              "title": "Agentes de IA",
+              "text": "Agente que conversa com o cliente, tira dúvidas, sugere e agenda — configurado com a sua voz e as suas regras."
+            },
+            {
+              "title": "Automação",
+              "text": "Lembretes, follow-up e tarefas repetitivas rodando sozinhas, para você não perder cliente no caminho."
+            },
+            {
+              "title": "Assessoria tecnológica",
+              "text": "Orientação para escolher ferramentas, organizar processos e decidir o que vale construir ou automatizar — sem comprar tecnologia que o seu negócio não precisa."
+            }
+          ]
+        },
+        {
+          "kicker": "Trabalhos e provas",
+          "title": "Eu sou a minha maior *prova viva*",
+          "lead": "Eu sou a minha primeira cliente: antes de construir para os outros, eu construo para mim — a minha loja, os meus sistemas, este universo. O que você contrata aqui é o mesmo cuidado que eu uso no meu próprio negócio.",
+          "principles": [
+            {
+              "title": "INZAGGI Store",
+              "text": "A minha loja de produtos para gatos, no ar e vendendo: catálogo, checkout e a rotina real de uma loja online. [inzaggistore.com ↗](https://inzaggistore.com)"
+            },
+            {
+              "title": "Sistema de cardápio",
+              "text": "Um sistema de cardápio que eu desenvolvi e publiquei no GitHub — código real, feito por mim, para ver como eu construo."
+            },
+            {
+              "title": "Este universo",
+              "text": "O mapa que você acabou de passear é o conceito do novo palomaalbieri.com: cidadezinha jogável, salinhas clicáveis e uma página para cada frente."
+            },
+            {
+              "title": "Sistema para nail designers",
+              "text": "Em desenvolvimento: agente que conversa com a cliente enquanto a profissional atende, agenda horários e envia lembretes."
+            }
+          ]
+        },
+        {
+          "kicker": "Como eu penso",
+          "title": "Site não é panfleto. *É estabelecimento.*",
+          "lead": "Um bom site recebe a visita, mostra quem você é, organiza o que você vende e conduz até o contato — como uma loja bem montada. E quando o negócio pede, o sistema por trás cuida do atendimento, do agendamento e do follow-up.",
+          "stepsTitle": "Como funciona, passo a passo:",
+          "principles": [
+            {
+              "title": "Clareza antes do efeito",
+              "text": "Beleza que confunde não vende. Cada página responde rápido: o que é, para quem é e qual o próximo passo."
+            },
+            {
+              "title": "Cada frente, seu endereço",
+              "text": "Portfólios separados por serviço, como neste universo — o cliente certo cai na página certa, sem ruído."
+            },
+            {
+              "title": "Automação com critério",
+              "text": "Agente de IA bom resolve o repetitivo e chama você na hora certa. Não é robô fingindo ser gente: é sistema bem desenhado."
+            }
+          ],
+          "steps": [
+            {
+              "title": "Conversa",
+              "text": "Entendo o negócio e o que o site ou sistema precisa resolver."
+            },
+            {
+              "title": "Desenho",
+              "text": "Estrutura e visual aprovados antes de programar."
+            },
+            {
+              "title": "Construção",
+              "text": "Desenvolvimento com você acompanhando o progresso."
+            },
+            {
+              "title": "Abertura",
+              "text": "No ar, testado no celular e pronto para receber cliente."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "kicker": "vamos construir?",
+        "title": "Qual endereço o seu negócio precisa?",
+        "text": "Me chama no Instagram **@paloma.albieri** com a palavra **SITE** — **AGENTE**, se for IA e automação, ou **ASSESSORIA**, se for orientação tecnológica — e me conta a sua ideia."
+      },
+      "eggs": [
+        {
+          "label": "Ouvir o servidor",
+          "text": "Servidor feliz, cliente atendido.",
+          "fx": "wiggle"
+        },
+        {
+          "label": "Acenar para o robozinho de IA",
+          "text": "Olá! Posso agendar isso pra você.",
+          "fx": "wave"
+        },
+        {
+          "label": "Fazer carinho no gato",
+          "text": "Miau! Ele só dorme em cima do teclado.",
+          "fx": "hop"
+        }
+      ]
+    },
+    "ugc": {
+      "roomSign": "Salinha UGC Creator",
+      "speech": "Beleza, moda e vida real — sem filtro enganoso!",
+      "hero": {
+        "kicker": "conteúdo que parece vida real",
+        "title": "UGC *Creator*",
+        "text": "Vídeos criados para a sua marca usarem nos anúncios e no perfil — com a naturalidade de quem realmente usa o produto. Este é o meu portfólio inicial: as primeiras marcas entram nesta vitrine."
+      },
+      "sections": [
+        {
+          "kicker": "Serviços · formatos",
+          "title": "O que a sua marca *recebe*",
+          "services": [
+            {
+              "title": "Review e primeira impressão",
+              "text": "Teste real do produto, com reação genuína e os pontos que a cliente quer saber antes de comprar."
+            },
+            {
+              "title": "Tutorial e rotina",
+              "text": "O produto dentro da minha rotina de verdade — como uso, quando uso e o resultado no dia a dia."
+            },
+            {
+              "title": "Try-on e unboxing",
+              "text": "Provando, abrindo e mostrando caimento, textura e detalhe de perto, sem filtro enganoso."
+            },
+            {
+              "title": "Antes e depois",
+              "text": "Comparativo honesto, no mesmo ângulo e na mesma luz — credibilidade que anúncio nenhum compra."
+            }
+          ]
+        },
+        {
+          "kicker": "Trabalhos feitos · portfólio inicial",
+          "title": "Portfólio *em formação*",
+          "lead": "Estou começando como UGC creator — e prefiro dizer isso com todas as letras. Quem entra agora pega a minha agenda livre, atenção total ao projeto e um lugar permanente nesta vitrine, como uma das primeiras marcas do portfólio.",
+          "frames": [
+            {
+              "title": "primeiro vídeo",
+              "text": "Este espaço espera a primeira marca de beleza."
+            },
+            {
+              "title": "segundo vídeo",
+              "text": "Este espaço espera a primeira marca de moda."
+            },
+            {
+              "title": "terceiro vídeo",
+              "text": "Este espaço pode ser da sua marca."
+            }
+          ]
+        },
+        {
+          "kicker": "Como eu penso · categorias",
+          "title": "Onde eu quero *criar*",
+          "lead": "Beleza, moda e tech são o meu território: rotina real, opinião honesta e estética cuidada — do skincare ao gadget, o tipo de conteúdo que a cliente assiste até o fim porque se reconhece nele.",
+          "stepsTitle": "Como funciona, passo a passo:",
+          "steps": [
+            {
+              "title": "Briefing",
+              "text": "Você me conta o produto, o objetivo e onde o vídeo vai rodar."
+            },
+            {
+              "title": "Roteiro",
+              "text": "Proponho o gancho e a estrutura para sua aprovação."
+            },
+            {
+              "title": "Gravação",
+              "text": "Gravo, edito e entrego o arquivo pronto para postar ou anunciar."
+            },
+            {
+              "title": "Vitrine",
+              "text": "Com a sua permissão, o trabalho entra aqui no portfólio."
+            }
+          ],
+          "chips": [
+            "Maquiagem",
+            "Skincare",
+            "Moda e roupas",
+            "Cabelo",
+            "Beleza e autocuidado",
+            "Tech e gadgets",
+            "Lifestyle"
+          ]
+        }
+      ],
+      "cta": {
+        "kicker": "seja a primeira",
+        "title": "Sua marca na vitrine de abertura?",
+        "text": "Me chama no Instagram **@paloma.albieri** com a palavra **UGC** e me conta sobre o seu produto."
+      },
+      "eggs": [
+        {
+          "label": "Ver a arara de roupas",
+          "text": "Provador aberto! Qual look vai pro vídeo?",
+          "fx": "wiggle"
+        },
+        {
+          "label": "Tirar uma foto",
+          "text": "Foto pronta! Sem filtro enganoso.",
+          "fx": "flash"
+        },
+        {
+          "label": "Fazer carinho no gato",
+          "text": "Miau! Ele quer entrar no próximo vídeo.",
+          "fx": "hop"
+        }
+      ]
+    },
+    "inzaggi": {
+      "roomSign": "Mundo dos Gatinhos · INZAGGI",
+      "speech": "Miau! Clica num produtinho pra comprar.",
+      "hero": {
+        "kicker": "o mundo dos gatinhos",
+        "title": "INZAGGI *Store*",
+        "text": "A minha loja de produtos para gatos já está construída, no ar e vendendo. Aqui dentro é só eles — e eu, claro. Clique nos produtinhos da salinha ou escolha abaixo: cada um leva direto para a página dele na loja."
+      },
+      "sections": [
+        {
+          "kicker": "Produtos em destaque",
+          "title": "Os queridinhos *dos gatinhos*",
+          "products": true
+        },
+        {
+          "kicker": "Como eu penso",
+          "title": "Eu sou a minha maior *prova viva* — aqui também.",
+          "lead": "A INZAGGI nasceu da minha vida real de mãe de pet: os produtos que eu vendo são os que fazem sentido na rotina com os meus gatos. E ela é a prova viva do meu trabalho em sites também — a loja que eu construí para mim é a mesma que eu construo para clientes."
+        }
+      ],
+      "cta": {
+        "kicker": "miau!",
+        "title": "Quer ver a loja inteira?",
+        "text": "Todos os produtos, preços e o checkout estão em [inzaggistore.com ↗](https://inzaggistore.com). Os gatinhos agradecem a visita."
+      },
+      "eggs": []
+    }
+  },
+  "products": [
+    {
+      "id": "zeze-cat-climbing-frame-cat-litter-cat-tree-one-large-cat-shelf-cat-supplies-does-not-occupy-land-cat-scratching-post-cat-supplies",
+      "name": "Torre para gatos 120–130cm com arranhador e casinha",
+      "price": "¥12.780",
+      "url": "https://inzaggistore.com/en/products/zeze-cat-climbing-frame-cat-litter-cat-tree-one-large-cat-shelf-cat-supplies-does-not-occupy-land-cat-scratching-post-cat-supplies"
+    },
+    {
+      "id": "cat-carrier-portable-cat-backpack-pet-backpack-car-carrier-large-capacity-cat-carrier-pet-bag",
+      "name": "Mochila transportadora para gatos",
+      "price": "¥8.980",
+      "url": "https://inzaggistore.com/en/products/cat-carrier-portable-cat-backpack-pet-backpack-car-carrier-large-capacity-cat-carrier-pet-bag"
+    },
+    {
+      "id": "creative-cat-smiley-bamboo-inclined-elevated-dog-cat-bowl-feeder-neck-and-spine-protection-bowl-with-stainless-steel-bowl",
+      "name": "Comedouro de bambu com tigela de inox",
+      "price": "¥5.980",
+      "url": "https://inzaggistore.com/en/products/creative-cat-smiley-bamboo-inclined-elevated-dog-cat-bowl-feeder-neck-and-spine-protection-bowl-with-stainless-steel-bowl"
+    },
+    {
+      "id": "cat-scratching-post-and-cat-bed-wear-resistant-and-lint-free-round-cat-paw-bowl-cat-toys-anti-cat-scratch-sofa-cat-climbing-frame-wholesale",
+      "name": "Cama arranhador patinha",
+      "price": "¥6.980",
+      "url": "https://inzaggistore.com/en/products/cat-scratching-post-and-cat-bed-wear-resistant-and-lint-free-round-cat-paw-bowl-cat-toys-anti-cat-scratch-sofa-cat-climbing-frame-wholesale"
+    },
+    {
+      "id": "cat-toys-laser-cat-teaser-pet-comb-feather-bell-cat-toys-telescopic-cat-teaser-cat-pen",
+      "name": "Brinquedo 5 em 1 para gatos",
+      "price": "¥3.480",
+      "url": "https://inzaggistore.com/en/products/cat-toys-laser-cat-teaser-pet-comb-feather-bell-cat-toys-telescopic-cat-teaser-cat-pen"
+    },
+    {
+      "id": "new-japanese-cat-sleeping-bag-removable-and-washable-cat-semi-enclosed-cat-bed-warm-cat-bed-winter-cat-house-cat-bed",
+      "name": "Cama saco de dormir maneki-neko lavável",
+      "price": "¥2.980",
+      "url": "https://inzaggistore.com/en/products/new-japanese-cat-sleeping-bag-removable-and-washable-cat-semi-enclosed-cat-bed-warm-cat-bed-winter-cat-house-cat-bed"
+    }
+  ]
+}

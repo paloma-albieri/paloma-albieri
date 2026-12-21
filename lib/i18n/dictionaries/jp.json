@@ -1,5 +1,6 @@
 {
   "analytics": {
+    "privacy": "個人情報の利用について",
     "title": "Cookieとプライバシー",
     "description": "設定と問い合わせの流入元を記録するために必要な保存機能を使います。同意いただいた場合、Google AnalyticsのCookieで訪問と問い合わせに関する操作を分析します。お名前、メールアドレス、フォームの回答はAnalyticsに送信しません。必要なものだけでもサイトをご利用いただけます。設定はフッターから変更できます。",
     "accept": "分析用Cookieを許可する",
@@ -291,7 +292,8 @@
     "form_confirmations": "確認事項",
     "consent_free_triage": "無料相談は最大15分で、対応の適合性を確認するためのものだと理解しています。",
     "consent_paid_work": "詳細な診断、計画、提案は有料の成果物だと理解しています。",
-    "consent_information": "依頼の検討と準備のためにのみ、入力した情報を使用することに同意します。"
+    "consent_information": "依頼の検討と準備のためにのみ、入力した情報を使用することに同意します。",
+    "privacy": "プライバシーと情報の利用"
   },
   "portfolio": {
     "overline": "[ DOCUMENTARY SERIES · デジタル基盤の構造 ]",
@@ -522,6 +524,7 @@
     }
   },
   "footer": {
+    "privacy": "プライバシー",
     "copyright": "© 2026 Paloma Albieri. 日本在住のブラジル人。",
     "links_label": "フッターリンク",
     "portfolio": "ポートフォリオ"

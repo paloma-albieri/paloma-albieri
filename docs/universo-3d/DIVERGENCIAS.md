@@ -1,0 +1,26 @@
+# Divergências comerciais entre o site oficial e o protótipo
+
+Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a recepção e as páginas de serviço usam a **oferta oficial**. O texto original do protótipo continua nas páginas dos estabelecimentos, fora dos buscadores.
+
+## Decisões necessárias
+
+| # | Tema | Site oficial | Protótipo | Recomendação |
+| --- | --- | --- | --- | --- |
+| 1 | **Social media** | Declara que não faz gestão diária de perfil nem conteúdo contínuo isolado | Vende "Gestão do perfil com calendário, roteiros e legendas" em um prédio próprio | Manter o prédio, com a oferta reescrita como direção de conteúdo dentro de Direção Digital |
+| 2 | **UGC Creator** | Não aparece | Oferta aberta, com portfólio em formação | Manter como frente pessoal, separada dos serviços para empresas |
+| 3 | **Entrada comercial** | Sempre pela triagem gratuita | "Pedir orçamento" por mensagem no Instagram | Triagem como caminho principal e Instagram como alternativa |
+| 4 | **Diagnóstico** | Etapa paga, com proposta | "Diagnóstico de perfil" listado como serviço e "Diagnóstico" como primeiro passo, sem dizer que é pago | Usar "diagnóstico" só para o serviço pago |
+| 5 | **Como se apresenta** | Estrategista e Diretora Digital | "Desenvolvedora web e empreendedora" | Manter a versão oficial |
+| 6 | **Agentes de IA** | IA com objetivo e supervisão definidos | "Agentes de IA que atendem enquanto você dorme" | Manter a versão oficial, que promete menos |
+| 7 | **Assessoria tecnológica** | Não existe com esse nome | Serviço próprio | Tratar como parte de Direção Digital, se for a mesma entrega |
+
+## Diferenças de tom
+
+- O site proíbe, em teste automático, travessão, preços e palavras como "essência" e "vitrine". O protótipo usa todos.
+- O site é editorial e executivo. O protótipo é afetivo ("casinha", "salinha", "psst").
+- Os textos novos da recepção seguem as regras do site.
+
+## Conferido e sem conflito
+
+- **Preços da INZAGGI Store:** em 21/12/2026, os seis valores do protótipo batiam com o menor preço de cada produto na loja. Cinco deles têm variantes mais caras, então o correto é mostrar "a partir de" ou ler o preço da loja.
+- **"Sistema de cardápio" e "sistema para nail designers":** o protótipo os cita como projetos próprios. O portfólio oficial só publica casos anônimos; confirme que nenhum dos dois identifica cliente.

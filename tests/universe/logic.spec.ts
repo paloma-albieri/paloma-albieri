@@ -1,0 +1,136 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { asset, assetManifest } from '../../components/universe/assets/manifest';
+import { poseFor } from '../../components/universe/characters/poses';
+import { needIds, parseAnswers, receptionCopy, receptionHref, recommend, triageMessage } from '../../lib/content/concierge';
+import { serviceDetails } from '../../lib/content/service-details';
+import { serviceHref, services } from '../../lib/content/services';
+import { locales } from '../../lib/i18n/config';
+import { contactTopics, constructionContent, pages, products } from '../../lib/universe/content';
+import { establishments } from '../../lib/universe/establishments';
+import { createWalker, obstacles, routeCollisions, routes, segmentHits, stepWalker } from '../../lib/universe/navigation';
+import { sceneObjects } from '../../lib/universe/objects';
+
+const prototype = readFileSync('docs/universo-3d/prototipo/prototipo-universo-paloma.html', 'utf8');
+/** Compara booleanos para uma falha não imprimir o HTML inteiro. */
+const inPrototype = (text: string) => expect(prototype.includes(text), `no protótipo: ${text}`).toBe(true);
+
+test('nenhuma rota de NPC atravessa obstáculos', () => {
+  expect(routeCollisions(routes.plazaVisitor, 'city')).toEqual([]);
+  expect(routeCollisions(routes.plazaCat, 'city')).toEqual([]);
+  expect(routeCollisions(routes.labTeam, 'sites')).toEqual([]);
+});
+
+test('a checagem de colisão detecta uma rota ruim', () => {
+  expect(segmentHits([-3, 0], [3, 0], { id: 'x', x: 0, z: 0, w: 1, d: 1 })).toBe(true);
+  expect(segmentHits([-3, 2], [3, 2], { id: 'x', x: 0, z: 0, w: 1, d: 1 })).toBe(false);
+  expect(segmentHits([-3, 0], [-2, 0], { id: 'x', x: 0, z: 0, w: 1, d: 1 })).toBe(false);
+});
+
+test('o personagem percorre a rota inteira sem entrar em obstáculos', () => {
+  const route = routes.labTeam;
+  const walker = createWalker(route);
+  const visited = new Set<number>();
+  const inside = new Set<string>();
+  for (let i = 0; i < 60 * 90; i++) {
+    stepWalker(walker, route, 1 / 60);
+    visited.add(walker.target);
+    for (const box of obstacles.sites) {
+      if (Math.abs(walker.x - box.x) < box.w / 2 && Math.abs(walker.z - box.z) < box.d / 2) inside.add(box.id);
+    }
+  }
+  expect([...inside]).toEqual([]);
+  expect(visited.size).toBe(route.points.length);
+});
+
+test('todo objeto interativo tem id único, modelo no manifesto e alguma ação', () => {
+  const all = Object.values(sceneObjects).flat();
+  expect(new Set(all.map((item) => item.id)).size).toBe(all.length);
+  for (const item of all) {
+    expect(asset(item.model).id).toBe(item.model);
+    expect(Object.keys(item.action).length).toBeGreaterThan(0);
+  }
+  expect(new Set(assetManifest.map((item) => item.id)).size).toBe(assetManifest.length);
+});
+
+test('cada serviço oficial tem conteúdo completo em todos os idiomas', () => {
+  const names = ['Diagnóstico Estratégico Digital', 'Sites & Experiências Web', 'Automação, IA & Processos', 'Sistemas & Produtos Digitais', 'Direção Digital'];
+  expect(services.map(({ id }) => serviceDetails(id, 'pt').title)).toEqual(names);
+  expect(new Set(services.map((item) => item.path)).size).toBe(services.length);
+  for (const lang of locales) {
+    for (const { id, path, episodes } of services) {
+      const item = serviceDetails(id, lang);
+      for (const text of [item.title, item.need, item.summary, item.seo.title, item.seo.description]) expect(text, `${lang}/${id}`).toBeTruthy();
+      expect(item.method, `${lang}/${id}`).toHaveLength(3);
+      expect(item.cases, `${lang}/${id}`).toHaveLength(episodes.length);
+      expect(serviceHref(id, lang)).toBe(`/${lang}/${path}`);
+      // O diagnóstico lista entregas na página própria, que já existia.
+      if (id !== 'diagnostico') expect(item.deliverables.length, `${lang}/${id}`).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('cada serviço oficial está ligado ao seu objeto na cena', () => {
+  for (const { id, place } of services) {
+    const object = sceneObjects[place.scene].find((item) => item.id === place.objectId);
+    expect(object?.action.service, id).toBe(id);
+  }
+});
+
+test('o concierge recomenda pelo sintoma e nunca pula a triagem', () => {
+  expect(recommend({ needs: [], scope: null })).toBeNull();
+  expect(recommend({ needs: ['web'], scope: null })).toBeNull();
+  expect(recommend({ needs: ['web'], scope: 'claro' })).toEqual({ services: ['web'], diagnosis: false, track: 'presenca' });
+  expect(recommend({ needs: ['sistemas', 'automacao'], scope: 'incerto' })).toEqual({ services: ['automacao', 'sistemas'], diagnosis: true, track: 'estrutura' });
+  expect(recommend({ needs: ['web', 'sistemas'], scope: 'claro' })?.track).toBe('home');
+  expect(recommend({ needs: ['incerto'], scope: null })).toEqual({ services: ['diagnostico'], diagnosis: true, track: 'home' });
+});
+
+test('as respostas da recepção sobrevivem à URL e ignoram valores inválidos', () => {
+  const answers = { needs: ['web', 'direcao'] as const, scope: 'claro' as const };
+  const url = new URL(receptionHref('pt', { needs: [...answers.needs], scope: answers.scope }), 'http://x');
+  expect(parseAnswers(Object.fromEntries(url.searchParams))).toEqual({ needs: ['web', 'direcao'], scope: 'claro' });
+  expect(parseAnswers({ necessidade: ['<script>', 'web'], escopo: 'outro' })).toEqual({ needs: ['web'], scope: null });
+  expect(parseAnswers({})).toEqual({ needs: [], scope: null });
+  expect(triageMessage({ needs: ['web'], scope: 'claro' }, 'pt')).toContain('Minha presença digital precisa gerar contatos melhores.');
+});
+
+test('os textos novos da recepção seguem as regras de copy do site', () => {
+  for (const lang of locales) {
+    const text = JSON.stringify(receptionCopy[lang]);
+    expect(text).not.toMatch(/—|R\$\s*\d|¥\s*\d/);
+    expect(triageMessage({ needs: [...needIds], scope: 'incerto' }, lang)).not.toContain('undefined');
+  }
+  expect(JSON.stringify(receptionCopy.pt)).not.toMatch(/essência|vitrine|jornada|soluções|ecossistema/i);
+});
+
+test('produtos, easter eggs, status e mensagens do protótipo foram preservados', () => {
+  expect(products).toHaveLength(6);
+  const tags = [...prototype.matchAll(/<[^>]*data-name="[^>]*>/g)].map((match) => match[0]);
+  for (const { name, price, url } of products) {
+    expect(tags.some((tag) => tag.includes(`data-name="${name}"`) && tag.includes(`data-price="${price}"`) && tag.includes(`data-url="${url}"`)), name).toBe(true);
+  }
+  const eggs = Object.values(pages).flatMap((page) => page.eggs.map((entry) => entry.text));
+  expect(eggs.sort()).toEqual([...prototype.matchAll(/data-egg="([^"]+)"/g)].map((match) => match[1]).sort());
+  for (const { message } of contactTopics) inPrototype(message);
+  for (const { text } of Object.values(constructionContent)) inPrototype(text);
+  for (const { name, description, tag } of establishments) {
+    inPrototype(`<span class="name">${name}</span><span class="desc">${description}</span>`);
+    inPrototype(tag);
+  }
+  expect(establishments.filter((item) => item.status === 'construction').map((item) => item.key)).toEqual(['pet', 'pokercat']);
+});
+
+test('todo parágrafo e título do protótipo existe no conteúdo extraído', () => {
+  const plain = (value: string) => value.replace(/<[^>]+>/g, '').replace(/\[([^[\]]+)\]\([^)]+\)/g, '$1').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+  const extracted = plain(JSON.stringify(pages).replace(/\\"/g, '"'));
+  const body = prototype.slice(prototype.indexOf('id="view-quem"'), prototype.indexOf('id="view-soon"')).replace(/<svg[\s\S]*?<\/svg>/g, '');
+  const missing = [...body.matchAll(/<(p|h1|h2|h3)(?: [^>]*)?>([\s\S]*?)<\/\1>/g)].map((match) => plain(match[2])).filter((text) => text && !text.startsWith('¥'))
+    .filter((text) => !extracted.includes(text) && !products.some((product) => product.name === text));
+  expect(missing).toEqual([]);
+});
+
+test('os estados de animação produzem poses distintas', () => {
+  const poses = (['idle', 'walk', 'run', 'sit', 'interact', 'wave'] as const).map((state) => JSON.stringify(poseFor(state, 0.4)));
+  expect(new Set(poses).size).toBe(6);
+});

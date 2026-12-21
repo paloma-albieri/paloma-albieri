@@ -1,0 +1,94 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { CameraControls } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
+import CameraControlsImpl from 'camera-controls';
+import { Box3, MathUtils, Vector3 } from 'three';
+import { objectDef } from '@/lib/universe/objects';
+import type { SceneId, Vec3 } from '@/lib/universe/types';
+import { useUniverse } from '../state/store';
+
+interface View {
+  target: Vec3;
+  /** Largura e altura, em metros, que precisam caber na tela. */
+  fit: [number, number];
+  bounds: { min: Vec3; max: Vec3 };
+  /** Zoom mínimo e máximo, relativos ao enquadramento. */
+  zoom: [number, number];
+}
+
+const views: Record<SceneId, View> = {
+  city: { target: [0, 1, 0], fit: [33, 28.5], bounds: { min: [-9, 0, -9], max: [9, 3, 9] }, zoom: [0.75, 4] },
+  sites: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] }
+};
+const rad = MathUtils.degToRad;
+const AZIMUTH = rad(45);
+const POLAR = rad(57);
+const DISTANCE = 60;
+const { ACTION } = CameraControlsImpl;
+
+function eye([x, y, z]: Vec3, azimuth = AZIMUTH, polar = POLAR): Vec3 {
+  const flat = Math.sin(polar) * DISTANCE;
+  return [x + Math.sin(azimuth) * flat, y + Math.cos(polar) * DISTANCE, z + Math.cos(azimuth) * flat];
+}
+
+export function CameraRig({ scene }: { scene: SceneId }) {
+  const controls = useRef<CameraControls>(null);
+  const { width, height } = useThree((state) => state.size);
+  const command = useUniverse((s) => s.cameraCommand);
+  const entering = useUniverse((s) => s.entering);
+  const reduced = useUniverse((s) => s.reducedMotion);
+  const view = views[scene];
+  const fitZoom = Math.min(width / view.fit[0], height / view.fit[1]);
+
+  // Enquadra a cena ao entrar nela e quando a tela muda de tamanho.
+  useEffect(() => {
+    const api = controls.current;
+    if (!api) return;
+    api.minZoom = fitZoom * view.zoom[0];
+    api.maxZoom = fitZoom * view.zoom[1];
+    api.setBoundary(new Box3(new Vector3(...view.bounds.min), new Vector3(...view.bounds.max)));
+    void api.setLookAt(...eye(view.target), ...view.target, false);
+    void api.zoomTo(fitZoom, false);
+  }, [fitZoom, view]);
+
+  useEffect(() => {
+    const api = controls.current;
+    if (!api || !command) return;
+    if (command.type === 'reset') {
+      void api.setLookAt(...eye(view.target), ...view.target, !reduced);
+      void api.zoomTo(fitZoom, !reduced);
+    } else {
+      void api.zoomTo(api.camera.zoom * (command.type === 'in' ? 1.4 : 1 / 1.4), !reduced);
+    }
+    // Reage só a um novo comando, não a redimensionamentos.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [command]);
+
+  // Aproximação cinematográfica até a porta.
+  useEffect(() => {
+    const api = controls.current;
+    if (!api || !entering || scene !== 'city' || reduced) return;
+    const [x, , z] = objectDef('city', `predio-${entering}`).position;
+    const door: Vec3 = [x, 1.6, z + 3.4];
+    api.smoothTime = 0.42;
+    void api.setLookAt(...eye(door, rad(24), rad(66)), ...door, true);
+    void api.zoomTo(fitZoom * 3.4, true);
+    return () => { api.smoothTime = 0.25; };
+  }, [entering, scene, reduced, fitZoom]);
+
+  return (
+    <CameraControls
+      ref={controls}
+      enabled={!entering}
+      smoothTime={0.25}
+      minPolarAngle={rad(46)}
+      maxPolarAngle={rad(68)}
+      minAzimuthAngle={AZIMUTH - rad(28)}
+      maxAzimuthAngle={AZIMUTH + rad(28)}
+      mouseButtons={{ left: ACTION.SCREEN_PAN, right: ACTION.ROTATE, middle: ACTION.ROTATE, wheel: ACTION.ZOOM }}
+      touches={{ one: ACTION.TOUCH_SCREEN_PAN, two: ACTION.TOUCH_ZOOM, three: ACTION.TOUCH_ROTATE }}
+    />
+  );
+}

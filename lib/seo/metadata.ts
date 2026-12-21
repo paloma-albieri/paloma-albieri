@@ -19,6 +19,7 @@ const baseSeo = {
 const pageSeo = {
   pt: {
     home: baseSeo.pt,
+    privacidade: { title: 'Privacidade e cookies | Paloma Albieri', description: 'Uso dos dados de contato, agendamento, cookies e preferências de análise neste site.', ogLocale: baseSeo.pt.ogLocale },
     web: {
       title: 'Sites & Experiências Web | Paloma Albieri',
       description: 'Sites institucionais, landing pages, portfólios, agendamento e sites PT/JP. Conheça entregas, etapas e responsabilidades e comece pela triagem gratuita.',
@@ -63,6 +64,7 @@ const pageSeo = {
   },
   jp: {
     home: baseSeo.jp,
+    privacidade: { title: 'プライバシーとCookie | パロマ・アルビエリ', description: 'お問い合わせ、予約、Cookieとアクセス解析に関する情報の利用について。', ogLocale: baseSeo.jp.ogLocale },
     web: {
       title: 'Webサイト・Web体験 | パロマ・アルビエリ',
       description: '企業サイト、ランディングページ、実績紹介、予約、多言語サイト。提供内容と制作の流れを確認し、無料の初回相談から始められます。',
@@ -113,6 +115,7 @@ export function buildMetadata(lang: Locale, path = ''): Metadata {
   const pageKey = route === 'servicos/sites-experiencias-web' ? 'web' : route.split('/')[0] || 'home';
   const current =
     pageKey === 'web' ||
+    pageKey === 'privacidade' ||
     pageKey === 'servicos' ||
     pageKey === 'presenca' ||
     pageKey === 'estrutura' ||

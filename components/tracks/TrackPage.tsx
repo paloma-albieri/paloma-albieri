@@ -9,7 +9,7 @@ export function TrackPage({ lang, trackKey }: { lang: Locale; trackKey: TrackKey
   const isPresence = trackKey === 'presenca';
 
   return (
-    <main className="pt-20">
+    <main id="conteudo-principal" tabIndex={-1} className="pt-32 xl:pt-20">
       <section
         className={isPresence ? 'bg-paper-rose text-ink-dark' : 'bg-paper-2 text-ink'}
         style={isPresence ? undefined : { background: 'var(--plum)' }}

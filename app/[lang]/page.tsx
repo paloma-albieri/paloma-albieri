@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { lang: string } }): Meta
 
 export default function HomePage({ params }: { params: { lang: Locale } }) {
   return (
-    <main>
+    <main id="conteudo-principal" tabIndex={-1}>
       <Hero lang={params.lang} />
       <HomeTracks lang={params.lang} />
       {params.lang === 'pt' && <OfficialArchitecture />}

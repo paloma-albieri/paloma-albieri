@@ -5,6 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/pt',
     '/jp',
+    '/pt/privacidade',
+    '/jp/privacidade',
     '/pt/servicos',
     '/jp/servicos',
     '/pt/servicos/sites-experiencias-web',

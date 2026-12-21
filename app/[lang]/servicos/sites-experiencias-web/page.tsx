@@ -14,7 +14,7 @@ export default function WebServicePage({ params }: { params: { lang: Locale } })
   const { lang } = params;
   const copy = webServiceCopy[lang];
   return (
-    <main className="pt-28 xl:pt-20">
+    <main id="conteudo-principal" tabIndex={-1} className="pt-32 xl:pt-20">
       <section className="border-b border-line bg-paper-light text-ink-dark">
         <div className="container-shell py-12 sm:py-16">
           <a href={`/${lang}/servicos`} className="inline-flex items-center gap-2 text-sm underline underline-offset-4">

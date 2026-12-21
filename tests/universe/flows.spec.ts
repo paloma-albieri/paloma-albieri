@@ -1,0 +1,220 @@
+import { expect, test } from '@playwright/test';
+import { establishments } from '../../lib/universe/establishments';
+import { locate, open, position, waitScene } from './helpers';
+
+const CITY = '/pt/universo';
+const LAB = `${CITY}/sites-e-sistemas`;
+
+test('praça → prédio → interior → objeto → praça, com o botão voltar', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+
+  const building = await locate(page, 'predio-sites');
+  await page.mouse.move(building.x, building.y);
+  await expect(page.getByText('Entrar', { exact: true })).toBeVisible();
+  await page.mouse.click(building.x, building.y);
+  await expect(page).toHaveURL(new RegExp(LAB));
+  await waitScene(page, 'sites');
+
+  const robot = await locate(page, 'robo');
+  await page.mouse.click(robot.x, robot.y);
+  const panel = page.getByRole('dialog', { name: 'Automação, IA & Processos' });
+  await expect(panel).toContainText('Minha operação perde tempo com tarefas repetidas.');
+  await expect(panel).toContainText('Olá! Posso agendar isso pra você.');
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+
+  await page.getByRole('link', { name: 'Voltar à praça' }).click();
+  await waitScene(page, 'city');
+  await page.goBack();
+  await waitScene(page, 'sites');
+  await page.goBack();
+  await waitScene(page, 'city');
+  expect(errors).toEqual([]);
+});
+
+test('arrastar move a câmera e não entra no prédio; redefinir desfaz', async ({ page }) => {
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const before = await locate(page, 'predio-sites');
+  await page.mouse.move(before.x, before.y);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 160, before.y + 40, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(async () => (await locate(page, 'predio-sites')).x).toBeGreaterThan(before.x + 60);
+  const zoom = await page.evaluate(() => window.__universe!.zoom());
+  await page.getByRole('button', { name: 'Aproximar' }).click();
+  await expect.poll(() => page.evaluate(() => window.__universe!.zoom())).toBeGreaterThan(zoom * 1.2);
+  await page.getByRole('button', { name: 'Redefinir câmera' }).click();
+  await expect.poll(async () => Math.abs((await locate(page, 'predio-sites')).x - before.x)).toBeLessThan(3);
+  await expect(page).toHaveURL(new RegExp(`${CITY}\\?`));
+});
+
+test('o NPC anda pela sala', async ({ page }) => {
+  await open(page, `${LAB}?debug=1`);
+  await waitScene(page, 'sites');
+  const start = await position(page, 'npc-labTeam');
+  await expect.poll(async () => {
+    const now = await position(page, 'npc-labTeam');
+    return Math.hypot(now![0] - start![0], now![2] - start![2]);
+  }).toBeGreaterThan(0.8);
+});
+
+test('a mensagem de contato do protótipo continua sendo copiada', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await open(page, LAB);
+  await waitScene(page, 'sites');
+  await page.getByRole('button', { name: 'Pedir orçamento' }).first().click();
+  const sheet = page.getByRole('dialog', { name: 'Pedir orçamento' });
+  await expect(sheet).toContainText('SITE — Oi, Paloma!');
+  await sheet.getByRole('button', { name: 'Agente de IA' }).click();
+  await sheet.getByRole('button', { name: 'Copiar mensagem' }).click();
+  await expect(sheet.getByRole('status')).toContainText('Copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('AGENTE — Oi, Paloma!');
+});
+
+test('todos os objetos também abrem pela lista, só com teclado', async ({ page }) => {
+  await open(page, LAB);
+  await waitScene(page, 'sites');
+  const toggle = page.getByRole('button', { name: 'O que tem aqui' });
+  for (const [name, title] of [['Computadores', 'Sites & Experiências Web'], ['Servidor', 'Sistemas & Produtos Digitais'], ['Telão', 'Eu sou a minha maior prova viva'], ['Quadro de planejamento', 'Direção Digital'], ['Mesa de reuniões', 'Recepção']]) {
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#lista-objetos').getByRole('button', { name }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: title })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await expect(toggle).toBeFocused();
+  }
+});
+
+test('sem WebGL o visitante recebe o conteúdo em HTML', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type.startsWith('webgl') ? null : (original as (...args: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof original;
+  });
+  await open(page, LAB);
+  await expect(page.getByText('Seu navegador não conseguiu abrir a versão 3D.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Agentes de IA' })).toBeVisible();
+});
+
+test('com movimento reduzido, entra sem animação e o NPC fica parado', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const start = await position(page, 'npc-plazaVisitor');
+  await page.waitForTimeout(2500);
+  expect(await position(page, 'npc-plazaVisitor')).toEqual(start);
+  const building = await locate(page, 'predio-sites');
+  await page.mouse.click(building.x, building.y);
+  await waitScene(page, 'sites');
+});
+
+test('entrar e sair repetidamente não acumula memória gráfica', async ({ page }) => {
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const samples: { geometries: number; textures: number }[] = [];
+  for (let i = 0; i < 3; i++) {
+    await page.evaluate(() => { document.querySelector<HTMLAnchorElement>('#estabelecimentos a[href$="sites-e-sistemas"]')!.click(); });
+    await waitScene(page, 'sites');
+    await page.evaluate(() => { [...document.querySelectorAll('a')].find((a) => a.textContent?.includes('Voltar à praça'))!.click(); });
+    await waitScene(page, 'city');
+    await page.waitForTimeout(500);
+    samples.push(await page.evaluate(() => window.__universe!.stats()));
+  }
+  expect(samples[2].geometries).toBeLessThanOrEqual(samples[0].geometries + 1);
+  expect(samples[2].textures).toBeLessThanOrEqual(samples[0].textures + 1);
+});
+
+test('cada endereço tem URL, título, canonical e conteúdo no HTML do servidor', async ({ request }) => {
+  for (const { slug, name } of establishments) {
+    const response = await request.get(`${CITY}/${slug}`);
+    expect(response.status(), slug).toBe(200);
+    const html = await response.text();
+    expect(html.includes(`<title>${name} | Universo Paloma</title>`), slug).toBe(true);
+    expect(html.includes(`rel="canonical" href="https://palomaalbieri.com${CITY}/${slug}"`), slug).toBe(true);
+    expect((html.match(/<h1/g) ?? []).length, slug).toBe(1);
+  }
+  const store = await (await request.get(`${CITY}/inzaggi-store`)).text();
+  expect(store.includes('¥12.780')).toBe(true);
+  expect((await request.get(`${CITY}/nao-existe`)).status()).toBe(404);
+  expect((await request.get('/jp/universo')).url()).toMatch(/\/jp$/);
+});
+
+test('recepção: clicar no pavilhão, responder e chegar ao formulário preenchido', async ({ page }) => {
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const desk = await locate(page, 'recepcao');
+  await page.mouse.click(desk.x, desk.y);
+  const panel = page.getByRole('dialog', { name: 'Recepção' });
+  await expect(panel.getByText('Caminho sugerido')).toBeHidden();
+  await panel.getByLabel('Minha operação perde tempo com tarefas repetidas.').check();
+  await panel.getByLabel('Não, ainda preciso entender melhor.').check();
+  await expect(panel).toContainText('O diagnóstico é uma etapa paga');
+  await expect(panel.getByRole('link', { name: 'Ver serviço completo' })).toHaveAttribute('href', '/pt/servicos/automacao-ia-processos');
+  await panel.getByRole('link', { name: 'Começar pela triagem' }).click();
+  await expect(page).toHaveURL(/recepcao\?necessidade=automacao&escopo=incerto#formulario$/);
+  await expect(page.locator('textarea[name="message"]')).toHaveValue(/Minha operação perde tempo/);
+  await expect(page.locator('input[name="track"]')).toHaveValue('estrutura');
+});
+
+test('recepção: mudar a resposta atualiza a mensagem, mas não apaga o que foi digitado; o envio usa o formulário atual', async ({ page }) => {
+  let sent = '';
+  // Intercepta: nenhum envio real sai do teste.
+  await page.route('**/__forms.html', (route) => { sent = route.request().postData() ?? ''; return route.fulfill({ status: 200, body: 'ok' }); });
+  await open(page, `${CITY}/recepcao?necessidade=web&escopo=claro`);
+  const message = page.locator('textarea[name="message"]');
+  await expect(message).toHaveValue(/presença digital/);
+  await page.getByLabel('Meu processo precisa de uma solução própria.').check();
+  await expect(message).toHaveValue(/solução própria/);
+  await message.fill('Texto escrito por mim');
+  await page.getByLabel('Preciso decidir o que melhorar a cada etapa.').check();
+  await expect(message).toHaveValue('Texto escrito por mim');
+  await page.getByLabel('Seu nome').fill('Pessoa de Teste');
+  await page.getByLabel('E-mail', { exact: true }).fill('teste@example.com');
+  await page.getByLabel('Autorizo o uso das informações').check();
+  await page.getByRole('button', { name: 'Enviar triagem gratuita' }).click();
+  await expect(page.getByText('Triagem enviada.', { exact: true })).toBeVisible();
+  const fields = new URLSearchParams(sent);
+  expect(fields.get('form-name')).toBe('contact');
+  expect(fields.get('message')).toBe('Texto escrito por mim');
+  expect(fields.get('source_path')).toBe('/pt/universo/recepcao');
+  expect(fields.get('track')).toBe('home');
+});
+
+test('páginas de serviço e recepção existem em HTML nos dois idiomas, fora dos buscadores até a validação', async ({ request }) => {
+  const pages = ['servicos/automacao-ia-processos', 'servicos/sistemas-produtos-digitais', 'servicos/direcao-digital', 'universo/recepcao'];
+  for (const lang of ['pt', 'jp']) {
+    for (const path of pages) {
+      const response = await request.get(`/${lang}/${path}`);
+      expect(response.status(), `${lang}/${path}`).toBe(200);
+      const html = await response.text();
+      expect((html.match(/<h1/g) ?? []).length, `${lang}/${path}`).toBe(1);
+      expect(html.includes(`rel="canonical" href="https://palomaalbieri.com/${lang}/${path}"`), `${lang}/${path}`).toBe(true);
+      expect(html.includes('hrefLang="ja-JP"'), `${lang}/${path}`).toBe(true);
+      expect(html, `${lang}/${path}`).toContain('noindex');
+    }
+  }
+  expect((await request.get('/pt/servicos/nao-existe')).status()).toBe(404);
+  const web = await (await request.get('/pt/servicos/sites-experiencias-web')).text();
+  expect(web.includes('noindex')).toBe(false);
+});
+
+test('URLs do site oficial continuam no ar e as antigas redirecionam', async ({ request }) => {
+  for (const lang of ['pt', 'jp']) {
+    for (const path of ['', '/privacidade', '/servicos', '/servicos/sites-experiencias-web', '/presenca', '/estrutura', '/triagem', '/diagnostico', '/portfolio', '/portfolio/paloma-albieri']) {
+      expect((await request.get(`/${lang}${path}`)).status(), `${lang}${path}`).toBe(200);
+    }
+  }
+  const moved = { '/sobre': '/pt#sobre', '/contato': '/pt#contato', '/trabalho': '/pt', '/jp/sobre': '/jp#sobre', '/pt/pacotes': '/pt/diagnostico' };
+  for (const [from, to] of Object.entries(moved)) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(301);
+    expect(response.headers().location, from).toBe(to);
+  }
+});

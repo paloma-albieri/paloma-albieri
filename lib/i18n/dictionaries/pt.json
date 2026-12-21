@@ -1,5 +1,6 @@
 {
   "analytics": {
+    "privacy": "Como seus dados são utilizados",
     "title": "Cookies e privacidade",
     "description": "Usamos armazenamento necessário para lembrar suas preferências e a origem do contato. Com sua autorização, usamos também cookies do Google Analytics para analisar visitas e ações de contato. Nomes, e-mails e respostas do formulário não são enviados ao Analytics. Você pode usar o site com somente os necessários e mudar sua escolha no rodapé.",
     "accept": "Aceitar cookies de análise",
@@ -397,7 +398,8 @@
     "form_confirmations": "Confirmações",
     "consent_free_triage": "Entendo que a conversa gratuita dura até 15 minutos e serve para avaliar compatibilidade.",
     "consent_paid_work": "Entendo que diagnóstico, plano e recomendações aprofundadas são entregas pagas.",
-    "consent_information": "Autorizo o uso das informações apenas para avaliar e preparar a possível contratação."
+    "consent_information": "Autorizo o uso das informações apenas para avaliar e preparar a possível contratação.",
+    "privacy": "Privacidade e uso dos dados"
   },
   "portfolio": {
     "overline": "[ DOCUMENTARY SERIES · ANATOMIA DE ECOSSISTEMAS ]",
@@ -628,6 +630,7 @@
     }
   },
   "footer": {
+    "privacy": "Privacidade",
     "copyright": "© 2026 Paloma Albieri. Brasileira no Japão.",
     "links_label": "Links do rodapé",
     "portfolio": "Portfólio"

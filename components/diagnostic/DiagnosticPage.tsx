@@ -11,7 +11,7 @@ export function DiagnosticPage({ lang }: { lang: Locale }) {
   const process = t.raw('process') as { title: string; text: string }[];
 
   return (
-    <main className="pt-32 lg:pt-28 xl:pt-20">
+    <main id="conteudo-principal" tabIndex={-1} className="pt-32 lg:pt-28 xl:pt-20">
       <section className="bg-paper text-ink">
         <div className="container-shell section-pad">
           <ScrollReveal className="max-w-4xl">

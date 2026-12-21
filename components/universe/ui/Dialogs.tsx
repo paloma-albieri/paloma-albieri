@@ -1,0 +1,174 @@
+'use client';
+
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { X } from 'lucide-react';
+import { receptionCopy, receptionHref, type Answers } from '@/lib/content/concierge';
+import { serviceById, serviceHref, serviceSummary, triageHref, type ServiceId } from '@/lib/content/services';
+import { servicesCopy } from '@/lib/site/services';
+import { trackContactClick } from '@/lib/tracking';
+import { contactTopics } from '@/lib/universe/content';
+import { establishments, hrefFor } from '@/lib/universe/establishments';
+import { useUniverse } from '../state/store';
+import { Concierge } from './Concierge';
+import { RichText } from './RichText';
+import styles from './universe.module.css';
+
+/** <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao fechar. */
+function Dialog({ open, onClose, label, className, children }: {
+  open: boolean; onClose: () => void; label: string; className: string; children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  return (
+    <dialog ref={ref} className={className} aria-label={label}
+      // `cancel` (Esc) é síncrono; `close` pode chegar depois de o painel seguinte já ter aberto.
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClose={() => { if (!ref.current?.open) onClose(); }}
+      onClick={(event) => { if (event.target === ref.current) onClose(); }}>
+      {open && (
+        <div className={styles.dialogBody}>
+          <button type="button" className={styles.close} onClick={onClose} aria-label="Fechar"><X size={20} aria-hidden="true" /></button>
+          {children}
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+export function Dialogs() {
+  return <><PanelDialog /><ContactDialog /></>;
+}
+
+function PanelDialog() {
+  const panel = useUniverse((s) => s.panel);
+  const closePanel = useUniverse((s) => s.closePanel);
+  const openContact = useUniverse((s) => s.openContact);
+  const title = !panel ? '' : panel === 'directory' ? 'Placa dos endereços' : panel === 'concierge' ? receptionCopy.pt.name
+    : 'service' in panel ? serviceSummary(panel.service, 'pt').title : panel.title.replaceAll('*', '');
+  return (
+    <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.drawer}>
+      {panel === 'directory' ? (
+        <>
+          <h2 className={styles.dialogTitle}>Escolha a sua <em>porta</em></h2>
+          <ul className={styles.directory}>
+            <li>
+              <Link href={receptionHref('pt')} onClick={closePanel}>
+                <strong>{receptionCopy.pt.name}</strong><span className={styles.tag}>{receptionCopy.pt.tag}</span>
+                <span>{receptionCopy.pt.description}</span>
+              </Link>
+            </li>
+            {establishments.map((item) => (
+              <li key={item.key}>
+                <Link href={hrefFor(item.key)} onClick={closePanel}>
+                  <strong>{item.name}</strong>
+                  <span className={styles.tag} data-status={item.status}>{item.tag}</span>
+                  <span>{item.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : panel === 'concierge' ? <ConciergePanel onNavigate={closePanel} />
+        : panel && 'service' in panel ? <ServicePanel id={panel.service} quote={panel.quote} />
+        : panel && (
+        <>
+          {panel.quote && <p className={styles.quote}>{panel.quote}</p>}
+          <h2 className={styles.dialogTitle}><RichText text={panel.title} /></h2>
+          {panel.items.map((item) => (
+            <section key={item.title} className={styles.panelItem}>
+              {(panel.items.length > 1 || item.title !== panel.title) && <h3>{item.title}</h3>}
+              <p><RichText text={item.text} /></p>
+            </section>
+          ))}
+          {panel.contact && <button type="button" className={styles.button} onClick={() => openContact(panel.contact ?? 'geral')}>Pedir orçamento</button>}
+        </>
+      )}
+    </Dialog>
+  );
+}
+
+function ConciergePanel({ onNavigate }: { onNavigate: () => void }) {
+  const [answers, setAnswers] = useState<Answers>({ needs: [], scope: null });
+  return (
+    <>
+      <h2 className={styles.dialogTitle}>{receptionCopy.pt.title}</h2>
+      <p>{receptionCopy.pt.lead}</p>
+      <Concierge lang="pt" answers={answers} onChange={setAnswers} triageHref={receptionHref('pt', answers)} onNavigate={onNavigate} />
+    </>
+  );
+}
+
+/** Resumo do serviço. O conteúdo completo e a triagem ficam a um clique. */
+function ServicePanel({ id, quote }: { id: ServiceId; quote?: string }) {
+  const { title, need, summary, deliverables } = serviceSummary(id, 'pt');
+  const copy = servicesCopy.pt;
+  return (
+    <>
+      {quote && <p className={styles.quote}>{quote}</p>}
+      <h2 className={styles.dialogTitle}>{title}</h2>
+      <p className={styles.need}>{need}</p>
+      <p>{summary}</p>
+      {deliverables.length > 0 && (
+        <details className={styles.details}>
+          <summary>{copy.deliveryLabel}</summary>
+          <ul>{deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+        </details>
+      )}
+      <div className={styles.actions}>
+        <a className={styles.button} href={triageHref(serviceById(id).track, 'pt')}>{copy.cta}</a>
+        <a className={styles.buttonGhost} href={serviceHref(id, 'pt')}>{receptionCopy.pt.service}</a>
+      </div>
+    </>
+  );
+}
+
+function ContactDialog() {
+  const contact = useUniverse((s) => s.contact);
+  const openContact = useUniverse((s) => s.openContact);
+  const closeContact = useUniverse((s) => s.closeContact);
+  const [note, setNote] = useState('');
+  const message = useRef<HTMLParagraphElement>(null);
+  const topic = contactTopics.find((item) => item.id === contact) ?? contactTopics[contactTopics.length - 1];
+  useEffect(() => { setNote(''); }, [contact]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(topic.message);
+      setNote('Copiado — é só colar na conversa.');
+    } catch {
+      const selection = window.getSelection();
+      if (message.current && selection) selection.selectAllChildren(message.current);
+      setNote('Selecione o texto acima e copie.');
+    }
+  }
+
+  return (
+    <Dialog open={contact !== null} onClose={closeContact} label="Pedir orçamento" className={styles.sheet}>
+      <h2 className={styles.dialogTitle}>Pedir orçamento</h2>
+      <p>Escolha a frente, copie a mensagem e me envie no Instagram <strong>@paloma.albieri</strong>. Eu respondo com os próximos passos.</p>
+      <div className={styles.topics} role="group" aria-label="Assunto">
+        {contactTopics.map((item) => (
+          <button key={item.id} type="button" aria-pressed={item.id === topic.id} onClick={() => openContact(item.id)}>{item.label}</button>
+        ))}
+      </div>
+      <p ref={message} className={styles.message}>{topic.message}</p>
+      <div className={styles.actions}>
+        <button type="button" className={styles.button} onClick={copy}>Copiar mensagem</button>
+        <a className={styles.buttonGhost} href="https://www.instagram.com/paloma.albieri" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
+      </div>
+      <p role="status" className={styles.note}>{note}</p>
+      <p className={styles.alternatives}>
+        Prefere outro caminho?{' '}
+        <a href={`https://wa.me/817020122563?text=${encodeURIComponent(topic.message)}`} target="_blank" rel="noopener noreferrer"
+          onClick={() => trackContactClick('whatsapp', 'pt')}>WhatsApp</a>{' '}ou{' '}
+        <Link href="/pt/triagem" onClick={closeContact}>formulário de triagem</Link>.
+      </p>
+    </Dialog>
+  );
+}

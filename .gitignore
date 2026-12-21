@@ -36,3 +36,7 @@ tsconfig.tsbuildinfo
 
 # OS files
 Thumbs.db
+
+# Playwright
+test-results
+.next-universo

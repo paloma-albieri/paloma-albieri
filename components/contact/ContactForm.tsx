@@ -22,7 +22,7 @@ const questions = [
   ['decision_context', 'question_decision']
 ] as const;
 
-export function ContactForm({ track = 'home' }: { track?: ContactTrack }) {
+export function ContactForm({ track = 'home', initialMessage }: { track?: ContactTrack; initialMessage?: string }) {
   const t = useTranslations('contact');
   const lang = useLocale();
   const formId = useId();
@@ -30,6 +30,18 @@ export function ContactForm({ track = 'home' }: { track?: ContactTrack }) {
   const [ready, setReady] = useState(false);
   const [triageDepth, setTriageDepth] = useState<TriageDepth>('quick');
   const started = useRef(false);
+  const feedback = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === 'ok' || status === 'error') feedback.current?.focus();
+  }, [status]);
+  // A sugestão acompanha as respostas da recepção até a pessoa editar o texto.
+  const message = useRef<HTMLTextAreaElement>(null);
+  const suggestion = useRef(initialMessage ?? '');
+  useEffect(() => {
+    const next = initialMessage ?? '';
+    if (message.current?.value === suggestion.current) message.current.value = next;
+    suggestion.current = next;
+  }, [initialMessage]);
   useEffect(() => setReady(true), []);
   const busy = !ready || status === 'sending';
   const fieldClass = 'field-line w-full min-w-0 border-0 border-b border-line bg-transparent py-3 text-base text-ink-dark focus:border-shock';
@@ -84,7 +96,7 @@ export function ContactForm({ track = 'home' }: { track?: ContactTrack }) {
 
   if (status === 'ok') {
     return (
-      <div role="status" className="contact-success bg-paper-light p-2 text-ink-dark">
+      <div ref={feedback} tabIndex={-1} role="status" className="contact-success bg-paper-light p-2 text-ink-dark">
         <p className="label-mono text-accent">{t('success_marker')}</p>
         <h3 className="mt-6 font-serif text-3xl font-semibold leading-tight">{t('success_title')}</h3>
         <p className="mt-5 text-base leading-relaxed">{t('success_message')}</p>
@@ -168,7 +180,7 @@ export function ContactForm({ track = 'home' }: { track?: ContactTrack }) {
           {questions.map(([name, label], index) => (
             <label key={name} hidden={!complete && name !== 'message'} className="min-w-0 text-sm leading-relaxed text-ink-dark">
               <span>{complete ? `${index + 1}. ${t(label)}` : t('quick_question')}</span>
-              <textarea name={name} required={complete || name === 'message'} rows={name === 'message' ? 3 : 2} className={`${fieldClass} resize-y`} />
+              <textarea ref={name === 'message' ? message : undefined} name={name} required={complete || name === 'message'} rows={name === 'message' ? (initialMessage ? 7 : 3) : 2} defaultValue={name === 'message' ? initialMessage : undefined} className={`${fieldClass} resize-y`} />
             </label>
           ))}
           <label hidden={!complete} className="min-w-0 text-sm leading-relaxed text-ink-dark">
@@ -210,6 +222,7 @@ export function ContactForm({ track = 'home' }: { track?: ContactTrack }) {
         </div>
       </fieldset>
       <div className="flex flex-col items-start gap-5 border-t border-line pt-6">
+        <a href={`/${lang}/privacidade`} className="text-sm underline underline-offset-4">{t('privacy')}</a>
         <p className="text-sm leading-relaxed text-secondary">{t('form_reassurance')}</p>
         <button type="submit" disabled={busy} className="contact-submit cta-pill cta-filled-shock disabled:opacity-70">
           {status === 'sending' && <span className="submit-spinner" aria-hidden="true" />}
@@ -218,7 +231,7 @@ export function ContactForm({ track = 'home' }: { track?: ContactTrack }) {
         </button>
       </div>
       {status === 'error' && (
-        <div role="alert" className="border border-line bg-paper-rose p-4 text-sm leading-relaxed text-ink-dark">
+        <div ref={feedback} tabIndex={-1} role="alert" className="border border-line bg-paper-rose p-4 text-sm leading-relaxed text-ink-dark">
           <p className="label-mono mb-2 text-accent">{t('error_marker')}</p>
           <p>{t('error_message')}</p>
           <a href="mailto:contato@palomaalbieri.com" className="mt-3 inline-flex items-center gap-2 underline underline-offset-4">

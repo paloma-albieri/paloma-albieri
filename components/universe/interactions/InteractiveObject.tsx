@@ -1,0 +1,80 @@
+'use client';
+
+import { useRef, type ReactNode } from 'react';
+import { Html } from '@react-three/drei';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { MathUtils, type Group, type Mesh } from 'three';
+import type { InteractiveObjectDef } from '@/lib/universe/types';
+import { AssetSlot } from '../assets/AssetSlot';
+import { useUniverse } from '../state/store';
+import styles from '../ui/universe.module.css';
+
+/** Acima disso, em pixels, o gesto é navegação de câmera e não clique. */
+const DRAG_THRESHOLD = 8;
+
+export function InteractiveObject({ def, children }: { def: InteractiveObjectDef; children: ReactNode }) {
+  const inner = useRef<Group>(null);
+  const marker = useRef<Mesh>(null);
+  const eggStart = useRef({ nonce: 0, at: 0 });
+  const lift = useRef(0);
+  const hovered = useUniverse((s) => s.hovered === def.id);
+  const egg = useUniverse((s) => (s.egg?.objectId === def.id ? s.egg : null));
+  const reduced = useUniverse((s) => s.reducedMotion);
+  const setHovered = useUniverse((s) => s.setHovered);
+  const interact = useUniverse((s) => s.interact);
+
+  useFrame(({ clock }, delta) => {
+    const t = clock.elapsedTime;
+    const dt = Math.min(delta, 0.1);
+    if (marker.current) {
+      marker.current.position.y = def.markerY + (reduced ? 0 : Math.sin(t * 2.4 + def.position[0]) * 0.07);
+      if (!reduced) marker.current.rotation.y = t * 1.2;
+      marker.current.scale.setScalar(MathUtils.damp(marker.current.scale.x, hovered ? 1.7 : 1, 12, dt));
+    }
+    if (!inner.current) return;
+    let hop = 0;
+    let wiggle = 0;
+    if (egg && !reduced) {
+      if (eggStart.current.nonce !== egg.nonce) eggStart.current = { nonce: egg.nonce, at: t };
+      const age = t - eggStart.current.at;
+      const fade = Math.max(0, 1 - age / 1.2);
+      if (egg.fx === 'hop') hop = Math.abs(Math.sin(age * 8)) * 0.35 * fade;
+      if (egg.fx === 'wiggle') wiggle = Math.sin(age * 26) * 0.045 * fade;
+    }
+    lift.current = MathUtils.damp(lift.current, hovered && def.animation === 'lift' && !reduced ? 0.12 : 0, 12, dt);
+    inner.current.position.y = lift.current + hop;
+    inner.current.rotation.z = wiggle;
+  });
+
+  const onClick = (event: ThreeEvent<MouseEvent>) => {
+    event.stopPropagation();
+    if (event.delta <= DRAG_THRESHOLD) interact(def);
+  };
+
+  return (
+    <group position={def.position} rotation={def.rotation} scale={def.scale ?? 1} name={def.id}>
+      <group ref={inner}><AssetSlot id={def.model}>{children}</AssetSlot></group>
+      {/* Área de clique: não é desenhada, mas o raycaster a atinge. */}
+      <mesh
+        position={def.hitArea.offset}
+        visible={false}
+        onClick={onClick}
+        onPointerOver={(event) => { event.stopPropagation(); if (event.pointerType === 'mouse') setHovered(def.id); }}
+        onPointerOut={() => { const s = useUniverse.getState(); if (s.hovered === def.id && !s.entering) setHovered(null); }}
+      >
+        <boxGeometry args={def.hitArea.size} />
+      </mesh>
+      <mesh ref={marker} position={[0, def.markerY, 0]}>
+        <octahedronGeometry args={[0.13]} />
+        <meshBasicMaterial color={hovered ? '#F2C230' : '#FFF6E0'} toneMapped={false} />
+      </mesh>
+      {(hovered || egg) && (
+        <Html position={[0, def.markerY + 0.35, 0]} center zIndexRange={[4, 0]} style={{ pointerEvents: 'none' }}>
+          {egg
+            ? <div className={styles.speech}>{egg.text}</div>
+            : <div className={styles.label}><strong>{def.name}</strong><span>{def.hint}</span></div>}
+        </Html>
+      )}
+    </group>
+  );
+}

@@ -40,7 +40,7 @@ export default function PalomaAlbieriCasePage({ params }: { params: { lang: Loca
   const resultHighlights = t.raw('result_highlights') as string[];
 
   return (
-    <main className="bg-paper-light pt-24 text-ink-dark">
+    <main id="conteudo-principal" tabIndex={-1} className="bg-paper-light pt-32 text-ink-dark xl:pt-24">
       <section className="container-shell section-pad">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>

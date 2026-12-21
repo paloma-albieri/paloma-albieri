@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import type { Locale } from '@/lib/i18n/config';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
@@ -20,6 +20,7 @@ export function Header({ lang }: { lang: Locale }) {
   const t = useTranslations();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
@@ -50,9 +51,19 @@ export function Header({ lang }: { lang: Locale }) {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper text-ink"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}>
+      <a href="#conteudo-principal" className="skip-link"
+        onClick={() => document.getElementById('conteudo-principal')?.focus()}>
+        {lang === 'pt' ? 'Pular para o conteúdo' : '本文へ移動'}
+      </a>
       <div className="container-shell flex items-center justify-between gap-4 py-3">
-        <a href={`/${lang}`} className="flex min-w-0 items-center gap-3" aria-label="Paloma Albieri">
+        <a href={`/${lang}`} className="flex min-h-11 min-w-0 items-center gap-3" aria-label="Paloma Albieri">
           <Image src="/favicon.svg" alt="" width={40} height={40} className="shrink-0" unoptimized />
           <span className="truncate font-sans text-xs font-semibold uppercase tracking-wider sm:text-sm xl:hidden 2xl:block">Paloma Albieri</span>
         </a>
@@ -64,19 +75,21 @@ export function Header({ lang }: { lang: Locale }) {
           <div className="inline-flex rounded-sm border border-line font-mono text-[10px] uppercase">
             {(['pt', 'jp'] as const).map((locale) => (
               <a key={locale} href={switchPath(locale)} aria-current={lang === locale ? 'true' : undefined}
-                className={clsx('px-2 py-2 transition-colors', lang === locale ? 'bg-ink text-paper' : 'hover:text-shock')}>
+                lang={locale === 'jp' ? 'ja' : 'pt-BR'}
+                aria-label={locale === 'jp' ? '日本語' : 'Português'}
+                className={clsx('inline-flex min-h-11 min-w-11 items-center justify-center px-2 py-2 transition-colors', lang === locale ? 'bg-ink text-paper' : 'hover:text-shock')}>
                 {locale.toUpperCase()}
               </a>
             ))}
           </div>
           <button
+            ref={menuButton}
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-line hover:text-shock xl:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-sm border border-line hover:text-shock xl:hidden"
             aria-label={lang === 'pt' ? (menuOpen ? 'Fechar menu' : 'Abrir menu') : (menuOpen ? 'メニューを閉じる' : 'メニューを開く')}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false); }}
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>

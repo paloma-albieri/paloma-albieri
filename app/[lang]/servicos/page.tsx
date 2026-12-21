@@ -15,7 +15,7 @@ const icons = [Layout, Workflow, Boxes, Compass];
 export default function ServicesPage({ params }: { params: { lang: Locale } }) {
   const copy = servicesCopy[params.lang];
   return (
-    <main className="pt-28 xl:pt-20">
+    <main id="conteudo-principal" tabIndex={-1} className="pt-32 xl:pt-20">
       <section className="border-b border-line bg-paper-light text-ink-dark">
         <div className="container-shell py-12 sm:py-16">
           <ScrollReveal>

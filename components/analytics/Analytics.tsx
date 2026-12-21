@@ -95,6 +95,7 @@ export function Analytics({ measurementId }: { measurementId: string }) {
           </button>
         </div>
         <p id={`${dialogId}-description`} className="mt-5 text-sm leading-relaxed">{t('description')}</p>
+        <a href={`/${language}/privacidade`} onClick={dismiss} className="mt-4 inline-block text-sm underline underline-offset-4">{t('privacy')}</a>
         <div className="mt-6 grid gap-3">
           <button type="button" onClick={() => choose('granted')} className="min-h-12 rounded-sm border border-shock bg-paper-rose px-4 py-3 text-sm font-semibold">{t('accept')}</button>
           <button type="button" onClick={() => choose('denied')} className="min-h-12 rounded-sm border border-line px-4 py-3 text-sm">{t('reject')}</button>

@@ -18,7 +18,10 @@ const inPrototype = (text: string) => expect(prototype.includes(text), `no prot�
 test('nenhuma rota de NPC atravessa obstáculos', () => {
   expect(routeCollisions(routes.plazaVisitor, 'city')).toEqual([]);
   expect(routeCollisions(routes.plazaCat, 'city')).toEqual([]);
+  for (const route of [routes.eastSidewalk, routes.shopSidewalk, routes.southSidewalk, routes.crosser, routes.parkWalk]) expect(routeCollisions(route, 'city')).toEqual([]);
   expect(routeCollisions(routes.labTeam, 'sites')).toEqual([]);
+  expect(routeCollisions(routes.homeCat, 'quem')).toEqual([]);
+  expect(routeCollisions(routes.socialTeam, 'social')).toEqual([]);
   expect(routeCollisions(routes.shopCat, 'inzaggi')).toEqual([]);
   expect(routeCollisions(routes.shopVisitor, 'inzaggi')).toEqual([]);
 });
@@ -129,7 +132,9 @@ test('produtos, easter eggs, status e mensagens do protótipo foram preservados'
     expect(tags.some((tag) => tag.includes(`data-name="${name}"`) && tag.includes(`data-price="${price}"`) && tag.includes(`data-url="${url}"`)), name).toBe(true);
   }
   const eggs = Object.values(pages).flatMap((page) => page.eggs.map((entry) => entry.text));
-  expect(eggs.sort()).toEqual([...prototype.matchAll(/data-egg="([^"]+)"/g)].map((match) => match[1]).sort());
+  // Única troca pedida pela Paloma: o café dela é quente.
+  const original = [...prototype.matchAll(/data-egg="([^"]+)"/g)].map((match) => match[1].replace('Tem café gelado, bolo e', 'Tem bolo, docinhos e'));
+  expect(eggs.sort()).toEqual(original.sort());
   for (const { message } of contactTopics) inPrototype(message);
   for (const { text } of Object.values(constructionContent)) inPrototype(text);
   for (const { name, description, tag } of establishments) {
@@ -145,7 +150,9 @@ test('todo parágrafo e título do protótipo existe no conteúdo extraído', ()
   const body = prototype.slice(prototype.indexOf('id="view-quem"'), prototype.indexOf('id="view-soon"')).replace(/<svg[\s\S]*?<\/svg>/g, '');
   const missing = [...body.matchAll(/<(p|h1|h2|h3)(?: [^>]*)?>([\s\S]*?)<\/\1>/g)].map((match) => plain(match[2])).filter((text) => text && !text.startsWith('¥'))
     .filter((text) => !extracted.includes(text) && !products.some((product) => product.name === text));
-  expect(missing).toEqual([]);
+  // Troca decidida pela Paloma: o Social Media é direção de conteúdo, não gestão diária do perfil.
+  expect(missing).toEqual(['Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade.']);
+
 });
 
 test('os estados de animação produzem poses distintas', () => {

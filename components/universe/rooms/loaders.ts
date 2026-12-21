@@ -1,5 +1,8 @@
-/** Cada sala é um arquivo à parte, baixado só quando o visitante decide entrar. */
+/** Cada cena é um arquivo à parte: a sala só é baixada quando o visitante decide entrar. */
 export const roomLoaders = {
+  city: () => import('../world/City'),
+  quem: () => import('./QuemRoom'),
+  social: () => import('./SocialRoom'),
   sites: () => import('./SitesRoom'),
   inzaggi: () => import('./InzaggiRoom')
 };

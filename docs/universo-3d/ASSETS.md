@@ -1,6 +1,6 @@
 # Assets 3D
 
-A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 30 itens estão em `blockout`: geometria por código, provisória.
+A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 63 itens estão em `blockout`: geometria por código, provisória.
 
 ## Trocar um blockout por um GLB
 
@@ -70,6 +70,39 @@ Limites de hoje:
 28. `prop.cat-toy`
 29. `prop.cat-sleeping-bag`
 30. `prop.shop-counter`
+31. `building.quem`: casinha da Paloma.
+32. `room.quem`: sala da casinha.
+33. `prop.fridge`
+34. `prop.pole`
+35. `prop.address-board`
+36. `prop.bookshelf`
+37. `prop.coffee-table`
+38. `building.lot`
+39. `prop.coffee-maker`
+40. `prop.sweets`
+41. `prop.work-desk`
+42. `prop.key-rack`
+43. `prop.mirror`
+44. `prop.wall-photos`
+45. `prop.record-player`
+46. `prop.floor-lamp`
+47. `prop.bed`
+48. `building.social`
+49. `room.social`
+50. `prop.puzzle`
+51. `prop.toolbox`
+52. `prop.telescope`
+53. `prop.easel`
+54. `prop.globe`
+55. `prop.instagram-phone`
+56. `prop.post-basket`
+57. `prop.profile-mirror`
+58. `prop.compass`
+59. `prop.content-calendar`
+60. `prop.clapperboard`
+61. `prop.results-screen`
+62. `prop.ring-light`
+63. `prop.talk-table`
 
 **Fase 4, ainda fora do manifesto:** prédio e sala dos outros seis endereços, e os seis produtos da INZAGGI (precisam de fotos ou medidas reais).
 

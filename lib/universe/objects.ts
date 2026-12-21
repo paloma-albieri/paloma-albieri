@@ -1,7 +1,7 @@
 import { receptionCopy } from '@/lib/content/concierge';
 import { serviceSummary } from '@/lib/content/services';
-import { egg, pages, products } from './content';
-import type { InteractiveObjectDef, SceneId } from './types';
+import { constructionContent, egg, pages, products } from './content';
+import type { ContentSection, InteractiveObjectDef, SceneId } from './types';
 
 const proofs = pages.sites.sections.find((section) => section.kicker === 'Trabalhos e provas');
 
@@ -14,16 +14,43 @@ function productId(start: string): string {
   return found[0].id;
 }
 
+const essence = pages.quem.sections.find((section) => section.kicker === 'Como eu penso');
+
 const cityObjects: InteractiveObjectDef[] = [
   {
     id: 'predio-sites', name: 'Sites e Sistemas', hint: 'Entrar', type: 'building', model: 'building.sites',
-    position: [-5, 0, -5.2], hitArea: { size: [8.6, 7.4, 7], offset: [0, 3.7, 0] }, markerY: 9.2, animation: 'none',
+    position: [20.5, 0, -9.4], hitArea: { size: [8.6, 7.4, 7], offset: [0, 3.7, 0] }, markerY: 9.2, animation: 'none',
     action: { enter: 'sites' }
   },
   {
     id: 'predio-inzaggi', name: 'INZAGGI Store', hint: 'Entrar', type: 'building', model: 'building.inzaggi',
-    position: [5.2, 0, -9.3], hitArea: { size: [6.8, 5, 5.4], offset: [0, 2.5, 0] }, markerY: 6, animation: 'none',
+    position: [-8.4, 0, 20.3], hitArea: { size: [6.8, 5, 5.4], offset: [0, 2.5, 0] }, markerY: 6, animation: 'none',
     action: { enter: 'inzaggi' }
+  },
+  {
+    id: 'predio-quem', name: 'Quem é a Paloma', hint: 'Entrar', type: 'building', model: 'building.quem',
+    position: [-6.2, 0, -5.4], scale: 1.35, hitArea: { size: [5.2, 4.8, 4.8], offset: [0, 2.4, 0] }, markerY: 5.9, animation: 'none',
+    action: { enter: 'quem' }
+  },
+  {
+    id: 'predio-social', name: 'Social Media', hint: 'Entrar', type: 'building', model: 'building.social',
+    position: [19.5, 0, 0], hitArea: { size: [6.3, 5.4, 5], offset: [0, 2.7, 0] }, markerY: 6.5, animation: 'none',
+    action: { enter: 'social' }
+  },
+  {
+    id: 'obra-ugc', name: 'UGC Creator', hint: 'Já atendo; o prédio está em construção', type: 'building', model: 'building.lot',
+    position: [19.6, 0, 6.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
+    action: { panel: { kicker: pages.ugc.hero.kicker, title: pages.ugc.hero.title, items: [{ title: pages.ugc.hero.title, text: pages.ugc.hero.text }], link: { label: 'Ver a página de UGC', href: '/pt/universo/ugc-creator' } } }
+  },
+  {
+    id: 'obra-pet', name: 'Mãe de Pet', hint: 'Em construção', type: 'building', model: 'building.lot',
+    position: [4, 0, 20.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
+    action: { panel: { kicker: constructionContent.pet.kicker, title: constructionContent.pet.title, items: [{ title: constructionContent.pet.title, text: constructionContent.pet.text }] } }
+  },
+  {
+    id: 'obra-pokercat', name: 'PokerCat', hint: 'Em construção', type: 'building', model: 'building.lot',
+    position: [20.4, 0, 20.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
+    action: { panel: { kicker: constructionContent.pokercat.kicker, title: constructionContent.pokercat.title, items: [{ title: constructionContent.pokercat.title, text: constructionContent.pokercat.text }] } }
   },
   {
     id: 'recepcao', name: receptionCopy.pt.name, hint: receptionCopy.pt.hint, type: 'building', model: 'building.reception',
@@ -138,7 +165,200 @@ const inzaggiObjects: InteractiveObjectDef[] = [
   }
 ];
 
-export const sceneObjects: Record<SceneId, InteractiveObjectDef[]> = { city: cityObjects, sites: sitesObjects, inzaggi: inzaggiObjects };
+function sectionOf(sections: ContentSection[], kicker: string): ContentSection {
+  const found = sections.find((section) => section.kicker === kicker);
+  if (!found) throw new Error(`Seção "${kicker}" não encontrada`);
+  return found;
+}
+const manner = sectionOf(pages.quem.sections, 'Meu jeito');
+const clarity = sectionOf(pages.social.sections, 'Comece por aqui');
+
+/** Painel com um item da seção: o mesmo texto que aparece na página em HTML. */
+function textPanel(section: ContentSection, title: string) {
+  const found = section.principles?.find((item) => item.title === title);
+  if (!found) throw new Error(`Texto "${title}" não encontrado`);
+  return { kicker: section.kicker, title: found.title, items: [found] };
+}
+
+/** Um princípio de "Como eu penso", com o texto original. */
+function essencePanel(title: string) {
+  const found = essence?.principles?.find((item) => item.title === title);
+  if (!found) throw new Error(`Princípio "${title}" não encontrado`);
+  return { kicker: essence?.kicker ?? '', title: found.title, items: [found] };
+}
+
+const quemObjects: InteractiveObjectDef[] = [
+  {
+    id: 'geladeira', name: 'Geladeira', hint: 'Abrir a geladeira', type: 'device', model: 'prop.fridge',
+    position: [-6.3, 0, -5], hitArea: { size: [1.25, 2.4, 1.1], offset: [0, 1.2, 0] }, markerY: 2.65, animation: 'none',
+    action: { egg: egg('quem', 'Abrir a geladeira') }
+  },
+  {
+    id: 'cafeteira', name: 'Cafeteira', hint: 'Passar um café', type: 'device', model: 'prop.coffee-maker',
+    position: [-5, 1.01, -5.1], hitArea: { size: [1.2, 1, 0.8], offset: [0.2, 0.45, 0] }, markerY: 1.3, animation: 'none',
+    action: { egg: { text: 'Café quentinho saindo! Aceita uma xícara?', fx: 'glow' } }
+  },
+  {
+    id: 'doces', name: 'Bolo e docinhos', hint: 'Pegar um docinho', type: 'furniture', model: 'prop.sweets',
+    position: [-2.45, 1.01, -5.1], hitArea: { size: [1.1, 0.7, 0.8], offset: [0.2, 0.3, 0] }, markerY: 0.95, animation: 'none',
+    action: { egg: { text: 'Pode pegar! Café sem docinho não tem graça.', fx: 'hop' } }
+  },
+  {
+    id: 'mural-frentes', name: 'Mural dos endereços', hint: 'Por onde você quer começar?', type: 'furniture', model: 'prop.address-board',
+    position: [-0.55, 0, -5.52], hitArea: { size: [2.7, 2, 0.4], offset: [0, 2.55, 0] }, markerY: 3.85, animation: 'none',
+    action: { directory: true }
+  },
+  {
+    id: 'mesa-trabalho', name: 'Mesa de trabalho', hint: 'O que eu faço', type: 'device', model: 'prop.work-desk',
+    position: [2.3, 0, -4.95], hitArea: { size: [2.3, 1.95, 1.5], offset: [0, 0.97, 0.2] }, markerY: 2.1, animation: 'none',
+    action: { panel: { kicker: pages.quem.hero.kicker, title: pages.quem.hero.title, items: [{ title: pages.quem.hero.title, text: pages.quem.hero.text }], link: { label: 'Entrar em Sites e Sistemas', href: '/pt/universo/sites-e-sistemas' } } }
+  },
+  {
+    id: 'chaves', name: 'Porta-chaves', hint: 'Uma chave para cada frente', type: 'furniture', model: 'prop.key-rack',
+    position: [2.3, 0.15, -5.55], hitArea: { size: [1.8, 0.95, 0.4], offset: [0, 2.6, 0] }, markerY: 3.35, animation: 'none',
+    action: { panel: essencePanel('Uma frente, um endereço') }
+  },
+  {
+    id: 'espelho', name: 'Espelho', hint: 'Autenticidade', type: 'furniture', model: 'prop.mirror',
+    position: [4.15, 0, -5.3], hitArea: { size: [0.95, 2, 0.5], offset: [0, 1, 0] }, markerY: 2.2, animation: 'none',
+    action: { panel: { kicker: essence?.kicker ?? '', title: essence?.title ?? '', items: [{ title: essence?.title ?? '', text: essence?.lead ?? '' }] } }
+  },
+  {
+    id: 'estante-livros', name: 'Estante', hint: 'Como eu penso', type: 'furniture', model: 'prop.bookshelf',
+    position: [5.85, 0, -5.3], hitArea: { size: [1.9, 2.7, 0.7], offset: [0, 1.35, 0] }, markerY: 2.95, animation: 'none',
+    action: { panel: { kicker: essence?.kicker ?? '', title: essence?.title ?? '', items: essence?.principles ?? [] } }
+  },
+  {
+    id: 'fotos', name: 'Quadrinhos da parede', hint: 'Vida real faz parte', type: 'furniture', model: 'prop.wall-photos',
+    position: [-7.12, 0, -2.6], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.5, 1.4, 0.4], offset: [0, 2.6, 0] }, markerY: 3.6, animation: 'none',
+    action: { panel: essencePanel('Vida real faz parte') }
+  },
+  {
+    id: 'toca-discos', name: 'Vitrola', hint: 'Colocar um disco', type: 'device', model: 'prop.record-player',
+    position: [-6.75, 0, -2.6], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.5, 1.2, 0.8], offset: [0, 0.6, 0] }, markerY: 1.5, animation: 'none',
+    action: { egg: { text: 'Disco girando! Trabalhar com ritmo é outra coisa.', fx: 'glow' } }
+  },
+  {
+    id: 'abajur', name: 'Abajur', hint: 'Clareza para contratar', type: 'device', model: 'prop.floor-lamp',
+    position: [-6.6, 0, 2.75], hitArea: { size: [0.8, 2.1, 0.8], offset: [0, 1.05, 0] }, markerY: 2.35, animation: 'none',
+    action: { egg: { text: 'Luz acesa: aqui tudo fica claro.', fx: 'glow' }, panel: essencePanel('Clareza para contratar') }
+  },
+  {
+    id: 'pole', name: 'Pole', hint: 'Girar no pole', type: 'furniture', model: 'prop.pole',
+    position: [4.7, 0, 1.6], hitArea: { size: [1.7, 3.7, 1.7], offset: [0, 1.85, 0] }, markerY: 4.05, animation: 'none',
+    action: { egg: egg('quem', 'Girar no pole') }
+  },
+  {
+    id: 'mesa-cafe', name: 'Mesinha do café', hint: 'Conversar sobre um projeto', type: 'furniture', model: 'prop.coffee-table',
+    position: [-2.6, 0, 1], hitArea: { size: [1.7, 0.85, 1.7], offset: [0, 0.42, 0] }, markerY: 1.4, animation: 'lift',
+    action: { concierge: true }
+  },
+  {
+    id: 'cama', name: 'Cama', hint: 'Espiar o cochilo', type: 'furniture', model: 'prop.bed',
+    position: [-5.75, 0, 4.4], hitArea: { size: [2.6, 1.2, 2.2], offset: [0, 0.6, 0] }, markerY: 1.7, animation: 'none',
+    action: { egg: { text: 'Shhh… tem gato dormindo.', fx: 'glow' } }
+  },
+  {
+    id: 'torre-casa', name: 'Arranhador dos gatos', hint: 'Conhecer a INZAGGI Store', type: 'furniture', model: 'prop.cat-tower',
+    position: [6.3, 0, -2.2], hitArea: { size: [1.9, 2.8, 1.5], offset: [0, 1.4, 0] }, markerY: 3.2, animation: 'none',
+    action: { panel: { kicker: pages.inzaggi.hero.kicker, title: pages.inzaggi.hero.title, items: [{ title: pages.inzaggi.hero.title, text: pages.inzaggi.hero.text }], link: { label: 'Entrar na INZAGGI Store', href: '/pt/universo/inzaggi-store' } } }
+  },
+  {
+    id: 'paloma-casa', name: 'Paloma', hint: 'Dizer oi', type: 'character', model: 'character.paloma',
+    position: [0.2, 0, -1.7], rotation: [0, 0.6, 0], hitArea: { size: [0.95, 1.9, 0.95], offset: [0, 0.95, 0] }, markerY: 2.3, animation: 'none',
+    action: { egg: { text: pages.quem.speech, fx: 'wave' } }
+  },
+  {
+    id: 'gato-casa', name: 'Gatinho da casa', hint: 'Fazer carinho', type: 'cat', model: 'character.cat',
+    position: [1.2, 0, 4.6], rotation: [0, 0.4, 0], hitArea: { size: [0.9, 1, 1.1], offset: [0, 0.45, 0] }, markerY: 1.15, animation: 'none',
+    action: { egg: egg('quem', 'Fazer carinho no gato') }
+  },
+  {
+    id: 'quebra-cabeca', name: 'Quebra-cabeça', hint: 'Estratégica, analítica e observadora', type: 'furniture', model: 'prop.puzzle',
+    position: [0.95, 0, 1.3], hitArea: { size: [1.8, 1, 1.4], offset: [0, 0.5, 0] }, markerY: 1.5, animation: 'lift',
+    action: { panel: textPanel(manner, 'Estratégica, analítica e observadora') }
+  },
+  {
+    id: 'ferramentas', name: 'Caixa de ferramentas', hint: 'Eu também construo', type: 'furniture', model: 'prop.toolbox',
+    position: [6.6, 0, 3], rotation: [0, 0.3, 0], hitArea: { size: [1.4, 1.2, 1.4], offset: [0, 0.6, 0.2] }, markerY: 1.5, animation: 'lift',
+    action: { panel: textPanel(manner, 'Eu também construo') }
+  },
+  {
+    id: 'telescopio', name: 'Telescópio', hint: 'Curiosa', type: 'furniture', model: 'prop.telescope',
+    position: [-3, 0, 4.7], rotation: [0, -0.5, 0], hitArea: { size: [1.5, 2, 1], offset: [-0.2, 1, 0] }, markerY: 2.3, animation: 'lift',
+    action: { panel: textPanel(manner, 'Curiosa') }
+  },
+  {
+    id: 'atelie', name: 'Cavalete', hint: 'Criativa', type: 'furniture', model: 'prop.easel',
+    position: [3.4, 0, 4.7], rotation: [0, 0.45, 0], hitArea: { size: [2, 1.9, 1.1], offset: [0.3, 0.95, 0] }, markerY: 2.1, animation: 'lift',
+    action: { panel: textPanel(manner, 'Criativa') }
+  },
+  {
+    id: 'globo', name: 'Globo', hint: 'Girar: atuação remota', type: 'furniture', model: 'prop.globe',
+    position: [6.6, 0, -0.2], hitArea: { size: [1.3, 1.9, 1.3], offset: [0, 0.95, 0] }, markerY: 2.1, animation: 'none',
+    action: { egg: { text: 'Pode apontar para qualquer lugar!', fx: 'spin' }, panel: textPanel(manner, 'Atuação remota') }
+  },
+  {
+    id: 'celular-instagram', name: 'Celular gigante', hint: 'Ver o meu Instagram', type: 'device', model: 'prop.instagram-phone',
+    position: [-7.08, 0, 4.5], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.4, 2.4, 0.4], offset: [0, 2.55, 0] }, markerY: 3.95, animation: 'none',
+    action: { panel: { kicker: '@paloma.albieri', title: 'Me acompanhe no Instagram', items: [{ title: 'Me acompanhe no Instagram', text: 'É lá que eu mostro os bastidores, os projetos e o dia a dia. Também é um bom lugar para me chamar.' }], link: { label: 'Abrir @paloma.albieri', href: 'https://www.instagram.com/paloma.albieri' } } }
+  }
+];
+
+const socialObjects: InteractiveObjectDef[] = [
+  {
+    id: 'cesto-posts', name: 'Cesto de posts', hint: 'O que custa postar por postar', type: 'furniture', model: 'prop.post-basket',
+    position: [-4.3, 0, 3.2], rotation: [0, 0.5, 0], hitArea: { size: [1.7, 1.6, 1.8], offset: [0, 0.8, 0.2] }, markerY: 1.95, animation: 'lift',
+    action: { panel: { kicker: clarity.kicker, title: clarity.title, items: [{ title: clarity.title, text: clarity.lead ?? '' }], contact: 'social' } }
+  },
+  {
+    id: 'espelho-perfil', name: 'Espelho do perfil', hint: 'O que as pessoas entendem?', type: 'furniture', model: 'prop.profile-mirror',
+    position: [-3.9, 0, -4.1], hitArea: { size: [1.5, 2.7, 0.7], offset: [0, 1.35, 0] }, markerY: 3, animation: 'none',
+    action: { panel: { ...textPanel(clarity, 'O que as pessoas entendem quando veem o seu perfil?'), contact: 'social' } }
+  },
+  {
+    id: 'bussola', name: 'Bússola', hint: 'Sobre o que falar?', type: 'furniture', model: 'prop.compass',
+    position: [-3.6, 0, -1.2], hitArea: { size: [1.4, 1.4, 1.4], offset: [0, 0.7, 0] }, markerY: 1.75, animation: 'lift',
+    action: { panel: { ...textPanel(clarity, 'Sobre o que a sua empresa deve falar?'), contact: 'social' } }
+  },
+  {
+    id: 'calendario', name: 'Calendário', hint: 'O que postar, e quando?', type: 'furniture', model: 'prop.content-calendar',
+    position: [-0.8, 0, -4.7], hitArea: { size: [2.9, 2.2, 0.4], offset: [0, 2.6, 0] }, markerY: 3.95, animation: 'none',
+    action: { panel: { ...textPanel(clarity, 'O que postar, e quando?'), contact: 'social' } }
+  },
+  {
+    id: 'claquete', name: 'Claquete', hint: 'Como virar conteúdo?', type: 'device', model: 'prop.clapperboard',
+    position: [3.6, 0, 0.4], rotation: [0, 0.35, 0], hitArea: { size: [2.3, 1.8, 1.4], offset: [0, 0.9, 0] }, markerY: 2.1, animation: 'lift',
+    action: { panel: { ...textPanel(clarity, 'Como transformar isso em conteúdo?'), contact: 'social' } }
+  },
+  {
+    id: 'grafico', name: 'Painel de resultados', hint: 'Está funcionando?', type: 'device', model: 'prop.results-screen',
+    position: [3.4, 0, -4.55], hitArea: { size: [2.7, 3.5, 1], offset: [0, 1.75, 0.2] }, markerY: 3.75, animation: 'none',
+    action: { panel: { ...textPanel(clarity, 'Está funcionando?'), contact: 'social' } }
+  },
+  {
+    id: 'ring-light', name: 'Ring light', hint: 'Acender a ring light', type: 'device', model: 'prop.ring-light',
+    position: [5.5, 0, -1.7], rotation: [0, 0.3, 0], hitArea: { size: [1.1, 2.6, 0.8], offset: [0, 1.3, 0] }, markerY: 2.85, animation: 'none',
+    action: { egg: egg('social', 'Acender a ring light') }
+  },
+  {
+    id: 'mesa-social', name: 'Mesa de conversa', hint: 'Falar sobre a minha empresa', type: 'furniture', model: 'prop.talk-table',
+    position: [-0.5, 0, 1.5], hitArea: { size: [1.5, 1, 1.5], offset: [0, 0.5, 0] }, markerY: 1.6, animation: 'none',
+    action: { contact: 'social' }
+  },
+  {
+    id: 'paloma-social', name: 'Paloma', hint: 'Dizer oi', type: 'character', model: 'character.paloma',
+    position: [0.6, 0, -2.3], rotation: [0, 0.6, 0], hitArea: { size: [0.95, 1.9, 0.95], offset: [0, 0.95, 0] }, markerY: 2.3, animation: 'none',
+    action: { egg: { text: pages.social.speech, fx: 'wave' } }
+  },
+  {
+    id: 'gato-social', name: 'Diretor de conteúdo', hint: 'Fazer carinho', type: 'cat', model: 'character.cat',
+    position: [1.7, 0, 3.5], rotation: [0, 0.4, 0], hitArea: { size: [0.9, 1, 1.1], offset: [0, 0.45, 0] }, markerY: 1.15, animation: 'none',
+    action: { egg: egg('social', 'Fazer carinho no gato') }
+  }
+];
+
+export const sceneObjects: Record<SceneId, InteractiveObjectDef[]> = { city: cityObjects, quem: quemObjects, social: socialObjects, sites: sitesObjects, inzaggi: inzaggiObjects };
 
 export function objectDef(scene: SceneId, id: string): InteractiveObjectDef {
   const found = sceneObjects[scene].find((item) => item.id === id);

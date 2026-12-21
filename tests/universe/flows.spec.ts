@@ -59,10 +59,82 @@ test('INZAGGI Store: entrar pela praça, abrir um produto e chegar ao link da lo
   await page.mouse.click(bed.x, bed.y);
   await page.getByRole('link', { name: 'Ver todos os produtos' }).click();
   await expect(page.getByRole('heading', { name: 'Os queridinhos dos gatinhos' })).toBeInViewport();
+  // Duas voltas seguidas, com a página ainda rolada: a praça precisa abrir mesmo assim.
   await page.goBack();
   await page.goBack();
   await waitScene(page, 'city');
   expect(errors).toEqual([]);
+});
+
+test('Quem é a Paloma: entrar na casinha, mexer nos objetos e conhecer a Paloma', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const house = await locate(page, 'predio-quem');
+  await page.mouse.click(house.x, house.y);
+  await expect(page).toHaveURL(/quem-e-a-paloma/);
+  await waitScene(page, 'quem');
+  for (const [id, text] of [['geladeira', 'Tem bolo, docinhos e o petisco dos gatos!'], ['cafeteira', 'Café quentinho saindo! Aceita uma xícara?'], ['paloma-casa', 'Bem-vindo à minha casinha! Café, gatos e pole — tudo eu.'], ['pole', 'Girando! O processo também é diversão.'], ['gato-casa', 'Miau! (ele aprovou a visita)']]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    await expect(page.getByText(text).first()).toBeVisible();
+  }
+  const mirror = await locate(page, 'espelho');
+  await page.mouse.click(mirror.x, mirror.y);
+  const panel = page.getByRole('dialog', { name: 'Autenticidade não é enfeite. É estratégia.' });
+  await expect(panel).toContainText('a minha primeira cliente sou eu mesma');
+  await expect(panel).not.toContainText('*');
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async ({ page }) => {
+  await open(page, `${CITY}/quem-e-a-paloma?debug=1`);
+  await waitScene(page, 'quem');
+  for (const [id, title] of [['quebra-cabeca', 'Estratégica, analítica e observadora'], ['ferramentas', 'Eu também construo'], ['telescopio', 'Curiosa'], ['atelie', 'Criativa'], ['globo', 'Atuação remota']]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    await expect(page.getByRole('dialog', { name: title })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
+  const phone = await locate(page, 'celular-instagram');
+  await page.mouse.click(phone.x, phone.y);
+  // Só confere o destino: o teste não abre o Instagram.
+  await expect(page.getByRole('dialog').getByRole('link', { name: /Abrir @paloma\.albieri/ })).toHaveAttribute('href', 'https://www.instagram.com/paloma.albieri');
+});
+
+test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const studio = await locate(page, 'predio-social');
+  await page.mouse.click(studio.x, studio.y);
+  await expect(page).toHaveURL(/social-media/);
+  await waitScene(page, 'social');
+  for (const [id, text] of [['cesto-posts', 'É perda de clientes e de dinheiro.'], ['espelho-perfil', 'afastando o cliente certo'], ['bussola', 'Quem fala de tudo'], ['calendario', 'um motivo para existir'], ['claquete', 'roteiros e legendas prontos'], ['grafico', 'Curtida não paga conta']]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    await expect(page.locator('dialog[open]')).toContainText(text);
+    await expect(page.locator('dialog[open]')).not.toContainText('*');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
+  const table = await locate(page, 'mesa-social');
+  await page.mouse.click(table.x, table.y);
+  await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('social media e assessoria estratégica');
+  expect(errors).toEqual([]);
+});
+
+test('terrenos em construção abrem o texto do endereço', async ({ page }) => {
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const lot = await locate(page, 'obra-pokercat');
+  await page.mouse.click(lot.x, lot.y);
+  await expect(page.getByRole('dialog', { name: 'PokerCat' })).toContainText('O endereço dele neste mapa está em construção.');
 });
 
 test('o telão do Digital Lab leva ao portfólio', async ({ page }) => {

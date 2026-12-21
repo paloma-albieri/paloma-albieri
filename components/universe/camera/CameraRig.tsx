@@ -19,7 +19,9 @@ interface View {
 }
 
 const views: Record<SceneId, View> = {
-  city: { target: [0, 1, 0], fit: [33, 28.5], bounds: { min: [-9, 0, -9], max: [9, 3, 9] }, zoom: [0.75, 4] },
+  city: { target: [5.3, 1, 5.3], fit: [50, 36.5], bounds: { min: [-10, 0, -10], max: [22, 3, 22] }, zoom: [0.75, 5] },
+  quem: { target: [0, 1.5, 0], fit: [19.4, 16.8], bounds: { min: [-6, 0, -5], max: [6, 2.5, 5] }, zoom: [0.8, 3.5] },
+  social: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
   sites: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] },
   inzaggi: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] }
 };
@@ -71,8 +73,8 @@ export function CameraRig({ scene }: { scene: SceneId }) {
   useEffect(() => {
     const api = controls.current;
     if (!api || !entering || scene !== 'city' || reduced) return;
-    const { position: [x, , z], hitArea } = objectDef('city', `predio-${entering}`);
-    const door: Vec3 = [x, 1.6, z + hitArea.size[2] / 2];
+    const { position: [x, , z], hitArea, scale = 1 } = objectDef('city', `predio-${entering}`);
+    const door: Vec3 = [x, 1.6, z + (hitArea.size[2] / 2) * scale];
     api.smoothTime = 0.42;
     void api.setLookAt(...eye(door, rad(24), rad(66)), ...door, true);
     void api.zoomTo(fitZoom * 3.4, true);

@@ -41,6 +41,32 @@
           ]
         },
         {
+          "kicker": "Meu jeito",
+          "title": "Como é trabalhar *comigo*",
+          "principles": [
+            {
+              "title": "Estratégica, analítica e observadora",
+              "text": "Antes de sugerir qualquer coisa, eu observo como as peças do negócio se encaixam. Só depois decido por onde começar."
+            },
+            {
+              "title": "Eu também construo",
+              "text": "O plano não fica no papel. Depois de entender o problema, eu construo o que ele pede: site, sistema ou automação."
+            },
+            {
+              "title": "Curiosa",
+              "text": "Eu pergunto até entender de verdade. Uma boa pergunta costuma mostrar o que ninguém tinha visto."
+            },
+            {
+              "title": "Criativa",
+              "text": "Cada projeto ganha uma cara própria. A ideia pode ser bonita, mas precisa ter função."
+            },
+            {
+              "title": "Atuação remota",
+              "text": "Eu trabalho à distância. A sua empresa pode estar em qualquer lugar do mundo."
+            }
+          ]
+        },
+        {
           "kicker": "Como eu penso",
           "title": "Autenticidade não é enfeite. *É estratégia.*",
           "lead": "Na era da IA, o que diferencia uma empresa — e uma pessoa — é a essência. Eu trabalho várias frentes ao mesmo tempo, e em vez de esconder isso, organizei cada uma no seu estabelecimento. Quem chega entende rápido o que eu faço, como eu penso e onde me contratar. No fim, eu sou a minha maior prova viva: a minha primeira cliente sou eu mesma.",
@@ -68,7 +94,7 @@
       "eggs": [
         {
           "label": "Abrir a geladeira",
-          "text": "Tem café gelado, bolo e o petisco dos gatos!",
+          "text": "Tem bolo, docinhos e o petisco dos gatos!",
           "fx": "wiggle"
         },
         {
@@ -93,6 +119,33 @@
       },
       "sections": [
         {
+          "kicker": "Comece por aqui",
+          "title": "Postar de qualquer jeito *não é estratégia*",
+          "lead": "É perda de clientes e de dinheiro. Aqui o trabalho começa antes do post: a gente decide o que dizer, para quem e por quê.",
+          "principles": [
+            {
+              "title": "O que as pessoas entendem quando veem o seu perfil?",
+              "text": "Quem não entende o que você faz vai embora sem avisar. Eu mostro o que está afastando o cliente certo e o que mudar primeiro."
+            },
+            {
+              "title": "Sobre o que a sua empresa deve falar?",
+              "text": "Quem fala de tudo não é lembrado por nada. Escolhemos os assuntos que fazem o cliente certo pensar em você na hora de comprar."
+            },
+            {
+              "title": "O que postar, e quando?",
+              "text": "Sem plano, você corre atrás de ideia todo dia e não sabe se funcionou. Com um plano, cada post tem um motivo para existir."
+            },
+            {
+              "title": "Como transformar isso em conteúdo?",
+              "text": "Post solto é esquecido. Uma série faz a pessoa voltar. Você recebe roteiros e legendas prontos para gravar e postar."
+            },
+            {
+              "title": "Está funcionando?",
+              "text": "Curtida não paga conta. Olhamos o que gerou conversa, envio e pedido de orçamento, e ajustamos o caminho."
+            }
+          ]
+        },
+        {
           "kicker": "Serviços",
           "title": "O que você encontra *aqui dentro*",
           "services": [
@@ -101,8 +154,8 @@
               "text": "Posicionamento, linhas editoriais e direção de conteúdo para a sua marca saber o que dizer, para quem e por quê."
             },
             {
-              "title": "Social media",
-              "text": "Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade."
+              "title": "Plano de conteúdo",
+              "text": "Calendário com temas, roteiros e legendas pensados para quem compra. É direção para o seu perfil, não um pacote de posts para preencher grade."
             },
             {
               "title": "Séries de conteúdo",

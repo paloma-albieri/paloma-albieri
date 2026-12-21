@@ -83,11 +83,13 @@ function PanelDialog() {
           <h2 className={styles.dialogTitle}><RichText text={panel.title} /></h2>
           {panel.items.map((item) => (
             <section key={item.title} className={styles.panelItem}>
-              {(panel.items.length > 1 || item.title !== panel.title) && <h3>{item.title}</h3>}
+              {(panel.items.length > 1 || item.title !== panel.title) && <h3><RichText text={item.title} /></h3>}
               <p><RichText text={item.text} /></p>
             </section>
           ))}
-          {panel.link && <a className={styles.button} href={panel.link.href}>{panel.link.label}</a>}
+          {panel.link && (panel.link.href.startsWith('http')
+            ? <a className={styles.button} href={panel.link.href} target="_blank" rel="noopener noreferrer">{panel.link.label} ↗</a>
+            : <a className={styles.button} href={panel.link.href}>{panel.link.label}</a>)}
           {panel.contact && <button type="button" className={styles.button} onClick={() => openContact(panel.contact ?? 'geral')}>Pedir orçamento</button>}
         </>
       )}

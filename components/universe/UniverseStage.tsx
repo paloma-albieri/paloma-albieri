@@ -14,7 +14,8 @@ import { useUniverse } from './state/store';
 import { Dialogs } from './ui/Dialogs';
 import styles from './ui/universe.module.css';
 
-const UniverseCanvas = dynamic(() => import('./UniverseCanvas'), { ssr: false });
+const loadCanvas = () => import('./UniverseCanvas');
+const UniverseCanvas = dynamic(loadCanvas, { ssr: false });
 
 const ENTER_MS = 1250;
 const VEIL_MS = 320;
@@ -49,6 +50,7 @@ export function UniverseStage() {
 function Stage({ scene }: { scene: SceneId }) {
   const router = useRouter();
   const host = useRef<HTMLElement>(null);
+  const lastScene = useRef(scene);
   const listToggle = useRef<HTMLButtonElement>(null);
   const [supported, setSupported] = useState<boolean | null>(null);
   const [onScreen, setOnScreen] = useState(true);
@@ -61,9 +63,8 @@ function Stage({ scene }: { scene: SceneId }) {
   const broken = supported === false || failed;
 
   useEffect(() => {
-    const probe = document.createElement('canvas').getContext('webgl2');
-    setSupported(probe !== null);
-    probe?.getExtension('WEBGL_lose_context')?.loseContext();
+    // Criar um contexto só para testar custa meio segundo; se o real falhar, StageBoundary mostra o texto.
+    setSupported('WebGL2RenderingContext' in window);
     setDebug(new URLSearchParams(window.location.search).get('debug') === '1');
     setFailed(false);
     const modest = window.matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency ?? 8) <= 4;
@@ -74,6 +75,12 @@ function Stage({ scene }: { scene: SceneId }) {
     motion.addEventListener('change', update);
     return () => motion.removeEventListener('change', update);
   }, [setFailed, setQuality, setReducedMotion]);
+
+  // Baixa o motor e a cena ao mesmo tempo, em vez de um depois do outro.
+  useEffect(() => {
+    void loadCanvas().catch(() => undefined);
+    void roomLoaders[scene]().catch(() => undefined);
+  }, [scene]);
 
   // Pausa o desenho quando a cena sai da tela ou a aba fica escondida.
   useEffect(() => {
@@ -88,6 +95,9 @@ function Stage({ scene }: { scene: SceneId }) {
 
   // A rota mudou: cobre com o véu, troca a cena e só então descobre.
   useEffect(() => {
+    // Voltar pelo navegador pode manter a página rolada, e fora da tela o 3D fica pausado.
+    if (lastScene.current !== scene) window.scrollTo({ top: 0, behavior: 'instant' });
+    lastScene.current = scene;
     cancelEntering();
     setListOpen(false);
     const timer = window.setTimeout(() => setShown(scene), reducedMotion ? 0 : VEIL_MS);
@@ -113,7 +123,7 @@ function Stage({ scene }: { scene: SceneId }) {
   }, [egg, clearEgg]);
 
   const city = scene === 'city';
-  const hint = { city: 'Comece pela recepção ou entre em um prédio!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha' }[scene];
+  const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: 'psst… clica nas coisinhas da casa', social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha' }[scene];
   const objects = sceneObjects[scene];
 
   return (

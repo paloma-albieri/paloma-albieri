@@ -17,17 +17,19 @@ npm run test:universe    # Playwright com o Google Chrome instalado; usa a porta
 
 ## Rotas
 
-- `/pt/universo`: praça em 3D e lista dos sete endereços em HTML.
+- `/pt/universo`: cidade em 3D com quatro quadras: a casa da Paloma com a praça, os serviços (Sites e Sistemas, Social Media e o terreno de UGC), os bichos (INZAGGI e Mãe de Pet) e o PokerCat e lista dos sete endereços em HTML.
 - `/pt/universo/sites-e-sistemas`: sala 3D e conteúdo completo em HTML.
+- `/pt/universo/social-media`: estúdio com dez objetos. Cada um responde a uma dúvida do cliente, com os textos da seção "Comece por aqui" de `content.json`.
 - `/pt/universo/inzaggi-store`: sala 3D com os seis produtos do protótipo. Preço e link saem de `content.json`; a compra acontece na loja.
-- `/pt/universo/{quem-e-a-paloma,social-media,ugc-creator,inzaggi-store,mae-de-pet,pokercat}`: só HTML por enquanto.
+- `/pt/universo/quem-e-a-paloma`: a casinha, com 23 objetos clicáveis, entre eles os que mostram o jeito de trabalhar da Paloma e o celular do Instagram: geladeira que abre, cafeteira com café quente, doces, vitrola, mesa de trabalho, espelho, estante, chaves, pole, cama, gatos e outros.
+- `/pt/universo/{social-media,ugc-creator,mae-de-pet,pokercat}`: só HTML por enquanto.
 - `/{pt,jp}/universo/recepcao`: concierge e formulário de triagem, em HTML.
 - `/{pt,jp}/servicos/{automacao-ia-processos,sistemas-produtos-digitais,direcao-digital}`: páginas completas dos serviços que não tinham URL.
 - `/jp/universo` e os demais endereços em japonês: redirecionam para `/jp`, porque a cidade só existe em português.
 
 ## O que veio do protótipo
 
-O original está intacto em `prototipo/prototipo-universo-paloma.html`. Textos, produtos, preços, links, mensagens, status e easter eggs foram extraídos para `lib/universe/content.json`; um teste compara os dois. Os easter eggs de Social Media, UGC e da casa da Paloma estão nos dados e aparecem quando essas salas forem feitas.
+O original está intacto em `prototipo/prototipo-universo-paloma.html`. Textos, produtos, preços, links, mensagens, status e easter eggs foram extraídos para `lib/universe/content.json`; um teste compara os dois. Os easter eggs de Social Media e UGC estão nos dados e aparecem quando essas salas forem feitas.
 
 ## Conteúdo centralizado
 
@@ -50,7 +52,7 @@ Revelação progressiva: 1) nome ao passar o mouse; 2) dica curta na etiqueta e 
 | --- | --- |
 | `lib/universe` | Dados e lógica pura: endereços, conteúdo, objetos, rotas de NPC, SEO |
 | `lib/content` | Catálogo de serviços e concierge, comuns ao 3D e às páginas convencionais |
-| `components/universe/world` | Praça |
+| `components/universe/world` | Cidade: praça, ruas, parque, café e terrenos |
 | `components/universe/buildings` | Fachadas |
 | `components/universe/rooms` | Interiores, carregados sob demanda |
 | `components/universe/characters` | Pessoas, gatos, robô e poses |

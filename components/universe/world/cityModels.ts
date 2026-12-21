@@ -2,29 +2,37 @@ import type { PartBuilder } from '../assets/PartBuilder';
 
 /** BLOCKOUT da praça. Topo do chão em y = 0. */
 export function drawGround(b: PartBuilder) {
-  // Base da maquete e gramado
-  b.box([29.4, 1.1, 29.4], { at: [0, -1.5, 0], color: '#B08A62', r: 0.35 });
-  b.box([29.8, 0.44, 29.8], { at: [0, -0.46, 0], color: '#93B57F', r: 0.2 });
+  // Base da maquete e gramado: quatro quadras em volta de um cruzamento
+  b.box([41, 1.1, 41], { at: [5.7, -1.5, 5.7], color: '#B08A62', r: 0.35 });
+  b.box([41.4, 0.44, 41.4], { at: [5.7, -0.46, 5.7], color: '#93B57F', r: 0.2 });
 
-  // Ruas nas duas bordas da frente, com faixa e guia
+  // Ruas, faixas centrais e travessias
   const asphalt = '#7F7B80';
-  b.box([3.6, 0.05, 28.6], { at: [12.4, -0.04, 0], color: asphalt });
-  b.box([28.6, 0.05, 3.6], { at: [0, -0.04, 12.4], color: asphalt });
-  for (let i = 0; i < 12; i++) {
-    b.box([0.14, 0.02, 1.1], { at: [12.4, 0.01, -13 + i * 1.95], color: '#F3ECDF' });
-    b.box([1.1, 0.02, 0.14], { at: [-13 + i * 1.95, 0.01, 12.4], color: '#F3ECDF' });
+  b.box([3.6, 0.05, 40.6], { at: [12.4, -0.04, 5.7], color: asphalt });
+  b.box([40.6, 0.05, 3.58], { at: [5.7, -0.041, 12.4], color: asphalt });
+  for (let i = 0; i < 20; i++) {
+    const along = -13.4 + i * 1.95;
+    if (along > 9.4 && along < 15.6) continue;
+    b.box([0.14, 0.02, 1.1], { at: [12.4, 0.01, along], color: '#F3ECDF' });
+    b.box([1.1, 0.02, 0.14], { at: [along, 0.01, 12.4], color: '#F3ECDF' });
   }
-  for (let i = 0; i < 6; i++) {
-    b.box([0.36, 0.025, 2.9], { at: [2 + i * 0.62, 0.01, 12.4], color: '#FAF6EC' });
-    b.box([2.9, 0.025, 0.36], { at: [12.4, 0.01, 2 + i * 0.62], color: '#FAF6EC' });
+  for (const from of [2, 16.6]) for (let i = 0; i < 6; i++) {
+    b.box([0.36, 0.025, 2.9], { at: [from + i * 0.62, 0.012, 12.4], color: '#FAF6EC' });
+    b.box([2.9, 0.025, 0.36], { at: [12.4, 0.012, from + i * 0.62], color: '#FAF6EC' });
   }
-  b.box([0.2, 0.12, 25], { at: [10.5, -0.03, -1.9], color: '#EDE3D0', r: 0.03 });
-  b.box([25, 0.12, 0.2], { at: [-1.9, -0.03, 10.5], color: '#EDE3D0', r: 0.03 });
 
-  // Calçadas em placas
-  for (let i = 0; i < 22; i++) {
-    b.box([1.36, 0.06, 1.04], { at: [9.66, -0.03, -13.6 + i * 1.1], color: '#E3D8C3', vary: 0.05, r: 0.02 });
-    b.box([1.04, 0.06, 1.36], { at: [-13.6 + i * 1.1, -0.03, 9.66], color: '#E3D8C3', vary: 0.05, r: 0.02 });
+  // Guias e calçadas em placas, dos dois lados de cada rua
+  for (const [center, length] of [[-1.9, 25], [20.3, 12]]) for (const edge of [10.5, 14.3]) {
+    b.box([0.2, 0.12, length], { at: [edge, -0.03, center], color: '#EDE3D0', r: 0.03 });
+    b.box([length, 0.12, 0.2], { at: [center, -0.03, edge], color: '#EDE3D0', r: 0.03 });
+  }
+  for (let i = 0; i < 36; i++) {
+    const along = -13.6 + i * 1.1;
+    if (along > 10 && along < 14.8) continue;
+    for (const line of [9.66, 15.14]) {
+      b.box([1.36, 0.06, 1.04], { at: [line, -0.03, along], color: '#E3D8C3', vary: 0.05, r: 0.02 });
+      b.box([1.04, 0.06, 1.36], { at: [along, -0.03, line], color: '#E3D8C3', vary: 0.05, r: 0.02 });
+    }
   }
 
   // Praça: anéis de pedra
@@ -42,17 +50,23 @@ export function drawGround(b: PartBuilder) {
     }
   }
 
-  // Caminho até a porta do Digital Lab e até o café
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) b.box([0.92, 0.05, 0.92], { at: [-6.5 + j, 0, -0.35 + i], color: '#E8DCC4', vary: 0.07, r: 0.02 });
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.box([0.92, 0.045, 0.92], { at: [-2.7 + i * 0.4 - 0.4, 0, 1.2 + i + j * 0.05], color: '#E8DCC4', vary: 0.07, r: 0.02 });
-  for (let i = 0; i < 7; i++) b.cyl(0.42, 0.42, 0.045, { at: [-9.2 + i * 0.85, 0, 3 + Math.sin(i) * 0.25], color: '#DCCDB0', vary: 0.08, seg: 9 });
+  // Caminho largo da casa da Paloma até a praça
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) b.box([0.92, 0.05, 0.92], { at: [-7.7 + j, 0, -0.5 + i], color: '#F0D3BF', vary: 0.07, r: 0.02 });
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box([0.92, 0.045, 0.92], { at: [-3.7 + i, 0, 0.5 + j], color: '#F0D3BF', vary: 0.07, r: 0.02 });
 
-  // Caminho da INZAGGI Store até a calçada
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box([0.92, 0.05, 0.92], { at: [4.7 + j, 0, -5.75 + i], color: '#EFD9B4', vary: 0.07, r: 0.02 });
-  for (let i = 0; i < 3; i++) b.box([0.92, 0.05, 0.92], { at: [6.7 + i, 0, -4], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+  // Pátio do café ao ar livre e caminho até a calçada
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) b.box([0.98, 0.05, 0.98], { at: [2.6 + i, 0, -9.6 + j], color: (i + j) % 2 ? '#F0D9BE' : '#E6C6A8', vary: 0.05, r: 0.02 });
+  for (let i = 0; i < 2; i++) b.box([0.92, 0.05, 0.92], { at: [8.5, 0, -7.5 + i], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+
+  // Portas da quadra dos serviços até a calçada
+  for (const [z, steps] of [[-4.4, 6], [3.2, 4]]) for (let i = 0; i < steps; i++) b.box([0.92, 0.05, 0.92], { at: [16.3 + i, 0, z], color: '#E8DCC4', vary: 0.07, r: 0.02 });
+
+  // INZAGGI Store: da porta até a calçada, contornando a loja
+  for (let i = 0; i < 6; i++) b.box([0.92, 0.05, 0.92], { at: [-8.4 + i, 0, 23.9], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+  for (let i = 0; i < 7; i++) b.box([0.92, 0.05, 0.92], { at: [-3.4, 0, 22.9 - i], color: '#EFD9B4', vary: 0.07, r: 0.02 });
 
   // Canteiros
-  for (const [x, z, w, d] of [[-11.5, 0, 0.12, 19], [-7.4, 8.4, 6, 0.12]]) b.box([w, 0.16, d], { at: [x, -0.02, z], color: '#C99F74', r: 0.03 });
+  for (const [x, z, w, d] of [[-11.5, -2, 0.12, 15]]) b.box([w, 0.16, d], { at: [x, -0.02, z], color: '#C99F74', r: 0.03 });
 }
 
 export function drawFountain(b: PartBuilder) {

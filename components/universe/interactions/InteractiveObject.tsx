@@ -34,16 +34,19 @@ export function InteractiveObject({ def, children }: { def: InteractiveObjectDef
     if (!inner.current) return;
     let hop = 0;
     let wiggle = 0;
+    let spin = 0;
     if (egg && !reduced) {
       if (eggStart.current.nonce !== egg.nonce) eggStart.current = { nonce: egg.nonce, at: t };
       const age = t - eggStart.current.at;
       const fade = Math.max(0, 1 - age / 1.2);
       if (egg.fx === 'hop') hop = Math.abs(Math.sin(age * 8)) * 0.35 * fade;
+      if (egg.fx === 'spin') spin = Math.PI * 6 * (1 - (1 - Math.min(age / 2.6, 1)) ** 3);
       if (egg.fx === 'wiggle') wiggle = Math.sin(age * 26) * 0.045 * fade;
     }
     lift.current = MathUtils.damp(lift.current, hovered && def.animation === 'lift' && !reduced ? 0.12 : 0, 12, dt);
     inner.current.position.y = lift.current + hop;
     inner.current.rotation.z = wiggle;
+    inner.current.rotation.y = spin;
   });
 
   const onClick = (event: ThreeEvent<MouseEvent>) => {

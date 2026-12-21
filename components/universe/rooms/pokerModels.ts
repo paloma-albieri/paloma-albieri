@@ -56,32 +56,57 @@ export function drawPokerDecor(b: PartBuilder) {
   });
 }
 
-/** Apresentador: gato sentado numa poltrona, de viseira, fones e gravata-borboleta. */
+/** Pelagem do All-in: tigrado marrom, focinho claro e olhos verde-amarelados. */
+const TABBY = '#A98455';
+const STRIPE = '#3B2C22';
+const MUZZLE = '#F4EBDD';
+const EYE = '#CBD65A';
+const BLACK = '#26242A';
+
+/** All-in, o apresentador: gato tigrado de fones pretos, na poltrona, falando ao microfone. */
 export function drawHostCat(b: PartBuilder) {
-  const fur = '#4A4648';
   b.box([1.25, 0.42, 1.05], { at: [0, 0.14, 0], color: RED, r: 0.12 });
   b.box([1.25, 1.35, 0.28], { at: [0, 0.4, -0.42], color: RED, r: 0.13 });
   for (const x of [-0.6, 0.6]) b.box([0.24, 0.44, 1.05], { at: [x, 0.38, 0], color: '#A82A3E', r: 0.1 });
-  // Corpo, patas e rabo
-  b.ball(0.38, { at: [0, 0.5, 0], color: fur, scale: [0.95, 1.2, 0.9], seg: 22 });
-  b.ball(0.24, { at: [0, 0.58, 0.18], color: '#F3ECDF', scale: [0.9, 1.2, 0.8], seg: 18 });
-  for (const x of [-0.18, 0.18]) b.ball(0.13, { at: [x, 0.54, 0.38], color: '#F3ECDF', scale: [1, 0.7, 1.4], seg: 14 });
-  for (let i = 0; i < 7; i++) b.ball(0.07, { at: [0.36 + Math.sin(i * 0.4) * 0.14, 0.56 + i * 0.09, -0.12], color: i > 4 ? '#F3ECDF' : fur, seg: 10 });
-  // Cabeça
-  b.ball(0.4, { at: [0, 1.08, 0.08], color: fur, scale: [1.12, 0.95, 0.95], seg: 26 });
-  b.ball(0.17, { at: [0, 1.2, 0.39], color: '#F3ECDF', scale: [1.2, 0.7, 0.7], seg: 16 });
-  b.ball(0.04, { at: [0, 1.36, 0.51], color: '#D9707A', seg: 10 });
-  for (const side of [-1, 1]) {
-    b.cyl(0, 0.17, 0.3, { at: [side * 0.27, 1.74, 0.02], color: fur, seg: 4, rot: [0, 0, -side * 0.22] });
-    b.ball(0.08, { at: [side * 0.18, 1.4, 0.42], color: '#F2C230', scale: [1.1, 0.8, 0.5], mat: 'satin', seg: 12 });
-    b.ball(0.042, { at: [side * 0.18, 1.44, 0.465], color: '#231B18', scale: [0.7, 1, 0.5], seg: 8 });
-    b.cyl(0.13, 0.13, 0.1, { at: [side * 0.47, 1.42, 0.06], color: GOLD, rot: [0, 0, Math.PI / 2], seg: 20, mat: 'satin' });
-    b.box([0.17, 0.13, 0.06], { at: [side * 0.1, 0.98, 0.36], color: GOLD, rot: [0, 0, side * 0.3], r: 0.02 });
+  // Corpo listrado, patas e rabo em anéis
+  b.ball(0.38, { at: [0, 0.5, 0], color: TABBY, scale: [0.95, 1.2, 0.9], seg: 24 });
+  b.ball(0.24, { at: [0, 0.56, 0.16], color: '#D3B384', scale: [0.8, 1.15, 0.8], seg: 18 });
+  for (const h of [-0.16, 0, 0.15]) b.torus(0.352 * Math.sqrt(1 - (h / 0.456) ** 2), 0.024, { at: [0, 0.956 + h, 0], color: STRIPE, rot: [Math.PI / 2 + 0.12, 0, 0] });
+  for (const x of [-0.18, 0.18]) {
+    b.ball(0.13, { at: [x, 0.54, 0.38], color: TABBY, scale: [1, 0.7, 1.4], seg: 16 });
+    for (const z of [0.36, 0.46]) b.torus(0.098, 0.018, { at: [x, 0.63, z], color: STRIPE, scale: [1.2, 0.85, 1] });
   }
-  b.torus(0.47, 0.035, { at: [0, 1.48, 0.04], color: GOLD, arc: Math.PI, mat: 'satin' });
-  // Viseira verde
-  b.torus(0.33, 0.045, { at: [0, 1.7, 0.04], color: FELT, rot: [Math.PI / 2 - 0.25, 0, 0], scale: [1.08, 1, 1] });
-  b.cyl(0.3, 0.32, 0.03, { at: [0, 1.72, 0.24], color: '#2FA97F', rot: [-0.3, 0, 0], scale: [1, 1, 0.6], seg: 26, mat: 'satin' });
+  for (let i = 0; i < 8; i++) b.ball(0.07, { at: [0.36 + Math.sin(i * 0.4) * 0.14, 0.56 + i * 0.085, -0.12], color: i % 2 ? STRIPE : TABBY, seg: 12 });
+  // Cabeça, com as listras acompanhando a curva da testa e das bochechas
+  b.ball(0.4, { at: [0, 1.08, 0.08], color: TABBY, scale: [1.12, 0.95, 0.95], seg: 28 });
+  const mark = (yaw: number, pitch: number, r = 0.034) => b.ball(r, {
+    at: [Math.sin(yaw) * Math.cos(pitch) * 0.45, 1.46 + Math.sin(pitch) * 0.382 - r, 0.08 + Math.cos(yaw) * Math.cos(pitch) * 0.382], color: STRIPE, seg: 10
+  });
+  for (const yaw of [-0.34, 0, 0.34]) for (let i = 0; i < 14; i++) mark(yaw * (1 + i * 0.05), 0.56 + i * 0.052);
+  for (const side of [-1, 1]) for (const pitch of [-0.32, -0.08]) for (let i = 0; i < 6; i++) mark(side * (0.86 + i * 0.055), pitch + i * 0.02, 0.026);
+  // Boca aberta, focinho e nariz
+  b.ball(0.12, { at: [0, 1.1, 0.33], color: MUZZLE, scale: [1.1, 0.7, 0.8], seg: 16 });
+  b.ball(0.085, { at: [0, 1.17, 0.4], color: '#5A2630', scale: [1, 1, 0.7], seg: 16 });
+  b.ball(0.05, { at: [0, 1.18, 0.445], color: '#E58D95', scale: [1, 0.7, 0.6], seg: 12 });
+  for (const side of [-1, 1]) b.ball(0.095, { at: [side * 0.075, 1.27, 0.38], color: MUZZLE, scale: [1.1, 0.75, 0.85], seg: 16 });
+  b.ball(0.042, { at: [0, 1.38, 0.445], color: '#B0603F', scale: [1.2, 0.85, 0.8], seg: 12 });
+  for (const side of [-1, 1]) {
+    b.cyl(0, 0.17, 0.32, { at: [side * 0.25, 1.74, 0.02], color: TABBY, seg: 4, rot: [0, 0, -side * 0.22] });
+    b.cyl(0, 0.1, 0.21, { at: [side * 0.25, 1.76, 0.07], color: '#E3B69C', seg: 4, rot: [0, 0, -side * 0.22] });
+    b.ball(0.088, { at: [side * 0.18, 1.41, 0.4], color: STRIPE, scale: [1.1, 1, 0.5], seg: 16 });
+    b.ball(0.074, { at: [side * 0.18, 1.424, 0.425], color: EYE, scale: [1.05, 1, 0.5], mat: 'satin', seg: 16 });
+    b.ball(0.042, { at: [side * 0.18, 1.455, 0.455], color: '#17130F', scale: [0.6, 1.1, 0.4], seg: 10 });
+    // Fones pretos com uma espada branca
+    b.cyl(0.17, 0.17, 0.13, { at: [side * 0.49, 1.38, 0.06], color: BLACK, rot: [0, 0, Math.PI / 2], seg: 24, mat: 'satin' });
+    b.box([0.015, 0.08, 0.08], { at: [side * 0.562, 1.4, 0.06], color: '#FFFDF6', rot: [Math.PI / 4, 0, 0] });
+    b.box([0.015, 0.06, 0.025], { at: [side * 0.562, 1.36, 0.06], color: '#FFFDF6' });
+  }
+  b.torus(0.49, 0.045, { at: [0, 1.46, 0.04], color: BLACK, arc: Math.PI, mat: 'satin' });
+  // Microfone de estúdio no braço articulado
+  b.cyl(0.03, 0.03, 0.62, { at: [-0.72, 0.62, 0.42], color: BLACK, mat: 'satin' });
+  b.cyl(0.025, 0.025, 0.52, { at: [-0.53, 0.9, 0.57], color: BLACK, rot: [-1.086, 0, 0.84], mat: 'satin' });
+  b.cyl(0.085, 0.085, 0.2, { at: [-0.34, 0.98, 0.72], color: BLACK, rot: [-0.5, 0, -0.9], seg: 20, mat: 'satin' });
+  b.ball(0.095, { at: [-0.25, 1.03, 0.68], color: '#3A3840', seg: 16 });
 }
 
 /** Mesa de podcast: dois microfones, xícaras e a poltrona do convidado. */
@@ -185,32 +210,53 @@ export function drawChipStack(b: PartBuilder) {
 
 const center = (ctx: CanvasRenderingContext2D) => { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; };
 
-/** Rosto do gato em traço chapado, usado nas figurinhas, no livro e na tela. */
+/** Rosto do All-in em traço chapado, usado nas figurinhas e no livro. */
 function catFace(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, mood: 'smirk' | 'shock' | 'sleep' | 'win' = 'smirk') {
-  ctx.fillStyle = '#4A4648';
+  ctx.fillStyle = TABBY;
   for (const side of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + side * r * 0.95, y - r * 1.25); ctx.lineTo(x + side * r * 0.98, y - r * 0.1); ctx.lineTo(x + side * r * 0.2, y - r * 0.8); ctx.fill(); }
   ctx.beginPath(); ctx.ellipse(x, y, r * 1.08, r * 0.92, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#F3ECDF'; ctx.beginPath(); ctx.ellipse(x, y + r * 0.4, r * 0.48, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#1F7A5C'; ctx.fillRect(x - r * 0.95, y - r * 0.68, r * 1.9, r * 0.26);
-  ctx.strokeStyle = '#F2C230'; ctx.fillStyle = '#F2C230'; ctx.lineWidth = r * 0.12; ctx.lineCap = 'round';
+  ctx.strokeStyle = STRIPE; ctx.lineWidth = r * 0.1; ctx.lineCap = 'round';
+  for (const [x1, y1, x2, y2] of [[0, -0.82, 0, -0.45], [-0.26, -0.78, -0.2, -0.45], [0.26, -0.78, 0.2, -0.45], [-0.95, 0.22, -0.68, 0.26], [0.95, 0.22, 0.68, 0.26], [-0.85, 0.48, -0.62, 0.46], [0.85, 0.48, 0.62, 0.46]]) {
+    ctx.beginPath(); ctx.moveTo(x + r * x1, y + r * y1); ctx.lineTo(x + r * x2, y + r * y2); ctx.stroke();
+  }
+  ctx.fillStyle = MUZZLE; ctx.beginPath(); ctx.ellipse(x, y + r * 0.42, r * 0.46, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+  // Fones
+  ctx.strokeStyle = BLACK; ctx.lineWidth = r * 0.16; ctx.beginPath(); ctx.arc(x, y, r * 1.1, Math.PI * 1.04, Math.PI * 1.96); ctx.stroke();
+  ctx.fillStyle = BLACK; for (const side of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + side * r * 1.1, y + r * 0.05, r * 0.2, r * 0.36, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.lineWidth = r * 0.12;
   for (const side of [-1, 1]) {
     ctx.beginPath();
-    if (mood === 'sleep') { ctx.moveTo(x + side * r * 0.25, y - r * 0.05); ctx.lineTo(x + side * r * 0.6, y - r * 0.05); ctx.stroke(); }
-    else if (mood === 'win') { ctx.arc(x + side * r * 0.42, y + r * 0.02, r * 0.18, Math.PI, 0); ctx.stroke(); }
-    else { ctx.ellipse(x + side * r * 0.42, y - r * 0.05, r * 0.2, r * (mood === 'shock' ? 0.24 : 0.12), 0, 0, Math.PI * 2); ctx.fill(); }
+    if (mood === 'sleep' || mood === 'win') {
+      ctx.strokeStyle = STRIPE;
+      if (mood === 'sleep') { ctx.moveTo(x + side * r * 0.25, y - r * 0.05); ctx.lineTo(x + side * r * 0.6, y - r * 0.05); } else ctx.arc(x + side * r * 0.42, y + r * 0.02, r * 0.18, Math.PI, 0);
+      ctx.stroke();
+    } else {
+      const tall = r * (mood === 'shock' ? 0.26 : 0.17);
+      ctx.fillStyle = EYE; ctx.ellipse(x + side * r * 0.42, y - r * 0.05, r * 0.22, tall, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#17130F'; ctx.beginPath(); ctx.ellipse(x + side * r * 0.42, y - r * 0.05, r * 0.07, tall * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+    }
   }
-  ctx.fillStyle = '#D9707A'; ctx.beginPath(); ctx.arc(x, y + r * 0.24, r * 0.09, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#B0603F'; ctx.beginPath(); ctx.arc(x, y + r * 0.24, r * 0.09, 0, Math.PI * 2); ctx.fill();
 }
 
-export const drawChannel: Draw2D = (ctx, w, h, fonts) => {
-  ctx.fillStyle = '#7A2436'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#1F7A5C'; ctx.beginPath(); ctx.ellipse(w * 0.5, h * 1.05, w * 0.6, h * 0.35, 0, 0, Math.PI * 2); ctx.fill();
-  catFace(ctx, w * 0.26, h * 0.54, h * 0.23);
-  center(ctx); ctx.fillStyle = '#FFF9EC';
-  ctx.font = `700 ${h * 0.19}px ${fonts.display}`; ctx.fillText('PokerCat', w * 0.68, h * 0.3);
-  ctx.font = `600 ${h * 0.085}px ${fonts.body}`; ctx.fillText('o canal', w * 0.68, h * 0.45);
-  ctx.beginPath(); ctx.arc(w * 0.68, h * 0.68, h * 0.13, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#C9364B'; ctx.beginPath(); ctx.moveTo(w * 0.68 - h * 0.04, h * 0.61); ctx.lineTo(w * 0.68 + h * 0.075, h * 0.68); ctx.lineTo(w * 0.68 - h * 0.04, h * 0.75); ctx.fill();
+/** Letreiro da marca: espada e nome brancos, moldura neon vermelha sobre preto. */
+export const drawNeon: Draw2D = (ctx, w, h) => {
+  ctx.fillStyle = '#15131A'; ctx.fillRect(0, 0, w, h);
+  const m = h * 0.12;
+  ctx.strokeStyle = '#FF4B2B'; ctx.shadowColor = '#FF4B2B'; ctx.shadowBlur = h * 0.12; ctx.lineWidth = h * 0.055;
+  ctx.beginPath(); ctx.roundRect(m, m, w - m * 2, h - m * 2, h * 0.1); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.fillStyle = '#FFFFFF';
+  // Espada
+  const [x, y, s] = [h * 0.62, h * 0.5, h * 0.27];
+  ctx.beginPath(); ctx.moveTo(x, y - s);
+  ctx.bezierCurveTo(x + s * 0.25, y - s * 0.45, x + s, y - s * 0.2, x + s * 0.85, y + s * 0.4);
+  ctx.bezierCurveTo(x + s * 0.7, y + s * 0.8, x + s * 0.2, y + s * 0.65, x, y + s * 0.4);
+  ctx.bezierCurveTo(x - s * 0.2, y + s * 0.65, x - s * 0.7, y + s * 0.8, x - s * 0.85, y + s * 0.4);
+  ctx.bezierCurveTo(x - s, y - s * 0.2, x - s * 0.25, y - s * 0.45, x, y - s); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x, y + s * 0.3); ctx.lineTo(x + s * 0.4, y + s); ctx.lineTo(x - s * 0.4, y + s); ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = `700 ${h * 0.5}px "Montserrat", "Century Gothic", "Avenir Next", Arial, sans-serif`;
+  ctx.fillText('PokerCat', h * 1.02, h * 0.52, w - h * 1.3);
 };
 
 export const drawLesson: Draw2D = (ctx, w, h, fonts) => {

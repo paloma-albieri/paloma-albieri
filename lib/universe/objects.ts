@@ -411,7 +411,7 @@ const pokerObjects: InteractiveObjectDef[] = [
     action: { panel: { ...textPanel(channel, 'Podcast com convidados'), link: pokerLink } }
   },
   {
-    id: 'pokercat', name: 'PokerCat', hint: 'Falar com o apresentador', type: 'cat', model: 'character.pokercat',
+    id: 'pokercat', name: 'All-in', hint: 'Falar com o apresentador', type: 'cat', model: 'character.pokercat',
     position: [-2.9, 0, -0.6], rotation: [0, 0.5, 0], hitArea: { size: [1.45, 1.9, 1.1], offset: [0, 1.05, 0] }, markerY: 2.35, animation: 'none',
     action: { egg: { text: pages.pokercat.speech, fx: 'hop' } }
   },

@@ -2,6 +2,7 @@
 
 import { Blockout } from '../assets/Model';
 import { CanvasPlane, type Draw2D } from '../assets/CanvasPlane';
+import { ImagePlane } from '../assets/ImagePlane';
 import type { PartBuilder } from '../assets/PartBuilder';
 import { Cat, coats } from '../characters/Cat';
 
@@ -17,7 +18,7 @@ export function InzaggiBuilding() {
   return (
     <>
       <Blockout draw={drawBuilding} seed={53} />
-      <CanvasPlane draw={drawSign} size={[3.9, 0.72]} position={[0, 3.36, 2.77]} />
+      <ImagePlane image="inzaggi" width={2.75} position={[0, 3.36, 2.79]} />
       <CanvasPlane draw={drawPaw} size={[1.3, 1.3]} position={[3.29, 1.95, 0.4]} rotation={[0, Math.PI / 2, 0]} />
       <group position={[2.1, 4.1, 2.05]} rotation={[0, 0.9, 0]}><Cat coat={coats.cream} sleep /></group>
     </>
@@ -73,7 +74,8 @@ function drawBuilding(b: PartBuilder) {
   b.box([1.2, 0.04, 0.42], { at: [0, 0.3, 2.82], color: CORAL, r: 0.015 });
 
   // Testeira, laje e orelhinhas
-  b.box([4.3, 0.86, 0.16], { at: [0, 2.92, 2.66], color: GOLD, r: 0.07 });
+  b.box([4.3, 1.3, 0.16], { at: [0, 2.72, 2.66], color: GOLD, r: 0.07 });
+  b.box([4.1, 1.12, 0.05], { at: [0, 2.81, 2.74], color: '#FFF9EC', r: 0.02 });
   b.box([6.7, 0.28, 5.3], { at: [0, 3.76, 0], color: CREAM, r: 0.1 });
   for (const side of [-1, 1]) {
     b.cyl(0, 0.95, 1.5, { at: [side * 2.35, 4.02, -0.5], color: HONEY, seg: 4, rot: [0, Math.PI / 4, 0], scale: [1, 1, 1] });
@@ -96,14 +98,6 @@ function drawBuilding(b: PartBuilder) {
   b.box([0.08, 1.5, 1.5], { at: [3.2, 1.2, 0.4], color: GOLD, r: 0.03 });
   for (const [z, y] of [[-0.9, 0.9], [-1.5, 1.6], [-0.9, 2.3]]) b.box([0.5, 0.08, 0.55], { at: [3.36, y, z], color: WOOD, r: 0.03 });
 }
-
-const drawSign: Draw2D = (ctx, w, h, fonts) => {
-  ctx.fillStyle = '#FFF9EC';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `700 ${h * 0.66}px ${fonts.display}`;
-  ctx.fillText('INZAGGI Store', w / 2, h * 0.53);
-};
 
 const drawPaw: Draw2D = (ctx, w, h) => {
   ctx.fillStyle = '#FFF9EC';

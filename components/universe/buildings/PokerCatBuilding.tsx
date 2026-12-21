@@ -3,7 +3,7 @@
 import { Blockout } from '../assets/Model';
 import { CanvasPlane, type Draw2D } from '../assets/CanvasPlane';
 import type { PartBuilder } from '../assets/PartBuilder';
-import { drawChip } from '../rooms/pokerModels';
+import { drawChip, drawNeon } from '../rooms/pokerModels';
 
 const COAL = '#2F2934';
 const RED = '#C9364B';
@@ -17,7 +17,7 @@ export function PokerCatBuilding() {
   return (
     <>
       <Blockout draw={drawStudio} seed={29} />
-      <CanvasPlane draw={drawSign} size={[3.5, 0.66]} position={[0, 3.2, 2.57]} />
+      <CanvasPlane draw={drawNeon} size={[3.9, 1.02]} position={[0, 3.24, 2.67]} glow />
       <CanvasPlane draw={drawPodcast} size={[1.5, 0.42]} position={[-1.85, 1.86, 2.4]} glow />
       <CanvasPlane draw={drawCards} size={[1.4, 0.9]} position={[1.85, 1.75, 2.4]} glow />
     </>
@@ -49,7 +49,7 @@ function drawStudio(b: PartBuilder) {
   b.box([1.1, 0.04, 0.42], { at: [0, 0.29, 2.68], color: FELT, r: 0.015 });
 
   // Testeira, laje e orelhas
-  b.box([3.9, 0.8, 0.16], { at: [0, 2.8, 2.46], color: RED, r: 0.07 });
+  b.box([4.1, 1.18, 0.18], { at: [0, 2.65, 2.55], color: '#15131A', r: 0.05 });
   b.box([6.4, 0.26, 5], { at: [0, 3.54, 0], color: GOLD, r: 0.1 });
   b.box([5.9, 0.06, 4.5], { at: [0, 3.79, 0], color: '#453C4D' });
   for (const side of [-1, 1]) {
@@ -70,11 +70,6 @@ function drawStudio(b: PartBuilder) {
   for (const x of [-2.95, 2.95]) b.cyl(0.03, 0.03, 0.8, { at: [x, 3.75, 2.3], color: GOLD });
 }
 
-const drawSign: Draw2D = (ctx, w, h, fonts) => {
-  ctx.fillStyle = '#FFF9EC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `700 ${h * 0.72}px ${fonts.display}`;
-  ctx.fillText('PokerCat', w / 2, h * 0.52);
-};
 const drawPodcast: Draw2D = (ctx, w, h, fonts) => {
   ctx.fillStyle = '#FFE3A8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `700 ${h * 0.62}px ${fonts.body}`;

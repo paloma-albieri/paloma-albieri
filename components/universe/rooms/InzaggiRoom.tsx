@@ -4,6 +4,7 @@ import { routes } from '@/lib/universe/navigation';
 import { objectDef } from '@/lib/universe/objects';
 import { AssetSlot } from '../assets/AssetSlot';
 import { CanvasPlane } from '../assets/CanvasPlane';
+import { ImagePlane } from '../assets/ImagePlane';
 import { Blockout } from '../assets/Model';
 import type { PartBuilder } from '../assets/PartBuilder';
 import { Cat, coats, type Coat } from '../characters/Cat';
@@ -11,7 +12,7 @@ import { visitorLook } from '../characters/Humanoid';
 import { Paloma, WalkingCat, WalkingNpc } from '../characters/Npc';
 import { InteractiveObject } from '../interactions/InteractiveObject';
 import {
-  drawBackpack, drawCounter, drawDaySky, drawFeeder, drawInzaggiDecor, drawInzaggiShell, drawPawBed, drawShopSign, drawSleepingBag, drawTower, drawToy
+  drawBackpack, drawCounter, drawDaySky, drawFeeder, drawInzaggiDecor, drawInzaggiShell, drawPawBed, drawSleepingBag, drawTower, drawToy
 } from './inzaggiModels';
 
 const products: [id: string, draw: (b: PartBuilder) => void][] = [
@@ -33,7 +34,7 @@ export default function InzaggiRoom() {
       <AssetSlot id="room.inzaggi"><Blockout draw={drawInzaggiShell} seed={41} /></AssetSlot>
       <Blockout draw={drawInzaggiDecor} seed={6} />
       <CanvasPlane draw={drawDaySky} size={[3.1, 1.95]} position={[-5.47, 2.5, 1]} rotation={[0, Math.PI / 2, 0]} glow />
-      <CanvasPlane draw={drawShopSign} size={[3.2, 0.72]} position={[3.5, 2.91, -4.37]} />
+      <ImagePlane image="inzaggi" width={2.8} position={[3.5, 3, -4.36]} />
 
       {products.map(([id, draw]) => <InteractiveObject key={id} def={objectDef('inzaggi', id)}><Blockout draw={draw} /></InteractiveObject>)}
       <InteractiveObject def={objectDef('inzaggi', 'balcao-loja')}><Blockout draw={drawCounter} /></InteractiveObject>

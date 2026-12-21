@@ -5,6 +5,7 @@ import { routes } from '@/lib/universe/navigation';
 import { objectDef } from '@/lib/universe/objects';
 import { AssetSlot } from '../assets/AssetSlot';
 import { CanvasPlane } from '../assets/CanvasPlane';
+import { ImagePlane } from '../assets/ImagePlane';
 import { Blockout } from '../assets/Model';
 import { Cat, coats } from '../characters/Cat';
 import { labLook } from '../characters/Humanoid';
@@ -12,12 +13,12 @@ import { WalkingNpc } from '../characters/Npc';
 import { InteractiveObject } from '../interactions/InteractiveObject';
 import { Steam } from '../world/Steam';
 import {
-  drawChannel, drawChannelScreen, drawChipStack, drawCover, drawGuide, drawHostCat, drawLesson, drawLessonBoard, drawOnAir, drawPodcastDesk,
+  drawChannelScreen, drawChipStack, drawCover, drawGuide, drawHostCat, drawLesson, drawLessonBoard, drawOnAir, drawPodcastDesk,
   drawPokerDecor, drawPokerShell, drawPokerTable, drawReviewShelf, drawStickerBoard, drawStickers
 } from './pokerModels';
 
 const props: [id: string, content: ReactNode][] = [
-  ['tela-canal', <><Blockout draw={drawChannelScreen} /><CanvasPlane draw={drawChannel} size={[3.3, 1.9]} position={[0, 2.65, 0.07]} glow /></>],
+  ['tela-canal', <><Blockout draw={drawChannelScreen} /><ImagePlane image="allIn" width={3.3} position={[0, 2.65, 0.07]} crop={[0.01, 1.9 / 3.3]} /></>],
   ['lousa', <><Blockout draw={drawLessonBoard} /><CanvasPlane draw={drawLesson} size={[2.5, 1.7]} position={[0, 2.6, 0.06]} /></>],
   ['stickers', <><Blockout draw={drawStickerBoard} /><CanvasPlane draw={drawStickers} size={[1.9, 1.8]} position={[0, 2.6, 0.06]} /></>],
   ['guia-basico', <><Blockout draw={drawGuide} /><CanvasPlane draw={drawCover} size={[0.8, 1.17]} position={[0.05, 1.18, 0.135]} resolution={320} /></>],

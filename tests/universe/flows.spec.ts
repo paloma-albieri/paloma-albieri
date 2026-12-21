@@ -162,7 +162,7 @@ test('PokerCat: entrar no estúdio e abrir aulas, podcast e produtos sem venda',
   }
   const cat = await locate(page, 'pokercat');
   await page.mouse.click(cat.x, cat.y);
-  await expect(page.getByText('Senta aí.').first()).toBeVisible();
+  await expect(page.getByText('Eu sou o All-in.').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 

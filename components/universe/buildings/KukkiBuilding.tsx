@@ -1,9 +1,9 @@
 'use client';
 
 import { Blockout } from '../assets/Model';
-import { CanvasPlane } from '../assets/CanvasPlane';
+import { ImagePlane } from '../assets/ImagePlane';
 import type { PartBuilder } from '../assets/PartBuilder';
-import { drawBrand, drawMascot, kukki } from '../rooms/kukkiModels';
+import { drawMascot, kukki } from '../rooms/kukkiModels';
 import { drawHeart } from './SocialBuilding';
 
 const { sakura, vanilla, lavender, matcha, cocoa, paper } = kukki;
@@ -15,7 +15,7 @@ export function KukkiBuilding() {
   return (
     <>
       <Blockout draw={drawShop} seed={43} />
-      <CanvasPlane draw={drawBrand} size={[3.7, 0.66]} position={[0, 3.03, 2.47]} />
+      <ImagePlane image="kukki" width={3.7} position={[0, 3.32, 2.63]} />
     </>
   );
 }
@@ -50,7 +50,8 @@ function drawShop(b: PartBuilder) {
   b.box([1.1, 0.04, 0.4], { at: [0, 0.29, 2.55], color: matcha, r: 0.015 });
 
   // Testeira e cobertura
-  b.box([4, 0.74, 0.16], { at: [0, 2.66, 2.36], color: paper, r: 0.07 });
+  b.box([4.24, 1.36, 0.16], { at: [0, 2.64, 2.48], color: ROSE, r: 0.07 });
+  b.box([4.08, 1.2, 0.05], { at: [0, 2.72, 2.57], color: paper, r: 0.02 });
   b.box([6.1, 0.28, 4.8], { at: [0, 3.34, 0], color: sakura, r: 0.12 });
   b.box([5.7, 0.06, 4.4], { at: [0, 3.61, 0], color: '#F8E3DC' });
 

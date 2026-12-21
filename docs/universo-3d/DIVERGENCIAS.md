@@ -16,8 +16,8 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 
 ## Mudanças pedidas pela Paloma (dez/2026)
 
-- **Mãe de Pet** deu lugar à **Kukki Paper**, papelaria kawaii para o Japão, em preparação. O nome se escreve exatamente assim. O mascote em 3D é provisório até chegar o logo; o link da loja entra na inauguração.
-- **PokerCat** passou de canal de comentários a canal no YouTube, com aulas, reviews, podcast e produtos digitais em preparação.
+- **Mãe de Pet** deu lugar à **Kukki Paper**, papelaria kawaii para o Japão, em preparação. O nome se escreve exatamente assim. O mascote em 3D segue o logo oficial; o link da loja entra na inauguração.
+- **PokerCat** passou de canal de comentários a canal no YouTube, com aulas, reviews, podcast e produtos digitais em preparação. O apresentador é o **All-in**, o gato tigrado da Paloma.
 - Faltam os endereços do TikTok, do LinkedIn, do YouTube da Paloma e do canal do PokerCat.
 
 ## Diferenças de tom

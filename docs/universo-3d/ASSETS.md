@@ -13,6 +13,10 @@ Limites de hoje:
 - Para personagens, falta ligar os clipes ao `AnimationMixer` (Fase 3). Um GLB articulado apareceria parado.
 - Telas, letreiros, LEDs e água são componentes separados. Os que são filhos do `AssetSlot` somem com a troca e precisam entrar no GLB ou sair do slot.
 
+## Marcas oficiais
+
+Imagens enviadas pela Paloma, recortadas e reduzidas em `public/assets/universo/` e usadas por `ImagePlane`, sempre na proporção e nas cores originais: `kukki-paper.webp`, `inzaggi.webp` e `pokercat-all-in.webp`. O arquivo da INZAGGI tem só 500 px; trocar quando houver um maior ou um SVG.
+
 ## Convenções
 
 | Tema | Regra |

@@ -58,8 +58,8 @@ export function drawInzaggiDecor(b: PartBuilder) {
   });
   b.group([-4.95, 0, -1.3], 0, () => plant(b, 1.15, CORAL));
   // Letreiro
-  b.box([3.5, 0.98, 0.1], { at: [3.5, 2.42, -4.46], color: GOLD, r: 0.04 });
-  b.box([3.3, 0.8, 0.04], { at: [3.5, 2.51, -4.4], color: '#FFF9EC', r: 0.02 });
+  b.box([3.5, 1.4, 0.1], { at: [3.5, 2.3, -4.46], color: GOLD, r: 0.04 });
+  b.box([3.3, 1.22, 0.04], { at: [3.5, 2.39, -4.4], color: '#FFF9EC', r: 0.02 });
   b.group([5.05, 0, -4], 0, () => plant(b, 1.35, CREAM));
   // Bolinhas de lã
   for (const [x, z, r, color] of [[1.5, 3.9, 0.17, CORAL], [-2.6, 3.9, 0.14, '#7FB3A2'], [4.5, 0.9, 0.13, '#8E6FB0']] as const) {
@@ -190,14 +190,6 @@ export function drawCounter(b: PartBuilder) {
   b.torus(0.08, 0.014, { at: [0.62, 1.49, 0.05], color: GOLD, arc: Math.PI });
   b.ball(0.08, { at: [0.12, 1.07, 0.18], color: '#E8CF9A', scale: [1, 0.8, 1], mat: 'satin' });
 }
-
-export const drawShopSign: Draw2D = (ctx, w, h, fonts) => {
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `700 ${h * 0.6}px ${fonts.display}`;
-  ctx.fillStyle = '#8A3A1E';
-  ctx.fillText(pages.inzaggi.hero.title.replaceAll('*', ''), w / 2, h * 0.5);
-};
 
 export const drawDaySky: Draw2D = (ctx, w, h) => {
   const sky = ctx.createLinearGradient(0, 0, 0, h);

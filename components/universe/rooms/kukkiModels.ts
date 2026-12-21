@@ -31,33 +31,35 @@ export function drawKukkiDecor(b: PartBuilder) {
   for (let i = 0; i < 22; i++) b.box([0.34, 0.3, 0.02], { at: [-5.9 + i * 0.565, 3.8 - Math.abs(Math.sin((i / 21) * Math.PI * 3)) * 0.22, -4.74], color: [sakura, lavender, matcha, HONEY][i % 4], rot: [0, 0, Math.PI / 4], r: 0.008 });
 }
 
-/** Gatinho mascote: baunilha com manchas cacau, lápis na orelha e bolsinha de carta. */
+/** Mascote do logo oficial: baunilha com manchas rosa, olhos sorrindo e uma folha dobrada nas patas. */
 export function drawMascot(b: PartBuilder, at: [number, number, number] = [0, 0, 0], s = 1) {
+  const pink = '#EDB9C4';
   b.group(at, 0, () => {
-    b.ball(0.42, { at: [0, 0, 0], color: vanilla, scale: [1, 1.05, 0.9], seg: 26 });
-    b.ball(0.24, { at: [0, 0.12, 0.2], color: paper, scale: [1, 1.2, 0.8], seg: 20 });
-    for (const x of [-0.2, 0.2]) {
-      b.ball(0.14, { at: [x, 0, 0.3], color: vanilla, scale: [1, 0.75, 1.2], seg: 16 });
-      b.ball(0.11, { at: [x * 1.5, 0.42, 0.22], color: vanilla, scale: [0.9, 1.3, 0.9], seg: 14 });
+    b.ball(0.44, { at: [0, 0, 0], color: vanilla, scale: [1.02, 1.02, 0.92], seg: 26 });
+    b.ball(0.2, { at: [-0.29, 0.22, 0.1], color: pink, scale: [0.85, 1.1, 1], seg: 18 });
+    for (const x of [-0.23, 0.23]) {
+      b.ball(0.17, { at: [x, 0, 0.32], color: vanilla, scale: [1.05, 0.8, 1.2], seg: 18 });
+      for (const toe of [-0.05, 0.05]) b.box([0.018, 0.09, 0.02], { at: [x + toe, 0.09, 0.515], color: cocoa, rot: [-0.35, 0, 0], r: 0.008 });
     }
-    for (let i = 0; i < 6; i++) b.ball(0.09, { at: [-0.38 - Math.sin(i * 0.5) * 0.16, 0.1 + i * 0.11, -0.2], color: i > 3 ? cocoa : vanilla, seg: 12 });
-    // Cabeça larga, com mancha e bochechas
-    b.ball(0.52, { at: [0, 0.72, 0.04], color: vanilla, scale: [1.18, 0.95, 0.95], seg: 30 });
-    b.ball(0.26, { at: [0.32, 1.22, 0.16], color: cocoa, scale: [1, 0.8, 0.9], seg: 20 });
+    // Rabo erguido com a ponta rosa
+    for (let i = 0; i < 9; i++) b.ball(0.1, { at: [-0.4 - Math.sin(i * 0.38) * 0.2, 0.06 + i * 0.085, -0.16], color: i > 5 ? pink : vanilla, seg: 14 });
+    // Cabeça larga; a mancha rosa cobre a testa e chega à orelha
+    b.ball(0.54, { at: [0, 0.72, 0.04], color: vanilla, scale: [1.18, 0.94, 0.95], seg: 32 });
+    b.ball(0.3, { at: [0.25, 1.21, 0.14], color: pink, scale: [1.12, 0.78, 1], seg: 24 });
     for (const side of [-1, 1]) {
-      b.cyl(0, 0.23, 0.36, { at: [side * 0.38, 1.5, 0.02], color: side > 0 ? cocoa : vanilla, seg: 4, rot: [0, 0, -side * 0.28] });
-      b.ball(0.055, { at: [side * 0.21, 1.14, 0.49], color: cocoa, scale: [1, 1.2, 0.5], seg: 12 });
-      b.ball(0.085, { at: [side * 0.36, 1.0, 0.44], color: ROSE, scale: [1.1, 0.65, 0.4], seg: 12 });
-      b.torus(0.045, 0.013, { at: [side * 0.045, 1.05, 0.535], color: cocoa, arc: Math.PI, rot: [Math.PI, 0, 0] });
+      b.cyl(0.03, 0.25, 0.4, { at: [side * 0.38, 1.5, 0.02], color: vanilla, seg: 4, rot: [0, 0, -side * 0.26] });
+      b.cyl(0.02, 0.15, 0.26, { at: [side * 0.38, 1.53, 0.1], color: pink, seg: 4, rot: [0, 0, -side * 0.26] });
+      b.torus(0.075, 0.02, { at: [side * 0.24, 1.2, 0.52], color: cocoa, arc: Math.PI, rot: [0, side * 0.35, 0] });
+      b.ball(0.075, { at: [side * 0.4, 1.03, 0.44], color: pink, scale: [1, 0.85, 0.4], seg: 14 });
+      b.torus(0.048, 0.016, { at: [side * 0.048, 1.09, 0.555], color: cocoa, arc: Math.PI, rot: [Math.PI, 0, 0] });
+      for (const y of [1.06, 1.14]) b.box([0.17, 0.02, 0.02], { at: [side * 0.56, y, 0.36], color: cocoa, rot: [0, side * 0.9, side * (y - 1.1) * 3], r: 0.008 });
     }
-    b.ball(0.036, { at: [0, 1.1, 0.525], color: ROSE, seg: 10 });
-    // Lápis atrás da orelha
-    b.cyl(0.05, 0.05, 0.6, { at: [-0.52, 1.18, 0.06], color: HONEY, rot: [0.5, 0, 0.5], seg: 6 });
-    b.ball(0.06, { at: [-0.65, 1.68, 0.2], color: ROSE, seg: 10 });
-    // Bolsinha em forma de carta
-    b.box([0.36, 0.25, 0.09], { at: [0.12, 0.3, 0.42], color: sakura, r: 0.03 });
-    drawHeart(b, [0.12, 0.44, 0.48], 0.13, '#D9707A');
-    b.box([0.05, 0.5, 0.03], { at: [-0.12, 0.42, 0.33], color: ROSE, rot: [-0.1, 0, 0.75] });
+    b.ball(0.042, { at: [0, 1.1, 0.545], color: cocoa, scale: [1.2, 0.8, 0.7], seg: 12 });
+    // Folha dobrada, segura pelas duas patas
+    b.box([0.42, 0.42, 0.05], { at: [0.04, 0.36, 0.47], color: ROSE, rot: [-0.12, 0, 0.14], r: 0.02 });
+    b.box([0.36, 0.36, 0.05], { at: [0.04, 0.39, 0.482], color: pink, rot: [-0.12, 0, 0.14], r: 0.015 });
+    b.box([0.12, 0.12, 0.03], { at: [0.155, 0.64, 0.5], color: paper, rot: [-0.12, 0, 0.92], r: 0.01 });
+    for (const x of [-0.2, 0.28]) b.ball(0.12, { at: [x, 0.44, 0.45], color: vanilla, seg: 16 });
   }, s);
 }
 
@@ -215,11 +217,6 @@ export function drawKukkiCounter(b: PartBuilder) {
 }
 
 const center = (ctx: CanvasRenderingContext2D) => { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; };
-
-export const drawBrand: Draw2D = (ctx, w, h, fonts) => {
-  center(ctx); ctx.fillStyle = cocoa;
-  ctx.font = `700 ${h * 0.66}px ${fonts.display}`; ctx.fillText('Kukki Paper', w / 2, h * 0.52, w * 0.96);
-};
 
 /** Frase oficial da marca, em japonês, com a tradução embaixo. */
 export const drawMotto: Draw2D = (ctx, w, h, fonts) => {

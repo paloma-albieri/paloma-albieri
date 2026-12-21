@@ -6,7 +6,7 @@ import { needIds, parseAnswers, receptionCopy, receptionHref, recommend, triageM
 import { serviceDetails } from '../../lib/content/service-details';
 import { serviceHref, services } from '../../lib/content/services';
 import { locales } from '../../lib/i18n/config';
-import { contactTopics, constructionContent, pages, products } from '../../lib/universe/content';
+import { contactTopics, pages, products } from '../../lib/universe/content';
 import { establishments } from '../../lib/universe/establishments';
 import { createWalker, obstacles, routeCollisions, routes, segmentHits, stepWalker } from '../../lib/universe/navigation';
 import { sceneObjects } from '../../lib/universe/objects';
@@ -23,6 +23,8 @@ test('nenhuma rota de NPC atravessa obstáculos', () => {
   expect(routeCollisions(routes.homeCat, 'quem')).toEqual([]);
   expect(routeCollisions(routes.socialTeam, 'social')).toEqual([]);
   expect(routeCollisions(routes.pokerGuest, 'pokercat')).toEqual([]);
+  expect(routeCollisions(routes.ugcGuest, 'ugc')).toEqual([]);
+  expect(routeCollisions(routes.kukkiGuest, 'kukki')).toEqual([]);
   expect(routeCollisions(routes.shopCat, 'inzaggi')).toEqual([]);
   expect(routeCollisions(routes.shopVisitor, 'inzaggi')).toEqual([]);
 });
@@ -137,14 +139,14 @@ test('produtos, easter eggs, status e mensagens do protótipo foram preservados'
   const original = [...prototype.matchAll(/data-egg="([^"]+)"/g)].map((match) => match[1].replace('Tem café gelado, bolo e', 'Tem bolo, docinhos e'));
   expect(eggs.sort()).toEqual(original.sort());
   for (const { message } of contactTopics) inPrototype(message);
-  // KUKKI Paper e PokerCat foram redefinidos pela Paloma: não vêm do protótipo.
+  // Kukki Paper e PokerCat foram redefinidos pela Paloma: não vêm do protótipo.
   for (const { name, description, tag } of establishments.filter((item) => item.key !== 'kukki' && item.key !== 'pokercat')) {
     inPrototype(`<span class="name">${name}</span><span class="desc">${description}</span>`);
     inPrototype(tag);
   }
   expect(establishments.filter((item) => item.status === 'construction').map((item) => item.key)).toEqual(['kukki', 'pokercat']);
-  // Produto digital ainda sem venda: nada de preço nem de link de compra.
-  expect(JSON.stringify(pages.pokercat)).not.toMatch(/R\$|¥|kiwify|hotmart/i);
+  // Ainda sem venda: nada de preço nem de link de compra.
+  for (const page of [pages.pokercat, pages.kukki]) expect(JSON.stringify(page)).not.toMatch(/R\$|¥|https?:|kiwify|hotmart/i);
 });
 
 test('todo parágrafo e título do protótipo existe no conteúdo extraído', () => {
@@ -153,7 +155,7 @@ test('todo parágrafo e título do protótipo existe no conteúdo extraído', ()
   const body = prototype.slice(prototype.indexOf('id="view-quem"'), prototype.indexOf('id="view-soon"')).replace(/<svg[\s\S]*?<\/svg>/g, '');
   const missing = [...body.matchAll(/<(p|h1|h2|h3)(?: [^>]*)?>([\s\S]*?)<\/\1>/g)].map((match) => plain(match[2])).filter((text) => text && !text.startsWith('¥'))
     .filter((text) => !extracted.includes(text) && !products.some((product) => product.name === text));
-  // Trocas decididas pela Paloma: a Mãe de Pet virou KUKKI Paper, o PokerCat ganhou texto próprio e o Social Media é direção de conteúdo, não gestão diária do perfil.
+  // Trocas decididas pela Paloma: a Mãe de Pet virou Kukki Paper, o PokerCat ganhou texto próprio e o Social Media é direção de conteúdo, não gestão diária do perfil.
   expect(missing.sort()).toEqual(['Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade.', 'Mãe de Pet · PokerCat', 'Os outros endereços da minha vida, em construção neste mapa.']);
 
 });

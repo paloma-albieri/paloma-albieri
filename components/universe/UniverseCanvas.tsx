@@ -10,7 +10,7 @@ import { CameraRig } from './camera/CameraRig';
 import { roomLoaders } from './rooms/loaders';
 import { useUniverse, type Quality } from './state/store';
 
-const scenes = { city: lazy(roomLoaders.city), quem: lazy(roomLoaders.quem), social: lazy(roomLoaders.social), sites: lazy(roomLoaders.sites), inzaggi: lazy(roomLoaders.inzaggi), pokercat: lazy(roomLoaders.pokercat) };
+const scenes = { city: lazy(roomLoaders.city), quem: lazy(roomLoaders.quem), social: lazy(roomLoaders.social), sites: lazy(roomLoaders.sites), inzaggi: lazy(roomLoaders.inzaggi), pokercat: lazy(roomLoaders.pokercat), ugc: lazy(roomLoaders.ugc), kukki: lazy(roomLoaders.kukki) };
 
 const pixelRatio: Record<Quality, number> = { low: 1, medium: 1.5, high: 2 };
 const shadowMap: Record<Quality, number> = { low: 0, medium: 1024, high: 2048 };
@@ -22,6 +22,8 @@ const moods = {
   social: { sky: '#FFF0EA', ground: '#D79C9C', ambient: 1.25, sun: '#FFDCC0', sunPower: 2.3, sunAt: [6, 13, 9], area: 10, environment: 0.3 },
   sites: { sky: '#FFF1DC', ground: '#8FAF9F', ambient: 1.15, sun: '#FFDDB0', sunPower: 2.1, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
   inzaggi: { sky: '#FFF6E2', ground: '#D9B98C', ambient: 1.3, sun: '#FFE4B5', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
+  kukki: { sky: '#FFFAF2', ground: '#E8C6CF', ambient: 1.2, sun: '#FFE8D0', sunPower: 2.2, sunAt: [6, 13, 9], area: 10, environment: 0.3 },
+  ugc: { sky: '#FFF6FA', ground: '#C3AEDB', ambient: 1.25, sun: '#FFE6D0', sunPower: 2.3, sunAt: [6, 13, 9], area: 10, environment: 0.3 },
   pokercat: { sky: '#FFEFE0', ground: '#8E6A86', ambient: 1.3, sun: '#FFD2A0', sunPower: 2.3, sunAt: [6, 13, 9], area: 10, environment: 0.35 }
 } as const;
 

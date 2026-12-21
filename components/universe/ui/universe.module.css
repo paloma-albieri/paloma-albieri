@@ -93,6 +93,8 @@
 .items a, .lead a, .band p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .stage[data-scene="quem"] .viewport { background: linear-gradient(#f8dccb, #e5b59c); }
 .stage[data-scene="social"] .viewport { background: linear-gradient(#f3cfc8, #c98593); }
+.stage[data-scene="kukki"] .viewport { background: linear-gradient(#fff1db, #efc5d5); }
+.stage[data-scene="ugc"] .viewport { background: linear-gradient(#e6d9f2, #a58cc0); }
 .stage[data-scene="pokercat"] .viewport { background: linear-gradient(#8a6f8c, #3d3246); }
 .stage[data-scene="inzaggi"] .viewport { background: linear-gradient(#f6dcae, #e3b878); }
 .price { font-size: 20px; font-weight: 600; }

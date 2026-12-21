@@ -5,5 +5,7 @@ export const roomLoaders = {
   social: () => import('./SocialRoom'),
   sites: () => import('./SitesRoom'),
   inzaggi: () => import('./InzaggiRoom'),
+  kukki: () => import('./KukkiRoom'),
+  ugc: () => import('./UgcRoom'),
   pokercat: () => import('./PokerCatRoom')
 };

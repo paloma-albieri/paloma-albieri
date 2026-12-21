@@ -166,12 +166,49 @@ test('PokerCat: entrar no estúdio e abrir aulas, podcast e produtos sem venda',
   expect(errors).toEqual([]);
 });
 
-test('terrenos em construção abrem o texto do endereço', async ({ page }) => {
+test('UGC Creator: entrar, ler cada área e chamar para trabalhar', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
   await open(page, `${CITY}?debug=1`);
   await waitScene(page, 'city');
-  const lot = await locate(page, 'obra-kukki');
-  await page.mouse.click(lot.x, lot.y);
-  await expect(page.getByRole('dialog', { name: 'KUKKI Paper' })).toContainText('papelaria kawaii');
+  const studio = await locate(page, 'predio-ugc');
+  await page.mouse.click(studio.x, studio.y);
+  await expect(page).toHaveURL(/ugc-creator/);
+  await waitScene(page, 'ugc');
+  for (const [id, text] of [['penteadeira', 'na luz do dia'], ['skincare', 'Pele de verdade tem textura'], ['arara', 'Eu visto, ando, sento'], ['bancada-tech', 'ficha técnica'], ['telas-ugc', 'primeira marca de beleza'], ['caixa-produto', 'Antes e depois'], ['passo-a-passo', 'Briefing']]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    await expect(page.locator('dialog[open]')).toContainText(text);
+    await expect(page.locator('dialog[open]')).not.toContainText('*');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
+  const table = await locate(page, 'mesa-ugc');
+  await page.mouse.click(table.x, table.y);
+  await expect(page.locator('dialog[open]')).toContainText('conteúdo UGC');
+  expect(errors).toEqual([]);
+});
+
+test('Kukki Paper: entrar na loja em preparação e abrir cada categoria', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const shop = await locate(page, 'predio-kukki');
+  await page.mouse.click(shop.x, shop.y);
+  await expect(page).toHaveURL(/kukki-paper/);
+  await waitScene(page, 'kukki');
+  for (const [id, text] of [['mural-adesivos', 'trocar e colecionar'], ['album', 'guardar a coleção'], ['journaling', 'pequeno ritual'], ['pote-canetas', 'desenhar com cor'], ['sensorial', 'formas macias'], ['fitas', 'carimbos'], ['mesa-kawaii', 'mesa arrumada'], ['balcao-kukki', 'está em preparação']]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog).toContainText(text);
+    await expect(dialog).not.toContainText('*');
+    await expect(dialog.getByRole('link')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
 });
 
 test('o telão do Digital Lab leva ao portfólio', async ({ page }) => {

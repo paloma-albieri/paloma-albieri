@@ -1,6 +1,6 @@
 import { receptionCopy } from '@/lib/content/concierge';
 import { serviceSummary } from '@/lib/content/services';
-import { constructionContent, egg, pages, POKERCAT_INSTAGRAM, products } from './content';
+import { egg, pages, POKERCAT_INSTAGRAM, products } from './content';
 import { socials, type Social } from './socials';
 import type { ContentSection, InteractiveObjectDef, SceneId } from './types';
 
@@ -39,14 +39,14 @@ const cityObjects: InteractiveObjectDef[] = [
     action: { enter: 'social' }
   },
   {
-    id: 'obra-ugc', name: 'UGC Creator', hint: 'Já atendo; o prédio está em construção', type: 'building', model: 'building.lot',
-    position: [19.6, 0, 6.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
-    action: { panel: { kicker: pages.ugc.hero.kicker, title: pages.ugc.hero.title, items: [{ title: pages.ugc.hero.title, text: pages.ugc.hero.text }], link: { label: 'Ver a página de UGC', href: '/pt/universo/ugc-creator' } } }
+    id: 'predio-ugc', name: 'UGC Creator', hint: 'Entrar', type: 'building', model: 'building.ugc',
+    position: [19.6, 0, 6.4], hitArea: { size: [6.1, 5.2, 4.8], offset: [0, 2.6, 0] }, markerY: 6, animation: 'none',
+    action: { enter: 'ugc' }
   },
   {
-    id: 'obra-kukki', name: 'KUKKI Paper', hint: 'Papelaria kawaii em construção', type: 'building', model: 'building.lot',
-    position: [4, 0, 20.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
-    action: { panel: { kicker: constructionContent.kukki.kicker, title: constructionContent.kukki.title, items: [{ title: constructionContent.kukki.title, text: constructionContent.kukki.text }] } }
+    id: 'predio-kukki', name: 'Kukki Paper', hint: 'Entrar', type: 'building', model: 'building.kukki',
+    position: [4, 0, 20.4], hitArea: { size: [6.1, 6.2, 4.8], offset: [0, 3.1, 0] }, markerY: 7.1, animation: 'none',
+    action: { enter: 'kukki' }
   },
   {
     id: 'predio-pokercat', name: 'PokerCat', hint: 'Entrar', type: 'building', model: 'building.pokercat',
@@ -178,6 +178,16 @@ function sectionOf(sections: ContentSection[], kicker: string): ContentSection {
 }
 const manner = sectionOf(pages.quem.sections, 'Meu jeito');
 const clarity = sectionOf(pages.social.sections, 'Comece por aqui');
+const ugcFormats = sectionOf(pages.ugc.sections, 'Serviços · formatos');
+const ugcAreas = sectionOf(pages.ugc.sections, 'Áreas · frases');
+const ugcPortfolio = sectionOf(pages.ugc.sections, 'Trabalhos feitos · portfólio inicial');
+const ugcSteps = sectionOf(pages.ugc.sections, 'Como eu penso · categorias');
+/** Cada canto junta a frase da área com um dos formatos que a marca pode pedir. */
+const ugcArea = (area: string, format: string) => ({
+  ...textPanel(ugcAreas, area), items: [...textPanel(ugcAreas, area).items, ...textPanel(ugcFormats, format).items], contact: 'ugc' as const
+});
+const kukkiBrand = sectionOf(pages.kukki.sections, 'A marca');
+const kukkiShelves = sectionOf(pages.kukki.sections, 'Categorias em preparação');
 const channel = sectionOf(pages.pokercat.sections, 'O canal');
 const pokerShop = sectionOf(pages.pokercat.sections, 'Lojinha do gato');
 const pokerLink = { label: 'Acompanhar @all_in_pokercat', href: POKERCAT_INSTAGRAM };
@@ -194,7 +204,7 @@ function socialPhone({ id, name, href, text }: Social, index: number): Interacti
 
 /** Painel com um item da seção: o mesmo texto que aparece na página em HTML. */
 function textPanel(section: ContentSection, title: string) {
-  const found = section.principles?.find((item) => item.title === title);
+  const found = [...(section.principles ?? []), ...(section.services ?? [])].find((item) => item.title === title);
   if (!found) throw new Error(`Texto "${title}" não encontrado`);
   return { kicker: section.kicker, title: found.title, items: [found] };
 }
@@ -422,7 +432,118 @@ const pokerObjects: InteractiveObjectDef[] = [
   }
 ];
 
-export const sceneObjects: Record<SceneId, InteractiveObjectDef[]> = { city: cityObjects, quem: quemObjects, social: socialObjects, pokercat: pokerObjects, sites: sitesObjects, inzaggi: inzaggiObjects };
+const ugcObjects: InteractiveObjectDef[] = [
+  {
+    id: 'penteadeira', name: 'Penteadeira', hint: 'Beleza e maquiagem', type: 'furniture', model: 'prop.vanity',
+    position: [-3.9, 0, -4.3], hitArea: { size: [2.4, 2.6, 1.5], offset: [0, 1.3, 0.2] }, markerY: 2.85, animation: 'none',
+    action: { panel: ugcArea('Beleza e maquiagem', 'Antes e depois') }
+  },
+  {
+    id: 'skincare', name: 'Bancada de skincare', hint: 'Pele de verdade', type: 'furniture', model: 'prop.skincare-counter',
+    position: [4, 0, -4.3], hitArea: { size: [2.4, 2.8, 1], offset: [0, 1.4, 0] }, markerY: 3.1, animation: 'none',
+    action: { panel: ugcArea('Skincare', 'Tutorial e rotina') }
+  },
+  {
+    id: 'arara', name: 'Arara de roupas', hint: 'Qual look vai pro vídeo?', type: 'furniture', model: 'prop.clothes-rack',
+    position: [-5.4, 0, -1.3], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.3, 2.1, 0.8], offset: [0, 1.05, 0] }, markerY: 2.4, animation: 'none',
+    action: { panel: ugcArea('Moda e roupas', 'Try-on e unboxing') }
+  },
+  {
+    id: 'bancada-tech', name: 'Bancada de tech', hint: 'O que isso resolve?', type: 'device', model: 'prop.tech-desk',
+    position: [-5.4, 0, 2.1], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.4, 1.9, 1], offset: [0, 0.95, 0] }, markerY: 2.2, animation: 'none',
+    action: { panel: ugcArea('Tech e gadgets', 'Review e primeira impressão') }
+  },
+  {
+    id: 'telas-ugc', name: 'Telas do portfólio', hint: 'Os primeiros vídeos', type: 'device', model: 'prop.video-wall',
+    position: [0.6, 0, -4.72], hitArea: { size: [3.3, 1.9, 0.4], offset: [0, 2.38, 0] }, markerY: 3.6, animation: 'none',
+    action: { panel: { kicker: ugcPortfolio.kicker, title: ugcPortfolio.title, items: ugcPortfolio.frames ?? [], contact: 'ugc' } }
+  },
+  {
+    id: 'caixa-produto', name: 'Caixa do produto', hint: 'O que a sua marca recebe', type: 'furniture', model: 'prop.product-box',
+    position: [2.4, 0, 0.6], rotation: [0, 0.3, 0], hitArea: { size: [1.9, 1.6, 1.9], offset: [0, 0.8, 0] }, markerY: 1.95, animation: 'lift',
+    action: { panel: { kicker: ugcFormats.kicker, title: ugcFormats.title, items: ugcFormats.services ?? [], contact: 'ugc' } }
+  },
+  {
+    id: 'passo-a-passo', name: 'Passo a passo', hint: 'Como funciona', type: 'furniture', model: 'prop.shot-board',
+    position: [5.4, 0, -1.3], rotation: [0, 0.2, 0], hitArea: { size: [1.6, 2.3, 0.7], offset: [0, 1.15, 0] }, markerY: 2.55, animation: 'none',
+    action: { panel: { kicker: ugcSteps.kicker, title: 'Como funciona', items: ugcSteps.steps ?? [], contact: 'ugc' } }
+  },
+  {
+    id: 'camera-ugc', name: 'Câmera', hint: 'Tirar uma foto', type: 'device', model: 'prop.studio-camera',
+    position: [3.9, 0, 3.3], rotation: [0, -2.6, 0], hitArea: { size: [0.9, 1.8, 0.9], offset: [0, 0.9, 0] }, markerY: 2, animation: 'none',
+    action: { egg: egg('ugc', 'Tirar uma foto') }
+  },
+  {
+    id: 'mesa-ugc', name: 'Mesa de conversa', hint: 'Falar sobre o meu produto', type: 'furniture', model: 'prop.talk-table',
+    position: [-1.6, 0, 2.2], hitArea: { size: [1.5, 1, 1.5], offset: [0, 0.5, 0] }, markerY: 1.6, animation: 'none',
+    action: { contact: 'ugc' }
+  },
+  {
+    id: 'paloma-ugc', name: 'Paloma', hint: 'Dizer oi', type: 'character', model: 'character.paloma',
+    position: [-0.3, 0, -1.6], rotation: [0, 0.6, 0], hitArea: { size: [0.95, 1.9, 0.95], offset: [0, 0.95, 0] }, markerY: 2.3, animation: 'none',
+    action: { egg: { text: pages.ugc.speech, fx: 'wave' } }
+  },
+  {
+    id: 'gato-ugc', name: 'Modelo de quatro patas', hint: 'Fazer carinho', type: 'cat', model: 'character.cat',
+    position: [1, 0, 4], rotation: [0, 0.4, 0], hitArea: { size: [0.9, 1, 1.1], offset: [0, 0.45, 0] }, markerY: 1.15, animation: 'none',
+    action: { egg: egg('ugc', 'Fazer carinho no gato') }
+  }
+];
+
+const kukkiObjects: InteractiveObjectDef[] = [
+  {
+    id: 'mural-adesivos', name: 'Mural de adesivos', hint: 'Adesivos', type: 'furniture', model: 'prop.sticker-mural',
+    position: [-3.4, 0, -4.72], hitArea: { size: [3.1, 2.1, 0.5], offset: [0, 2.55, 0] }, markerY: 3.85, animation: 'none',
+    action: { panel: textPanel(kukkiShelves, 'Adesivos') }
+  },
+  {
+    id: 'album', name: 'Álbum gigante', hint: 'Álbuns de adesivos', type: 'furniture', model: 'prop.sticker-album',
+    position: [-1.9, 0, 2], hitArea: { size: [2, 1.4, 1.3], offset: [0, 0.7, 0] }, markerY: 1.75, animation: 'lift',
+    action: { panel: textPanel(kukkiShelves, 'Álbuns de adesivos') }
+  },
+  {
+    id: 'journaling', name: 'Mesa de journaling', hint: 'Cadernos e planners', type: 'furniture', model: 'prop.journal-table',
+    position: [2.5, 0, 1.6], hitArea: { size: [2, 1.2, 1.6], offset: [0, 0.6, 0.2] }, markerY: 1.6, animation: 'none',
+    action: { panel: textPanel(kukkiShelves, 'Cadernos e planners') }
+  },
+  {
+    id: 'pote-canetas', name: 'Pote de canetas', hint: 'Canetas e escrita', type: 'furniture', model: 'prop.pen-pot',
+    position: [-5.1, 0, -1.7], rotation: [0, 0.7, 0], hitArea: { size: [1.4, 2.2, 1.4], offset: [0, 1.1, 0] }, markerY: 2.55, animation: 'lift',
+    action: { panel: textPanel(kukkiShelves, 'Canetas e escrita') }
+  },
+  {
+    id: 'sensorial', name: 'Montinho macio', hint: 'Papelaria sensorial', type: 'furniture', model: 'prop.squishies',
+    position: [-4.7, 0, 2.6], rotation: [0, 0.6, 0], hitArea: { size: [2, 1.4, 2], offset: [0, 0.7, 0] }, markerY: 1.7, animation: 'lift',
+    action: { panel: textPanel(kukkiShelves, 'Papelaria sensorial') }
+  },
+  {
+    id: 'fitas', name: 'Estante de fitas', hint: 'Fitas e decoração', type: 'furniture', model: 'prop.washi-shelf',
+    position: [0.4, 0, -4.4], hitArea: { size: [2.2, 2.5, 0.8], offset: [0, 1.25, 0] }, markerY: 2.9, animation: 'none',
+    action: { panel: textPanel(kukkiShelves, 'Fitas e decoração') }
+  },
+  {
+    id: 'mesa-kawaii', name: 'Cantinho da mesa', hint: 'Mesa e organização', type: 'furniture', model: 'prop.desk-set',
+    position: [5.3, 0, 0.3], hitArea: { size: [1.7, 1.6, 0.9], offset: [0, 0.8, 0] }, markerY: 1.95, animation: 'none',
+    action: { panel: textPanel(kukkiShelves, 'Mesa e organização') }
+  },
+  {
+    id: 'balcao-kukki', name: 'Balcão', hint: 'O que é a Kukki Paper?', type: 'furniture', model: 'prop.kukki-counter',
+    position: [3.9, 0, -2.8], hitArea: { size: [2.7, 1.5, 0.9], offset: [0, 0.75, 0] }, markerY: 1.95, animation: 'none',
+    action: { panel: { kicker: pages.kukki.hero.kicker, title: 'Kukki Paper', items: [{ title: 'Kukki Paper', text: pages.kukki.hero.text }, ...(kukkiBrand.principles ?? [])] } }
+  },
+  {
+    id: 'mascote-kukki', name: 'Mascote', hint: 'Fazer carinho', type: 'cat', model: 'character.kukki',
+    position: [-1.4, 0, -1.8], rotation: [0, 0.5, 0], hitArea: { size: [1.2, 1.9, 1.1], offset: [0, 0.95, 0] }, markerY: 2.2, animation: 'none',
+    action: { egg: { text: 'Miau! Cuidado, eu colo adesivo em tudo.', fx: 'hop' } }
+  },
+  {
+    id: 'paloma-kukki', name: 'Paloma', hint: 'Dizer oi', type: 'character', model: 'character.paloma',
+    position: [3.9, 0, -3.75], hitArea: { size: [0.95, 1.9, 0.6], offset: [0, 0.95, 0] }, markerY: 2.3, animation: 'none',
+    action: { egg: { text: pages.kukki.speech, fx: 'wave' } }
+  }
+];
+
+export const sceneObjects: Record<SceneId, InteractiveObjectDef[]> = { city: cityObjects, quem: quemObjects, social: socialObjects, pokercat: pokerObjects, ugc: ugcObjects, kukki: kukkiObjects, sites: sitesObjects, inzaggi: inzaggiObjects };
 
 export function objectDef(scene: SceneId, id: string): InteractiveObjectDef {
   const found = sceneObjects[scene].find((item) => item.id === id);

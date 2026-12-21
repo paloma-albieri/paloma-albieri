@@ -35,8 +35,8 @@
               "text": "O mundo dos gatinhos: a minha loja de produtos para gatos, aberta e vendendo. [Entrar →](go:inzaggi)"
             },
             {
-              "title": "KUKKI Paper",
-              "text": "A minha papelaria kawaii. A loja está em construção. [Ver →](go:kukki)"
+              "title": "Kukki Paper",
+              "text": "A minha papelaria kawaii, feita para o Japão. Está quase pronta para abrir. [Entrar →](go:kukki)"
             },
             {
               "title": "PokerCat",
@@ -390,6 +390,29 @@
           ]
         },
         {
+          "kicker": "Áreas · frases",
+          "title": "Um canto para *cada assunto*",
+          "lead": "Enquanto os primeiros vídeos não chegam, conto aqui como eu penso cada área.",
+          "principles": [
+            {
+              "title": "Beleza e maquiagem",
+              "text": "Na embalagem, todo batom é bonito. A cliente quer ver na boca, na luz do dia."
+            },
+            {
+              "title": "Skincare",
+              "text": "Pele de verdade tem textura. Esconder isso é o jeito mais rápido de perder a confiança de quem compra."
+            },
+            {
+              "title": "Moda e roupas",
+              "text": "Foto parada não mostra caimento. Eu visto, ando, sento e mostro de perto."
+            },
+            {
+              "title": "Tech e gadgets",
+              "text": "Ninguém se apaixona por ficha técnica. As pessoas querem saber o que aquilo resolve no dia delas."
+            }
+          ]
+        },
+        {
           "kicker": "Trabalhos feitos · portfólio inicial",
           "title": "Portfólio *em formação*",
           "lead": "Estou começando como UGC creator — e prefiro dizer isso com todas as letras. Quem entra agora pega a minha agenda livre, atenção total ao projeto e um lugar permanente nesta vitrine, como uma das primeiras marcas do portfólio.",
@@ -543,6 +566,76 @@
         "kicker": "acompanhe",
         "title": "Quer ver a *estreia?*",
         "text": "Os cortes e as novidades já saem no Instagram. Aqui o poker é tratado como jogo de estratégia: conteúdo educativo, para maiores de 18 anos e sem apostas."
+      },
+      "eggs": []
+    },
+    "kukki": {
+      "roomSign": "Kukki Paper",
+      "speech": "Boas-vindas à Kukki Paper! A loja ainda está em preparação, mas pode entrar e mexer em tudo.",
+      "hero": {
+        "kicker": "小さなものから、大きなときめきを。",
+        "title": "Kukki *Paper*",
+        "text": "Pequenas coisas, grandes encantos. A Kukki Paper é a minha marca de papelaria kawaii, para quem gosta de escrever, decorar, organizar e colecionar. A loja será em japonês, feita para o público do Japão, e está em preparação."
+      },
+      "sections": [
+        {
+          "kicker": "A marca",
+          "title": "O que faz a Kukki *ser Kukki*",
+          "principles": [
+            {
+              "title": "Kawaii",
+              "text": "Formas delicadas, cores suaves e desenho original."
+            },
+            {
+              "title": "Colecionável",
+              "text": "Séries e variações que dão vontade de juntar, trocar e organizar."
+            },
+            {
+              "title": "Sensorial",
+              "text": "Relevo, textura e toque. Papelaria também se sente com a mão."
+            }
+          ]
+        },
+        {
+          "kicker": "Categorias em preparação",
+          "title": "Um canto para *cada mania*",
+          "lead": "Estas são as categorias da loja. Os produtos ainda estão sendo escolhidos, e por isso nada está à venda.",
+          "principles": [
+            {
+              "title": "Adesivos",
+              "text": "シール・ステッカー. Para decorar, trocar e colecionar."
+            },
+            {
+              "title": "Álbuns de adesivos",
+              "text": "シール帳・収納. Um lugar bonito para guardar a coleção sem estragar nenhum adesivo."
+            },
+            {
+              "title": "Cadernos e planners",
+              "text": "手帳・ノート. Para transformar a rotina em um pequeno ritual."
+            },
+            {
+              "title": "Canetas e escrita",
+              "text": "ペン・筆記具. Para escrever, marcar e desenhar com cor."
+            },
+            {
+              "title": "Papelaria sensorial",
+              "text": "癒し文房具. Texturas e formas macias que acalmam enquanto você escreve."
+            },
+            {
+              "title": "Fitas e decoração",
+              "text": "デコ・ハンドメイド. Fitas, papéis e carimbos para deixar cada página com a sua cara."
+            },
+            {
+              "title": "Mesa e organização",
+              "text": "デスク雑貨・収納. Uma mesa arrumada também pode ser fofa."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "kicker": "em breve",
+        "title": "A porta abre *em breve*",
+        "text": "Ainda não tem data de abertura. Enquanto isso, passeie pela loja ou fale comigo."
       },
       "eggs": []
     }

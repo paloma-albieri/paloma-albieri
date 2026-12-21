@@ -3,7 +3,6 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Object3D, type Group, type InstancedMesh, type Mesh } from 'three';
-import { byKey } from '@/lib/universe/establishments';
 import { routes, type Route } from '@/lib/universe/navigation';
 import { objectDef } from '@/lib/universe/objects';
 import { AssetSlot } from '../assets/AssetSlot';
@@ -11,18 +10,20 @@ import { CanvasPlane, type Draw2D } from '../assets/CanvasPlane';
 import { Blockout, InstancedBlockout, type Placement } from '../assets/Model';
 import { seeded } from '../assets/PartBuilder';
 import { InzaggiBuilding } from '../buildings/InzaggiBuilding';
+import { KukkiBuilding } from '../buildings/KukkiBuilding';
 import { PokerCatBuilding } from '../buildings/PokerCatBuilding';
 import { QuemBuilding } from '../buildings/QuemBuilding';
 import { ConciergeNpc, DiagnosticBoard, Reception } from '../buildings/Reception';
 import { SitesBuilding } from '../buildings/SitesBuilding';
 import { SocialBuilding } from '../buildings/SocialBuilding';
+import { UgcBuilding } from '../buildings/UgcBuilding';
 import { Cat, coats } from '../characters/Cat';
 import { labLook, visitorLook, type Look } from '../characters/Humanoid';
 import { WalkingCat, WalkingNpc } from '../characters/Npc';
 import { InteractiveObject } from '../interactions/InteractiveObject';
 import { useUniverse } from '../state/store';
-import { drawBandstand, drawBike, drawBoat, drawBusStop, drawDucks, drawFlowerBed, drawParkPaths, drawPicnic, drawPlayground, drawRiver, drawRoseArch, drawStationery, RIVER_X } from './riverModels';
-import { drawCar, drawLot, drawPond, drawTerraceTable } from './streetModels';
+import { drawBandstand, drawBike, drawBoat, drawBusStop, drawDucks, drawFlowerBed, drawParkPaths, drawPicnic, drawPlayground, drawRiver, drawRoseArch, RIVER_X } from './riverModels';
+import { drawCar, drawPond, drawTerraceTable } from './streetModels';
 import { drawBench, drawBush, drawCart, drawCherry, drawFlower, drawFountain, drawGround, drawLamp, drawSignpost, drawTree } from './cityModels';
 
 const PLAZA: [number, number] = [3.2, 3.2];
@@ -133,13 +134,8 @@ export default function City() {
       <InteractiveObject def={objectDef('city', 'placa-enderecos')}><Blockout draw={drawSignpost} /></InteractiveObject>
       <InteractiveObject def={objectDef('city', 'gato-praca')}><Cat coat={coats.charcoal} sleep /></InteractiveObject>
 
-      {(['ugc', 'kukki'] as const).map((key) => (
-        <InteractiveObject key={key} def={objectDef('city', `obra-${key}`)}>
-          <Blockout draw={drawLot} seed={{ ugc: 8, kukki: 5 }[key]} />
-          {key === 'kukki' && <Blockout draw={drawStationery} />}
-          <CanvasPlane draw={lotSigns[key]} size={[2.3, 0.86]} position={[0, 1.45, 2.225]} />
-        </InteractiveObject>
-      ))}
+      <InteractiveObject def={objectDef('city', 'predio-ugc')}><UgcBuilding /></InteractiveObject>
+      <InteractiveObject def={objectDef('city', 'predio-kukki')}><KukkiBuilding /></InteractiveObject>
 
       {strangers.slice(0, quality === 'low' ? 2 : strangers.length).map(({ route, look }) => <WalkingNpc key={route.id} route={route} look={look} />)}
       <WalkingNpc route={routes.plazaVisitor} look={visitorLook} />
@@ -147,17 +143,6 @@ export default function City() {
     </>
   );
 }
-
-const lotSign = (key: 'ugc' | 'kukki'): Draw2D => (ctx, w, h, fonts) => {
-  const { name, tag } = byKey(key);
-  ctx.fillStyle = '#FFF9EC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `700 ${h * 0.46}px ${fonts.display}`;
-  ctx.fillText(name, w / 2, h * 0.36);
-  ctx.font = `600 ${h * 0.2}px ${fonts.body}`;
-  // O UGC já atende: só o prédio em 3D ainda está em obra.
-  ctx.fillText(key === 'ugc' ? 'Prédio em construção' : tag, w / 2, h * 0.76);
-};
-const lotSigns = { ugc: lotSign('ugc'), kukki: lotSign('kukki') };
 
 const drawCoffeeSign: Draw2D = (ctx, w, h, fonts) => {
   ctx.fillStyle = '#4A3517'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';

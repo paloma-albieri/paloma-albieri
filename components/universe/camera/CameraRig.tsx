@@ -23,6 +23,8 @@ const views: Record<SceneId, View> = {
   quem: { target: [0, 1.5, 0], fit: [19.4, 16.8], bounds: { min: [-6, 0, -5], max: [6, 2.5, 5] }, zoom: [0.8, 3.5] },
   social: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
   sites: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] },
+  kukki: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
+  ugc: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
   pokercat: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
   inzaggi: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] }
 };

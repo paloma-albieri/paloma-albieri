@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { receptionCopy } from '@/lib/content/concierge';
 import type { Locale } from '@/lib/i18n/config';
-import { pages, constructionContent, mapContent } from './content';
+import { pages, mapContent } from './content';
 import { UNIVERSE_PATH } from './establishments';
 import type { Establishment } from './types';
 
@@ -15,8 +15,7 @@ export function universeMetadata(establishment?: Establishment): Metadata {
   const base = process.env.SITE_URL ?? 'https://palomaalbieri.com';
   const url = `${base}${UNIVERSE_PATH}${establishment ? `/${establishment.slug}` : ''}`;
   const key = establishment?.key;
-  const description = !key ? mapContent.text
-    : key === 'kukki' ? constructionContent[key].text : pages[key].hero.text;
+  const description = key ? pages[key].hero.text : mapContent.text;
   const title = establishment ? `${establishment.name} | Universo Paloma` : 'Universo Paloma | Paloma Albieri';
   const indexable = UNIVERSE_LAUNCHED && establishment?.status !== 'construction';
   return {

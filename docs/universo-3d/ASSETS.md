@@ -1,6 +1,6 @@
 # Assets 3D
 
-A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 75 itens estão em `blockout`: geometria por código, provisória.
+A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 95 itens estão em `blockout`: geometria por código, provisória.
 
 ## Trocar um blockout por um GLB
 
@@ -77,44 +77,64 @@ Limites de hoje:
 35. `prop.address-board`
 36. `prop.bookshelf`
 37. `prop.coffee-table`
-38. `building.lot`
-39. `prop.coffee-maker`
-40. `prop.sweets`
-41. `prop.work-desk`
-42. `prop.key-rack`
-43. `prop.mirror`
-44. `prop.wall-photos`
-45. `prop.record-player`
-46. `prop.floor-lamp`
-47. `prop.bed`
-48. `building.social`
-49. `room.social`
-50. `prop.puzzle`
-51. `prop.toolbox`
-52. `prop.telescope`
-53. `prop.easel`
-54. `prop.globe`
-55. `prop.social-phone`
-56. `prop.post-basket`
-57. `prop.profile-mirror`
-58. `prop.compass`
-59. `prop.content-calendar`
-60. `prop.clapperboard`
-61. `prop.results-screen`
-62. `prop.ring-light`
-63. `prop.talk-table`
-64. `building.pokercat`
-65. `room.pokercat`
-66. `character.pokercat`
-67. `prop.channel-screen`
-68. `prop.lesson-board`
-69. `prop.sticker-board`
-70. `prop.beginner-guide`
-71. `prop.podcast-desk`
-72. `prop.poker-table`
-73. `prop.review-shelf`
-74. `prop.chip-stack`
-75. `prop.ducks`
+38. `prop.coffee-maker`
+39. `prop.sweets`
+40. `prop.work-desk`
+41. `prop.key-rack`
+42. `prop.mirror`
+43. `prop.wall-photos`
+44. `prop.record-player`
+45. `prop.floor-lamp`
+46. `prop.bed`
+47. `building.social`
+48. `room.social`
+49. `prop.puzzle`
+50. `prop.toolbox`
+51. `prop.telescope`
+52. `prop.easel`
+53. `prop.globe`
+54. `prop.social-phone`
+55. `prop.post-basket`
+56. `prop.profile-mirror`
+57. `prop.compass`
+58. `prop.content-calendar`
+59. `prop.clapperboard`
+60. `prop.results-screen`
+61. `prop.ring-light`
+62. `prop.talk-table`
+63. `building.pokercat`
+64. `room.pokercat`
+65. `character.pokercat`
+66. `prop.channel-screen`
+67. `prop.lesson-board`
+68. `prop.sticker-board`
+69. `prop.beginner-guide`
+70. `prop.podcast-desk`
+71. `prop.poker-table`
+72. `prop.review-shelf`
+73. `prop.chip-stack`
+74. `prop.ducks`
+75. `building.ugc`
+76. `room.ugc`
+77. `prop.vanity`
+78. `prop.skincare-counter`
+79. `prop.clothes-rack`
+80. `prop.tech-desk`
+81. `prop.video-wall`
+82. `prop.product-box`
+83. `prop.shot-board`
+84. `prop.studio-camera`
+85. `building.kukki`
+86. `room.kukki`
+87. `character.kukki`
+88. `prop.sticker-mural`
+89. `prop.sticker-album`
+90. `prop.journal-table`
+91. `prop.pen-pot`
+92. `prop.squishies`
+93. `prop.washi-shelf`
+94. `prop.desk-set`
+95. `prop.kukki-counter`
 
 **Fase 4, ainda fora do manifesto:** prédio e sala dos outros seis endereços, e os seis produtos da INZAGGI (precisam de fotos ou medidas reais).
 

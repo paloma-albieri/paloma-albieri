@@ -1,16 +1,9 @@
 import raw from './content.json';
 import type { ContactTopic, EstablishmentKey, PageContent, Product } from './types';
 
-type OpenKey = Exclude<EstablishmentKey, 'kukki'>;
-
 export const mapContent = raw.map;
-export const pages = raw.pages as unknown as Record<OpenKey, PageContent>;
+export const pages = raw.pages as unknown as Record<EstablishmentKey, PageContent>;
 export const products = raw.products as Product[];
-
-export const constructionContent: Record<'kukki', { title: string; kicker: string; text: string }> = {
-  kukki: { title: 'KUKKI Paper', kicker: 'papelaria kawaii',
-    text: 'A KUKKI Paper é a minha loja de papelaria kawaii. Estou construindo cada detalhe com carinho, e a porta vai abrir por aqui.' }
-};
 
 export const POKERCAT_INSTAGRAM = 'https://www.instagram.com/all_in_pokercat';
 
@@ -29,7 +22,7 @@ export function product(id: string): Product {
   return found;
 }
 
-export function egg(page: OpenKey, label: string) {
+export function egg(page: EstablishmentKey, label: string) {
   const found = pages[page].eggs.find((entry) => entry.label === label);
   if (!found) throw new Error(`Easter egg "${label}" não encontrado em ${page}`);
   return { text: found.text, fx: found.fx };

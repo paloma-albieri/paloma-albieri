@@ -7,7 +7,7 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 | # | Tema | Site oficial | Protótipo | Recomendação |
 | --- | --- | --- | --- | --- |
 | 1 | **Social media** | Declara que não faz gestão diária de perfil nem conteúdo contínuo isolado | Vende "Gestão do perfil com calendário, roteiros e legendas" em um prédio próprio | **Decidido pela Paloma (dez/2026):** o prédio fica, como direção de conteúdo dentro de Direção Digital, explicada em palavras simples para quem não é da área |
-| 2 | **UGC Creator** | Não aparece | Oferta aberta, com portfólio em formação | **Decidido pela Paloma (dez/2026):** vira serviço para empresas. Objetos da casinha representam as áreas (beleza, skincare, tech…) e abrem vídeos. Faltam os vídeos reais |
+| 2 | **UGC Creator** | Não aparece | Oferta aberta, com portfólio em formação | **Decidido pela Paloma (dez/2026):** vira serviço para empresas. Objetos da casinha representam as áreas (beleza, skincare, tech…) e abririam vídeos. Por enquanto a sala tem só frases, a pedido dela; os vídeos reais entram depois |
 | 3 | **Entrada comercial** | Sempre pela triagem gratuita | "Pedir orçamento" por mensagem no Instagram | Triagem como caminho principal e Instagram como alternativa |
 | 4 | **Diagnóstico** | Etapa paga, com proposta | "Diagnóstico de perfil" listado como serviço e "Diagnóstico" como primeiro passo, sem dizer que é pago | Usar "diagnóstico" só para o serviço pago |
 | 5 | **Como se apresenta** | Estrategista e Diretora Digital | "Desenvolvedora web e empreendedora" | Manter a versão oficial |
@@ -16,7 +16,7 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 
 ## Mudanças pedidas pela Paloma (dez/2026)
 
-- **Mãe de Pet** deu lugar à **KUKKI Paper**, loja de papelaria kawaii em construção.
+- **Mãe de Pet** deu lugar à **Kukki Paper**, papelaria kawaii para o Japão, em preparação. O nome se escreve exatamente assim. O mascote em 3D é provisório até chegar o logo; o link da loja entra na inauguração.
 - **PokerCat** passou de canal de comentários a canal no YouTube, com aulas, reviews, podcast e produtos digitais em preparação.
 - Faltam os endereços do TikTok, do LinkedIn, do YouTube da Paloma e do canal do PokerCat.
 

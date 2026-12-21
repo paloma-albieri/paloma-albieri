@@ -165,19 +165,3 @@ export function drawBusStop(b: PartBuilder) {
   b.cyl(0.03, 0.03, 2.4, { at: [1.45, 0, 0.35], color: '#0E4A3C', seg: 8 });
   b.cyl(0.24, 0.24, 0.05, { at: [1.45, 2.36, 0.35], color: '#E9B65F', rot: [Math.PI / 2, 0, 0], seg: 22 });
 }
-
-/** Pistas da KUKKI Paper no terreno: lápis, cadernos, fita e adesivos gigantes. */
-export function drawStationery(b: PartBuilder) {
-  b.group([-1.2, 0.2, -0.4], 0, () => {
-    b.cyl(0.24, 0.24, 1.9, { at: [0, 0.42, 0], color: '#F6D365', seg: 6 });
-    b.cyl(0.24, 0.02, 0.42, { at: [0, 0, 0], color: '#EFCFA6', seg: 6 });
-    b.cyl(0.25, 0.25, 0.16, { at: [0, 2.32, 0], color: '#C9CDD2', seg: 16, mat: 'satin' });
-    b.cyl(0.22, 0.25, 0.26, { at: [0, 2.48, 0], color: '#EE97A8', seg: 16 });
-  });
-  for (const [i, color] of ['#C7B6E8', '#F0A7B2', '#A8D8CB'].entries()) b.box([1.3 - i * 0.12, 0.2, 1 - i * 0.08], { at: [0.05, 0.22 + i * 0.21, 0.2], color, rot: [0, 0.2 - i * 0.18, 0], r: 0.04 });
-  b.torus(0.3, 0.13, { at: [-2.1, 0.3, 0.6], color: '#F0A7B2', rot: [0, 0.6, 0] });
-  // Coelhinho-borracha em cima dos cadernos
-  b.ball(0.2, { at: [0.05, 0.84, 0.2], color: '#FFFDF6', seg: 16 });
-  for (const x of [-0.07, 0.17]) b.ball(0.07, { at: [x, 1.16, 0.2], color: '#FFFDF6', scale: [0.8, 2, 0.7], seg: 10 });
-  for (const x of [-0.03, 0.13]) b.ball(0.022, { at: [x, 1.04, 0.38], color: '#231B18', seg: 6 });
-}

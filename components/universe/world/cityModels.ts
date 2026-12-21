@@ -47,8 +47,12 @@ export function drawGround(b: PartBuilder) {
   for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.box([0.92, 0.045, 0.92], { at: [-2.7 + i * 0.4 - 0.4, 0, 1.2 + i + j * 0.05], color: '#E8DCC4', vary: 0.07, r: 0.02 });
   for (let i = 0; i < 7; i++) b.cyl(0.42, 0.42, 0.045, { at: [-9.2 + i * 0.85, 0, 3 + Math.sin(i) * 0.25], color: '#DCCDB0', vary: 0.08, seg: 9 });
 
+  // Caminho da INZAGGI Store até a calçada
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box([0.92, 0.05, 0.92], { at: [4.7 + j, 0, -5.75 + i], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+  for (let i = 0; i < 3; i++) b.box([0.92, 0.05, 0.92], { at: [6.7 + i, 0, -4], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+
   // Canteiros
-  for (const [x, z, w, d] of [[-11.5, 0, 0.12, 19], [-7.4, 8.4, 6, 0.12], [5.6, -4.9, 6.6, 0.12]]) b.box([w, 0.16, d], { at: [x, -0.02, z], color: '#C99F74', r: 0.03 });
+  for (const [x, z, w, d] of [[-11.5, 0, 0.12, 19], [-7.4, 8.4, 6, 0.12]]) b.box([w, 0.16, d], { at: [x, -0.02, z], color: '#C99F74', r: 0.03 });
 }
 
 export function drawFountain(b: PartBuilder) {

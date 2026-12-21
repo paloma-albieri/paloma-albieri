@@ -19,6 +19,8 @@ test('nenhuma rota de NPC atravessa obstáculos', () => {
   expect(routeCollisions(routes.plazaVisitor, 'city')).toEqual([]);
   expect(routeCollisions(routes.plazaCat, 'city')).toEqual([]);
   expect(routeCollisions(routes.labTeam, 'sites')).toEqual([]);
+  expect(routeCollisions(routes.shopCat, 'inzaggi')).toEqual([]);
+  expect(routeCollisions(routes.shopVisitor, 'inzaggi')).toEqual([]);
 });
 
 test('a checagem de colisão detecta uma rota ruim', () => {
@@ -51,6 +53,22 @@ test('todo objeto interativo tem id único, modelo no manifesto e alguma ação'
     expect(Object.keys(item.action).length).toBeGreaterThan(0);
   }
   expect(new Set(assetManifest.map((item) => item.id)).size).toBe(assetManifest.length);
+});
+
+test('cada produto da loja tem exatamente um objeto 3D', () => {
+  const linked = sceneObjects.inzaggi.flatMap((item) => item.action.product ?? []);
+  expect([...linked].sort()).toEqual(products.map((item) => item.id).sort());
+});
+
+test('todo prédio da praça leva a uma sala com objetos', () => {
+  for (const { scene, key } of establishments) {
+    const door = sceneObjects.city.find((item) => item.action.enter === key);
+    expect(Boolean(door), key).toBe(scene !== null);
+    if (scene) {
+      expect(door?.id).toBe(`predio-${key}`);
+      expect(sceneObjects[scene].length).toBeGreaterThan(0);
+    }
+  }
 });
 
 test('cada serviço oficial tem conteúdo completo em todos os idiomas', () => {

@@ -9,6 +9,7 @@ import { pages } from '@/lib/universe/content';
 import { byKey, bySlug, hrefFor, UNIVERSE_PATH } from '@/lib/universe/establishments';
 import { sceneObjects } from '@/lib/universe/objects';
 import type { SceneId } from '@/lib/universe/types';
+import { roomLoaders } from './rooms/loaders';
 import { useUniverse } from './state/store';
 import { Dialogs } from './ui/Dialogs';
 import styles from './ui/universe.module.css';
@@ -95,7 +96,8 @@ function Stage({ scene }: { scene: SceneId }) {
 
   useEffect(() => {
     if (!entering) return;
-    void import('./rooms/SitesRoom');
+    const room = byKey(entering).scene;
+    if (room) void roomLoaders[room]();
     router.prefetch(hrefFor(entering));
     const timer = window.setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -111,11 +113,12 @@ function Stage({ scene }: { scene: SceneId }) {
   }, [egg, clearEgg]);
 
   const city = scene === 'city';
+  const hint = { city: 'Comece pela recepção ou entre em um prédio!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha' }[scene];
   const objects = sceneObjects[scene];
 
   return (
     <section ref={host} className={styles.stage} data-scene={scene} data-ready={ready} data-quality={quality}
-      aria-label={city ? 'Praça do Universo Paloma em 3D' : `${pages.sites.roomSign} em 3D`}>
+      aria-label={scene === 'city' ? 'Praça do Universo Paloma em 3D' : `${pages[scene].roomSign} em 3D`}>
       <div className={styles.viewport}>
         {supported && !failed && (
           <StageBoundary onError={() => setFailed(true)}>
@@ -139,7 +142,7 @@ function Stage({ scene }: { scene: SceneId }) {
                   <ArrowLeft size={18} aria-hidden="true" /> Voltar à praça
                 </Link>
               )}
-              <p className={styles.hint}>{city ? 'Comece pela recepção ou entre no prédio!' : 'psst… clica nos objetos da salinha'}</p>
+              <p className={styles.hint}>{hint}</p>
             </div>
 
             <div className={styles.cameraButtons} role="group" aria-label="Câmera">

@@ -112,7 +112,7 @@ function OfficialServices() {
 
 function Section({ section }: { section: ContentSection }) {
   return (
-    <section className={styles.section}>
+    <section className={styles.section} id={section.products ? 'produtos' : undefined}>
       <h2><RichText text={section.title} /></h2>
       {section.lead && <p className={styles.lead}><RichText text={section.lead} /></p>}
       {section.services && <Items items={section.services} />}

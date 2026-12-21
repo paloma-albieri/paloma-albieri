@@ -9,6 +9,7 @@ export interface Route { id: string; points: Point2[]; speed: number; /** segund
 export const obstacles: Record<SceneId, Obstacle[]> = {
   city: [
     { id: 'predio', x: -5, z: -5.2, w: 8.8, d: 7.2 },
+    { id: 'predio-inzaggi', x: 5.2, z: -9.3, w: 7, d: 5.8 },
     { id: 'degraus', x: -5, z: -1.2, w: 2.8, d: 1 },
     { id: 'fonte', x: 3.2, z: 3.2, w: 3.8, d: 3.8 },
     { id: 'placa', x: 7.6, z: -2.6, w: 0.8, d: 0.8 },
@@ -26,12 +27,26 @@ export const obstacles: Record<SceneId, Obstacle[]> = {
     { id: 'robo', x: -2.5, z: 1.9, w: 1, d: 1 },
     { id: 'paloma', x: 0.1, z: -1.9, w: 0.7, d: 0.7 },
     { id: 'pufe', x: -4.4, z: 3.5, w: 1.3, d: 1.3 }
+  ],
+  inzaggi: [
+    { id: 'torre-gatos', x: -4.1, z: -3.2, w: 1.7, d: 1.3 },
+    { id: 'mochila-gatos', x: -1.5, z: -3.4, w: 1.35, d: 1.1 },
+    { id: 'comedouro-gatos', x: 0.95, z: -3.4, w: 1.7, d: 1.1 },
+    { id: 'balcao-loja', x: 3.7, z: -2.7, w: 2.5, d: 0.95 },
+    { id: 'paloma-loja', x: 3.4, z: -3.65, w: 0.7, d: 0.6 },
+    { id: 'cama-patinha', x: 2.9, z: 2.2, w: 2, d: 2 },
+    { id: 'brinquedo-gatos', x: -0.4, z: 2.3, w: 1.1, d: 1 },
+    { id: 'gato-loja', x: 0.9, z: 1.4, w: 0.6, d: 1 },
+    { id: 'saco-dormir', x: -3.9, z: 1.9, w: 1.9, d: 1.9 },
+    { id: 'estante', x: -5.1, z: 4, w: 0.7, d: 1.3 }
   ]
 };
 
 export const routes = {
   plazaVisitor: { id: 'plazaVisitor', points: [[0.2, 0.4], [6, 0.4], [6.3, 6.4], [2.2, 7.6], [-2, 7.6], [-2, 4.4]], speed: 1.15, pause: 1.6 },
   plazaCat: { id: 'plazaCat', points: [[-8.6, 1.4], [-1.6, 1.2], [-2.2, 7.6], [-5.6, 7.4], [-5.8, 2.6]], speed: 0.85, pause: 2.4 },
+  shopCat: { id: 'shopCat', points: [[-2.4, -1], [-2.3, 4.1], [1.4, 4.1], [-1.6, 4.1], [-1.7, 0.6]], speed: 0.8, pause: 2.2 },
+  shopVisitor: { id: 'shopVisitor', points: [[-1.4, -2.2], [0.9, -2.2], [3.4, -1.5], [4.6, 0.3], [1.2, 0.3]], speed: 0.95, pause: 2.6 },
   labTeam: { id: 'labTeam', points: [[1.4, -2.9], [3.4, -2.2], [3.4, -0.8], [0.2, -0.6], [-0.4, 3.6], [-0.9, 0.2], [1.3, -0.6]], speed: 1, pause: 2 }
 } satisfies Record<string, Route>;
 

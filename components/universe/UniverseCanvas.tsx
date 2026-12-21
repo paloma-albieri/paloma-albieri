@@ -7,10 +7,10 @@ import { NeutralToneMapping, PMREMGenerator, Vector3, type DirectionalLight } fr
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { SceneId } from '@/lib/universe/types';
 import { CameraRig } from './camera/CameraRig';
+import { roomLoaders } from './rooms/loaders';
 import { useUniverse, type Quality } from './state/store';
 
-const City = lazy(() => import('./world/City'));
-const SitesRoom = lazy(() => import('./rooms/SitesRoom'));
+const scenes = { city: lazy(() => import('./world/City')), sites: lazy(roomLoaders.sites), inzaggi: lazy(roomLoaders.inzaggi) };
 
 const pixelRatio: Record<Quality, number> = { low: 1, medium: 1.5, high: 2 };
 const shadowMap: Record<Quality, number> = { low: 0, medium: 1024, high: 2048 };
@@ -18,7 +18,8 @@ const stepDown: Record<Quality, Quality> = { high: 'medium', medium: 'low', low:
 
 const moods = {
   city: { sky: '#FFF6E6', ground: '#B9C9A6', ambient: 1.35, sun: '#FFE2B8', sunPower: 2.6, sunAt: [9, 20, 13], area: 21, environment: 0.34 },
-  sites: { sky: '#FFF1DC', ground: '#8FAF9F', ambient: 1.15, sun: '#FFDDB0', sunPower: 2.1, sunAt: [6, 13, 9], area: 9, environment: 0.3 }
+  sites: { sky: '#FFF1DC', ground: '#8FAF9F', ambient: 1.15, sun: '#FFDDB0', sunPower: 2.1, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
+  inzaggi: { sky: '#FFF6E2', ground: '#D9B98C', ambient: 1.3, sun: '#FFE4B5', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 }
 } as const;
 
 export default function UniverseCanvas({ scene, active, debug }: { scene: SceneId; active: boolean; debug: boolean }) {
@@ -26,6 +27,7 @@ export default function UniverseCanvas({ scene, active, debug }: { scene: SceneI
   const setQuality = useUniverse((s) => s.setQuality);
   const setFailed = useUniverse((s) => s.setFailed);
   const setReady = useUniverse((s) => s.setReady);
+  const Scene = scenes[scene];
   useEffect(() => () => setReady(null), [setReady]);
 
   return (
@@ -48,7 +50,7 @@ export default function UniverseCanvas({ scene, active, debug }: { scene: SceneI
       <CameraRig scene={scene} />
       <Lights key={`${scene}-${quality}`} scene={scene} mapSize={shadowMap[quality]} />
       <Suspense fallback={null}>
-        {scene === 'city' ? <City /> : <SitesRoom />}
+        <Scene />
         <SceneReady key={scene} scene={scene} />
       </Suspense>
       {debug && <DebugProbe />}

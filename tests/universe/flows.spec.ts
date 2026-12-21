@@ -35,6 +35,45 @@ test('praça → prédio → interior → objeto → praça, com o botão voltar
   expect(errors).toEqual([]);
 });
 
+test('INZAGGI Store: entrar pela praça, abrir um produto e chegar ao link da loja', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const building = await locate(page, 'predio-inzaggi');
+  await page.mouse.click(building.x, building.y);
+  await expect(page).toHaveURL(/inzaggi-store/);
+  await waitScene(page, 'inzaggi');
+  const panels = [['mochila-gatos', 'Mochila transportadora para gatos', '¥8.980'], ['cama-patinha', 'Cama arranhador patinha', '¥6.980']];
+  for (const [id, name, price] of panels) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    const panel = page.getByRole('dialog', { name });
+    await expect(panel).toContainText(price);
+    // Só confere o destino: o teste não abre a loja.
+    await expect(panel.getByRole('link', { name: 'Comprar na loja' })).toHaveAttribute('href', /^https:\/\/inzaggistore\.com\/en\/products\//);
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+  }
+  const bed = await locate(page, 'cama-patinha');
+  await page.mouse.click(bed.x, bed.y);
+  await page.getByRole('link', { name: 'Ver todos os produtos' }).click();
+  await expect(page.getByRole('heading', { name: 'Os queridinhos dos gatinhos' })).toBeInViewport();
+  await page.goBack();
+  await page.goBack();
+  await waitScene(page, 'city');
+  expect(errors).toEqual([]);
+});
+
+test('o telão do Digital Lab leva ao portfólio', async ({ page }) => {
+  await open(page, `${LAB}?debug=1`);
+  await waitScene(page, 'sites');
+  const screen = await locate(page, 'telao');
+  await page.mouse.click(screen.x, screen.y);
+  await page.getByRole('dialog').getByRole('link', { name: 'Ver portfólio' }).click();
+  await expect(page).toHaveURL(/\/pt\/portfolio$/);
+});
+
 test('arrastar move a câmera e não entra no prédio; redefinir desfaz', async ({ page }) => {
   await open(page, `${CITY}?debug=1`);
   await waitScene(page, 'city');

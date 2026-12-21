@@ -12,7 +12,7 @@ export const establishments: readonly Establishment[] = [
     description: 'Sites, sistemas sob medida, agentes de IA, automação e assessoria tecnológica para o seu negócio.' },
   { key: 'ugc', number: '04', slug: 'ugc-creator', name: 'UGC Creator', tag: 'Aberto', status: 'open', accent: '#4E3262', contact: 'ugc', scene: null,
     description: 'Conteúdo criado para marcas — maquiagem, skincare, moda e tech. Portfólio em formação.' },
-  { key: 'inzaggi', number: '05', slug: 'inzaggi-store', name: 'INZAGGI Store', tag: 'Aberto', status: 'open', accent: '#86602B', contact: 'geral', scene: null,
+  { key: 'inzaggi', number: '05', slug: 'inzaggi-store', name: 'INZAGGI Store', tag: 'Aberto', status: 'open', accent: '#86602B', contact: 'geral', scene: 'inzaggi',
     description: 'O mundo dos gatinhos: a minha loja de produtos para gatos, já aberta — entre e clique nos produtinhos.' },
   { key: 'pet', number: '06', slug: 'mae-de-pet', name: 'Mãe de Pet', tag: 'Em construção', status: 'construction', accent: '#86602B', contact: 'geral', scene: null,
     description: 'A vida real com os meus gatos — a parte do universo que não é trabalho.' },

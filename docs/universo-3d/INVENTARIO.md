@@ -17,8 +17,8 @@ Auditoria de 21/12/2026: repositório, 16 páginas publicadas em palomaalbieri.c
 | `/presenca`, `/estrutura` | sim | `lib/site/tracks.ts` | perguntas do concierge |
 | `/triagem` | sim | dicionários (`triage`, `contact`, `availability`) | recepção |
 | `/diagnostico` | sim | dicionários (`diagnostic`) | recepção, painel do diagnóstico |
-| `/portfolio` | sim | dicionários (`portfolio`) | telão do Digital Lab (falta ligar) |
-| `/portfolio/paloma-albieri` | sim | dicionários (`portfolio.paloma_case`) | telão do Digital Lab (falta ligar) |
+| `/portfolio` | sim | dicionários (`portfolio`) | telão do Digital Lab |
+| `/portfolio/paloma-albieri` | sim | dicionários (`portfolio.paloma_case`) | dentro do portfólio |
 | `/privacidade` | **404** | `lib/site/privacy.ts` | continua convencional |
 | `/pacotes` | 301 para `/diagnostico` | `next.config.mjs` | mantido |
 

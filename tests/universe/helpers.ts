@@ -5,7 +5,7 @@ export async function open(page: Page, path: string) {
   await page.goto(path);
 }
 
-export async function waitScene(page: Page, scene: 'city' | 'sites') {
+export async function waitScene(page: Page, scene: 'city' | 'sites' | 'inzaggi') {
   await expect(page.locator(`[data-scene="${scene}"][data-ready="true"]`)).toBeVisible({ timeout: 45_000 });
 }
 

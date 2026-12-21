@@ -7,7 +7,7 @@ import { receptionCopy, receptionHref, type Answers } from '@/lib/content/concie
 import { serviceById, serviceHref, serviceSummary, triageHref, type ServiceId } from '@/lib/content/services';
 import { servicesCopy } from '@/lib/site/services';
 import { trackContactClick } from '@/lib/tracking';
-import { contactTopics } from '@/lib/universe/content';
+import { contactTopics, product } from '@/lib/universe/content';
 import { establishments, hrefFor } from '@/lib/universe/establishments';
 import { useUniverse } from '../state/store';
 import { Concierge } from './Concierge';
@@ -50,7 +50,7 @@ function PanelDialog() {
   const closePanel = useUniverse((s) => s.closePanel);
   const openContact = useUniverse((s) => s.openContact);
   const title = !panel ? '' : panel === 'directory' ? 'Placa dos endereços' : panel === 'concierge' ? receptionCopy.pt.name
-    : 'service' in panel ? serviceSummary(panel.service, 'pt').title : panel.title.replaceAll('*', '');
+    : 'service' in panel ? serviceSummary(panel.service, 'pt').title : 'product' in panel ? product(panel.product).name : panel.title.replaceAll('*', '');
   return (
     <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.drawer}>
       {panel === 'directory' ? (
@@ -76,6 +76,7 @@ function PanelDialog() {
         </>
       ) : panel === 'concierge' ? <ConciergePanel onNavigate={closePanel} />
         : panel && 'service' in panel ? <ServicePanel id={panel.service} quote={panel.quote} />
+        : panel && 'product' in panel ? <ProductPanel id={panel.product} />
         : panel && (
         <>
           {panel.quote && <p className={styles.quote}>{panel.quote}</p>}
@@ -86,6 +87,7 @@ function PanelDialog() {
               <p><RichText text={item.text} /></p>
             </section>
           ))}
+          {panel.link && <a className={styles.button} href={panel.link.href}>{panel.link.label}</a>}
           {panel.contact && <button type="button" className={styles.button} onClick={() => openContact(panel.contact ?? 'geral')}>Pedir orçamento</button>}
         </>
       )}
@@ -100,6 +102,23 @@ function ConciergePanel({ onNavigate }: { onNavigate: () => void }) {
       <h2 className={styles.dialogTitle}>{receptionCopy.pt.title}</h2>
       <p>{receptionCopy.pt.lead}</p>
       <Concierge lang="pt" answers={answers} onChange={setAnswers} triageHref={receptionHref('pt', answers)} onNavigate={onNavigate} />
+    </>
+  );
+}
+
+/** Preço e link vêm do catálogo central. A compra acontece sempre na loja. */
+function ProductPanel({ id }: { id: string }) {
+  const { name, price, url } = product(id);
+  return (
+    <>
+      <p className={styles.tag}>INZAGGI Store</p>
+      <h2 className={styles.dialogTitle}>{name}</h2>
+      <p className={styles.price}>{price}</p>
+      <p>Opções, disponibilidade e valor final aparecem na página do produto.</p>
+      <div className={styles.actions}>
+        <a className={styles.button} href={url} target="_blank" rel="noopener noreferrer">Comprar na loja ↗</a>
+        <a className={styles.buttonGhost} href="#produtos" onClick={useUniverse.getState().closePanel}>Ver todos os produtos</a>
+      </div>
     </>
   );
 }

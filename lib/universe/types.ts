@@ -4,7 +4,7 @@ export type Vec3 = [number, number, number];
 
 export type EstablishmentKey = 'quem' | 'social' | 'sites' | 'ugc' | 'inzaggi' | 'pet' | 'pokercat';
 export type ContactTopic = 'social' | 'sites' | 'agente' | 'assessoria' | 'ugc' | 'geral';
-export type SceneId = 'city' | 'sites';
+export type SceneId = 'city' | 'sites' | 'inzaggi';
 
 export interface Establishment {
   key: EstablishmentKey;
@@ -54,6 +54,7 @@ export interface PanelContent {
   title: string;
   items: TitledText[];
   contact?: ContactTopic;
+  link?: { label: string; href: string };
   /** Fala do objeto, quando a interação também dispara um easter egg. */
   quote?: string;
 }
@@ -67,6 +68,8 @@ export interface InteractionAction {
   /** Serviço oficial do catálogo (lib/content/services). */
   service?: ServiceId;
   concierge?: true;
+  /** ID de um produto da INZAGGI Store. */
+  product?: string;
   enter?: EstablishmentKey;
 }
 

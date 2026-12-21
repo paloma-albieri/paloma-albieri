@@ -1,6 +1,6 @@
 # Assets 3D
 
-A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 21 itens estão em `blockout`: geometria por código, provisória.
+A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 30 itens estão em `blockout`: geometria por código, provisória.
 
 ## Trocar um blockout por um GLB
 
@@ -61,6 +61,15 @@ Limites de hoje:
 19. `prop.coffee-cart`
 20. `building.reception`: recepção central, pavilhão aberto com balcão.
 21. `prop.diagnostic-board`: painel do diagnóstico.
+22. `building.inzaggi`: prédio INZAGGI Store.
+23. `room.inzaggi`: sala da loja.
+24. `prop.cat-tower`
+25. `prop.cat-backpack`
+26. `prop.cat-feeder`
+27. `prop.cat-paw-bed`
+28. `prop.cat-toy`
+29. `prop.cat-sleeping-bag`
+30. `prop.shop-counter`
 
 **Fase 4, ainda fora do manifesto:** prédio e sala dos outros seis endereços, e os seis produtos da INZAGGI (precisam de fotos ou medidas reais).
 

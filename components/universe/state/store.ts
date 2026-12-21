@@ -6,7 +6,7 @@ export type Quality = 'low' | 'medium' | 'high';
 type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number };
 type CameraCommand = 'reset' | 'in' | 'out';
 
-export type Panel = PanelContent | { service: ServiceId; quote?: string } | 'directory' | 'concierge';
+export type Panel = PanelContent | { service: ServiceId; quote?: string } | { product: string } | 'directory' | 'concierge';
 
 interface UniverseState {
   /** Cena cujos primeiros quadros já foram desenhados. */
@@ -67,6 +67,7 @@ export const useUniverse = create<UniverseState>((set, get) => ({
       ...(action.egg ? { egg: { ...action.egg, objectId: id, nonce: ++nonce } } : {}),
       ...(action.panel ? { panel: { ...action.panel, quote: action.egg?.text } } : {}),
       ...(action.service ? { panel: { service: action.service, quote: action.egg?.text } } : {}),
+      ...(action.product ? { panel: { product: action.product } } : {}),
       ...(action.concierge ? { panel: 'concierge' as const } : {}),
       ...(action.directory ? { panel: 'directory' as const } : {}),
       ...(action.contact ? { contact: action.contact } : {}),

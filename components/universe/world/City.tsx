@@ -9,6 +9,7 @@ import { AssetSlot } from '../assets/AssetSlot';
 import { CanvasPlane, type Draw2D } from '../assets/CanvasPlane';
 import { Blockout, InstancedBlockout, type Placement } from '../assets/Model';
 import { seeded } from '../assets/PartBuilder';
+import { InzaggiBuilding } from '../buildings/InzaggiBuilding';
 import { ConciergeNpc, DiagnosticBoard, Reception } from '../buildings/Reception';
 import { SitesBuilding } from '../buildings/SitesBuilding';
 import { Cat, coats } from '../characters/Cat';
@@ -22,18 +23,18 @@ const PLAZA: [number, number] = [3.2, 3.2];
 
 const trees: Placement[] = [
   { at: [-12.4, 0, -3], scale: 1.15 }, { at: [-12.6, 0, 1.4], scale: 0.95, rotY: 1 }, { at: [-11.6, 0, 9.4], scale: 1.05, rotY: 2 },
-  { at: [2.4, 0, -12.2], scale: 1.1, rotY: 0.5 }, { at: [8.6, 0, -8.6], scale: 1, rotY: 2.4 }, { at: [-11.4, 0, -11.6], scale: 1.3, rotY: 1.7 }
+  { at: [0.4, 0, -12.6], scale: 1.1, rotY: 0.5 }, { at: [3, 0, -13.7], scale: 0.9, rotY: 2.4 }, { at: [-11.4, 0, -11.6], scale: 1.3, rotY: 1.7 }
 ];
 const cherries: Placement[] = [
-  { at: [-6.6, 0, -12.3], scale: 1.2 }, { at: [-2, 0, -12], scale: 1, rotY: 1.2 }, { at: [-12.7, 0, -7.4], scale: 1.1, rotY: 2.2 },
-  { at: [3.6, 0, -7.4], scale: 1.05, rotY: 0.8 }, { at: [6.4, 0, -12.4], scale: 1.15, rotY: 3 }, { at: [-12.2, 0, 5.4], scale: 1.1, rotY: 0.4 }
+  { at: [-6.6, 0, -12.3], scale: 1.2 }, { at: [-2.4, 0, -12], scale: 1, rotY: 1.2 }, { at: [-12.7, 0, -7.4], scale: 1.1, rotY: 2.2 },
+  { at: [0.3, 0, -9.2], scale: 0.85, rotY: 0.8 }, { at: [6.6, 0, -13.6], scale: 1.05, rotY: 3 }, { at: [-12.2, 0, 5.4], scale: 1.1, rotY: 0.4 }
 ];
 const lamps: Placement[] = [
-  { at: [-1.7, 0, 0.4] }, { at: [8.3, 0, 0.4] }, { at: [8.3, 0, 8.3] }, { at: [-1.7, 0, 8.9] }, { at: [-10.2, 0, 3.4] }, { at: [5, 0, -4.6] }
+  { at: [-1.7, 0, 0.4] }, { at: [8.3, 0, 0.4] }, { at: [8.3, 0, 8.3] }, { at: [-1.7, 0, 8.9] }, { at: [-10.2, 0, 3.4] }, { at: [3.1, 0, -5.4] }
 ];
 const bushes: Placement[] = [
-  { at: [-10.1, 0, -7.4], scale: 1.1 }, { at: [-10.2, 0, -5.6] }, { at: [-10.1, 0, -3.9], scale: 0.9 }, { at: [0.4, 0, -8.2], scale: 1.1 },
-  { at: [0.5, 0, -6.4], scale: 0.9 }, { at: [6.2, 0, -5.8], scale: 1.2 }, { at: [8.8, 0, -5.2], scale: 0.9 }, { at: [-7.4, 0, 9], scale: 1.1 },
+  { at: [-10.1, 0, -7.4], scale: 1.1 }, { at: [-10.2, 0, -5.6] }, { at: [-10.1, 0, -3.9], scale: 0.9 }, { at: [0.6, 0, -7.4], scale: 0.9 },
+  { at: [0.6, 0, -5.8], scale: 0.9 }, { at: [2.4, 0, -5.8], scale: 0.8 }, { at: [8.3, 0, -5.8], scale: 0.8 }, { at: [-7.4, 0, 9], scale: 1.1 },
   { at: [-9.4, 0, 8.8], scale: 0.9 }, { at: [1.8, 0, -4.4], scale: 0.8 }, { at: [-10.6, 0, 7.2] }
 ];
 const benches: Placement[] = [{ at: [0.1, 0, 6.1], rotY: 2.36 }, { at: [8.2, 0, 4.4], rotY: -Math.PI / 2 }];
@@ -45,7 +46,7 @@ function scatter(seed: number, count: number, areas: [x: number, z: number, w: n
     return { at: [x + (random() - 0.5) * w, 0, z + (random() - 0.5) * d], scale: 0.7 + random() * 0.6, rotY: random() * 6 };
   });
 }
-const flowers = scatter(12, 150, [[-11.5, 0, 3, 18], [2.4, -9.6, 5, 5], [-7, 9.6, 8, 2], [7, -7.6, 4, 5], [-4, -11.4, 14, 3]]);
+const flowers = scatter(12, 150, [[-11.5, 0, 3, 18], [0.6, -9.6, 1.4, 6], [-7, 9.6, 8, 2], [2.8, -5.2, 2.6, 0.8], [-5, -11.4, 11, 3]]);
 
 export default function City() {
   return (
@@ -68,6 +69,7 @@ export default function City() {
       <Petals />
 
       <InteractiveObject def={objectDef('city', 'predio-sites')}><SitesBuilding /></InteractiveObject>
+      <InteractiveObject def={objectDef('city', 'predio-inzaggi')}><InzaggiBuilding /></InteractiveObject>
       <InteractiveObject def={objectDef('city', 'recepcao')}><Reception /></InteractiveObject>
       <group position={[3.2, 0.16, -2.95]}><ConciergeNpc /></group>
       <InteractiveObject def={objectDef('city', 'mapa-diagnostico')}><DiagnosticBoard /></InteractiveObject>

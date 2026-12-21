@@ -19,6 +19,7 @@ npm run test:universe    # Playwright com o Google Chrome instalado; usa a porta
 
 - `/pt/universo`: praça em 3D e lista dos sete endereços em HTML.
 - `/pt/universo/sites-e-sistemas`: sala 3D e conteúdo completo em HTML.
+- `/pt/universo/inzaggi-store`: sala 3D com os seis produtos do protótipo. Preço e link saem de `content.json`; a compra acontece na loja.
 - `/pt/universo/{quem-e-a-paloma,social-media,ugc-creator,inzaggi-store,mae-de-pet,pokercat}`: só HTML por enquanto.
 - `/{pt,jp}/universo/recepcao`: concierge e formulário de triagem, em HTML.
 - `/{pt,jp}/servicos/{automacao-ia-processos,sistemas-produtos-digitais,direcao-digital}`: páginas completas dos serviços que não tinham URL.
@@ -75,7 +76,7 @@ Revelação progressiva: 1) nome ao passar o mouse; 2) dica curta na etiqueta e 
 
 1. Criar `rooms/NovaSala.tsx` e os objetos em `lib/universe/objects.ts`.
 2. Incluir o id em `SceneId` e preencher `scene` em `establishments.ts`.
-3. Registrar a sala em `UniverseCanvas.tsx`, a câmera em `CameraRig.tsx` e os obstáculos em `navigation.ts`.
+3. Registrar a sala em `rooms/loaders.ts` e `UniverseCanvas.tsx`, o prédio (`predio-<chave>`) em `City.tsx`, a câmera em `CameraRig.tsx` e os obstáculos em `navigation.ts`.
 4. Trocar os textos fixos do Digital Lab em `UniverseStage.tsx` (título, contato e pré-carregamento).
 5. Criar o prédio na praça com id `predio-<chave>`.
 

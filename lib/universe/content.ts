@@ -23,6 +23,12 @@ export const contactTopics: readonly { id: ContactTopic; label: string; message:
   { id: 'geral', label: 'Outro assunto', message: 'AGENDA — Oi, Paloma! Vim pelo seu site e quero conversar sobre um projeto.' }
 ];
 
+export function product(id: string): Product {
+  const found = products.find((item) => item.id === id);
+  if (!found) throw new Error(`Produto desconhecido: ${id}`);
+  return found;
+}
+
 export function egg(page: OpenKey, label: string) {
   const found = pages[page].eggs.find((entry) => entry.label === label);
   if (!found) throw new Error(`Easter egg "${label}" não encontrado em ${page}`);

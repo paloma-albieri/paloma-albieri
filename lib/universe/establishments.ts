@@ -2,7 +2,7 @@ import type { Establishment, EstablishmentKey } from './types';
 
 export const UNIVERSE_PATH = '/pt/universo';
 
-/** Textos e status copiados do protótipo original (docs/universo-3d/prototipo). */
+/** Textos e status do protótipo original (docs/universo-3d/prototipo), menos KUKKI Paper e PokerCat, redefinidos pela Paloma em dez/2026. */
 export const establishments: readonly Establishment[] = [
   { key: 'quem', number: '01', slug: 'quem-e-a-paloma', name: 'Quem é a Paloma', tag: 'Praça central', status: 'open', accent: '#86602B', contact: 'geral', scene: 'quem',
     description: 'A praça central: a história, a essência e todas as frentes num lugar só.' },
@@ -14,10 +14,10 @@ export const establishments: readonly Establishment[] = [
     description: 'Conteúdo criado para marcas — maquiagem, skincare, moda e tech. Portfólio em formação.' },
   { key: 'inzaggi', number: '05', slug: 'inzaggi-store', name: 'INZAGGI Store', tag: 'Aberto', status: 'open', accent: '#86602B', contact: 'geral', scene: 'inzaggi',
     description: 'O mundo dos gatinhos: a minha loja de produtos para gatos, já aberta — entre e clique nos produtinhos.' },
-  { key: 'pet', number: '06', slug: 'mae-de-pet', name: 'Mãe de Pet', tag: 'Em construção', status: 'construction', accent: '#86602B', contact: 'geral', scene: null,
-    description: 'A vida real com os meus gatos — a parte do universo que não é trabalho.' },
-  { key: 'pokercat', number: '07', slug: 'pokercat', name: 'PokerCat', tag: 'Em construção', status: 'construction', accent: '#86602B', contact: 'geral', scene: null,
-    description: 'O canal de comentários do mundo do poker, com humor e sarcasmo.' }
+  { key: 'kukki', number: '06', slug: 'kukki-paper', name: 'KUKKI Paper', tag: 'Em construção', status: 'construction', accent: '#C98BA8', contact: 'geral', scene: null,
+    description: 'A minha loja de papelaria kawaii, em construção.' },
+  { key: 'pokercat', number: '07', slug: 'pokercat', name: 'PokerCat', tag: 'Em breve', status: 'construction', accent: '#C9364B', contact: 'geral', scene: 'pokercat',
+    description: 'Um gato que ensina poker, faz reviews e entrevista jogadores no próprio estúdio de podcast.' }
 ];
 
 export function bySlug(slug: string): Establishment | undefined {

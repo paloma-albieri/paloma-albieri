@@ -14,15 +14,19 @@ export const obstacles: Record<SceneId, Obstacle[]> = {
     { id: 'predio-inzaggi', x: -8.4, z: 20.3, w: 7, d: 5.8 },
     { id: 'degraus', x: 20.5, z: -5.4, w: 2.8, d: 1 },
     { id: 'fonte', x: 3.2, z: 3.2, w: 3.8, d: 3.8 },
-    { id: 'placa', x: 7.6, z: -2.6, w: 0.8, d: 0.8 },
+    { id: 'placa', x: 6.9, z: 8.7, w: 0.8, d: 0.8 },
     { id: 'banco-oeste', x: 0.1, z: 6.1, w: 2.1, d: 1 },
-    { id: 'recepcao', x: 3.2, z: -2.6, w: 3.9, d: 2.8 },
-    { id: 'painel-diagnostico', x: 0.2, z: -0.9, w: 1.7, d: 0.6 },
+    { id: 'recepcao', x: 4.7, z: -5.3, w: 3.9, d: 2.8 },
+    { id: 'painel-diagnostico', x: 1.5, z: -4.2, w: 1.7, d: 0.6 },
     { id: 'banco-leste', x: 8.2, z: 4.4, w: 0.8, d: 2.1 },
-    { id: 'cafe', x: 4.9, z: -8, w: 6.4, d: 4.4 },
+    { id: 'cafe', x: 24, z: 28.2, w: 5.4, d: 4.6 },
+    { id: 'rio', x: 30.2, z: -3.2, w: 3.8, d: 23.8 },
+    { id: 'rio-sul', x: 30.2, z: 24.8, w: 3.8, d: 17.4 },
+    { id: 'coreto', x: 4.4, z: 28.6, w: 4.2, d: 4.2 },
+    { id: 'parquinho', x: -9.6, z: 29, w: 7.4, d: 4 },
     { id: 'laguinho', x: -7.6, z: 5, w: 5.4, d: 4 },
-    { id: 'obra-pet', x: 4, z: 20.4, w: 6.1, d: 5.1 },
-    { id: 'obra-pokercat', x: 20.4, z: 20.4, w: 6.1, d: 5.1 },
+    { id: 'obra-kukki', x: 4, z: 20.4, w: 6.1, d: 5.1 },
+    { id: 'predio-pokercat', x: 20.2, z: 19.8, w: 6.5, d: 5.6 },
     { id: 'predio-quem', x: -4.8, z: -4.9, w: 10, d: 7.9 }
   ],
   quem: [
@@ -56,6 +60,17 @@ export const obstacles: Record<SceneId, Obstacle[]> = {
     { id: 'mesa-social', x: -0.9, z: 1.1, w: 2.8, d: 2.5 },
     { id: 'paloma-social', x: 0.6, z: -2.3, w: 0.5, d: 0.5 },
     { id: 'gato-social', x: 1.7, z: 3.5, w: 0.6, d: 1 }
+  ],
+  pokercat: [
+    { id: 'tela-canal', x: -2.7, z: -4.35, w: 3.3, d: 0.8 },
+    { id: 'stickers', x: 4.6, z: -4.35, w: 2.1, d: 0.8 },
+    { id: 'guia-basico', x: 4.8, z: -1.7, w: 1.2, d: 1.2 },
+    { id: 'podcast', x: -2.1, z: 1.5, w: 3.2, d: 1.8 },
+    { id: 'pokercat', x: -2.9, z: -0.6, w: 1.6, d: 1.4 },
+    { id: 'mesa-poker', x: 2.8, z: 2.3, w: 3.7, d: 2.6 },
+    { id: 'reviews', x: -5.85, z: -1.8, w: 0.7, d: 2 },
+    { id: 'fichas', x: -4.7, z: 3.8, w: 1.8, d: 1.5 },
+    { id: 'camera', x: 0.35, z: 3.6, w: 0.7, d: 0.7 }
   ],
   sites: [
     { id: 'mesa-dev', x: -2.9, z: -3.45, w: 3.4, d: 1.3 },
@@ -91,6 +106,9 @@ export const routes = {
   shopCat: { id: 'shopCat', points: [[-2.4, -1], [-2.3, 4.1], [1.4, 4.1], [-1.6, 4.1], [-1.7, 0.6]], speed: 0.8, pause: 2.2 },
   shopVisitor: { id: 'shopVisitor', points: [[-1.4, -2.2], [0.9, -2.2], [3.4, -1.5], [4.6, 0.3], [1.2, 0.3]], speed: 0.95, pause: 2.6 },
   homeCat: { id: 'homeCat', points: [[-4.2, -2.8], [-4.2, 2.8], [-0.6, 3.2], [2.4, 3], [2.3, -2.6]], speed: 0.8, pause: 2.4 },
+  riverWalk: { id: 'riverWalk', points: [[27.5, 16.6], [27.5, 32]], speed: 0.95, pause: 2.2 },
+  promenade: { id: 'promenade', points: [[27.6, 7.4], [27.6, -13]], speed: 0.95, pause: 2 },
+  pokerGuest: { id: 'pokerGuest', points: [[-0.3, -3.1], [2.8, -3.2], [1.4, -0.4], [2.8, -0.2], [0.4, -1.2]], speed: 0.9, pause: 2.6 },
   socialTeam: { id: 'socialTeam', points: [[-1.9, -3], [2.1, -3.3], [2, -0.4], [1.7, 2.3], [2, -0.4], [-0.9, -1.2]], speed: 0.95, pause: 2.4 },
   labTeam: { id: 'labTeam', points: [[1.4, -2.9], [3.4, -2.2], [3.4, -0.8], [0.2, -0.6], [-0.4, 3.6], [-0.9, 0.2], [1.3, -0.6]], speed: 1, pause: 2 }
 } satisfies Record<string, Route>;

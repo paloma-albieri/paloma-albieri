@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { establishments } from '../../lib/universe/establishments';
+import { socials } from '../../lib/universe/socials';
 import { locate, open, position, waitScene } from './helpers';
 
 const CITY = '/pt/universo';
@@ -103,7 +104,18 @@ test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async (
   const phone = await locate(page, 'celular-instagram');
   await page.mouse.click(phone.x, phone.y);
   // Só confere o destino: o teste não abre o Instagram.
-  await expect(page.getByRole('dialog').getByRole('link', { name: /Abrir @paloma\.albieri/ })).toHaveAttribute('href', 'https://www.instagram.com/paloma.albieri');
+  await expect(page.getByRole('dialog').getByRole('link', { name: /Abrir o meu Instagram/ })).toHaveAttribute('href', 'https://www.instagram.com/paloma.albieri');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  for (const { id, name, href } of socials.filter((item) => item.id !== 'instagram')) {
+    const spot = await locate(page, `celular-${id}`);
+    await page.mouse.click(spot.x, spot.y);
+    const dialog = page.getByRole('dialog', { name: `Me acompanhe no ${name}` });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('link')).toHaveCount(href ? 1 : 0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
 });
 
 test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento', async ({ page }) => {
@@ -129,12 +141,37 @@ test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento'
   expect(errors).toEqual([]);
 });
 
+test('PokerCat: entrar no estúdio e abrir aulas, podcast e produtos sem venda', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}?debug=1`);
+  await waitScene(page, 'city');
+  const studio = await locate(page, 'predio-pokercat');
+  await page.mouse.click(studio.x, studio.y);
+  await expect(page).toHaveURL(/pokercat/);
+  await waitScene(page, 'pokercat');
+  for (const [id, text] of [['tela-canal', 'estreia em breve'], ['lousa', 'ordem das mãos'], ['podcast', 'sentam na poltrona'], ['reviews', 'O gato testa'], ['mesa-poker', 'sarcasmo de gato'], ['guia-basico', 'Em breve'], ['stickers', 'Em breve']]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog).toContainText(text);
+    await expect(dialog).not.toContainText('*');
+    await expect(dialog.getByRole('link', { name: /all_in_pokercat/ })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+  }
+  const cat = await locate(page, 'pokercat');
+  await page.mouse.click(cat.x, cat.y);
+  await expect(page.getByText('Senta aí.').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('terrenos em construção abrem o texto do endereço', async ({ page }) => {
   await open(page, `${CITY}?debug=1`);
   await waitScene(page, 'city');
-  const lot = await locate(page, 'obra-pokercat');
+  const lot = await locate(page, 'obra-kukki');
   await page.mouse.click(lot.x, lot.y);
-  await expect(page.getByRole('dialog', { name: 'PokerCat' })).toContainText('O endereço dele neste mapa está em construção.');
+  await expect(page.getByRole('dialog', { name: 'KUKKI Paper' })).toContainText('papelaria kawaii');
 });
 
 test('o telão do Digital Lab leva ao portfólio', async ({ page }) => {
@@ -251,6 +288,7 @@ test('cada endereço tem URL, título, canonical e conteúdo no HTML do servidor
     expect(html.includes(`rel="canonical" href="https://palomaalbieri.com${CITY}/${slug}"`), slug).toBe(true);
     expect((html.match(/<h1/g) ?? []).length, slug).toBe(1);
   }
+  expect((await request.get(`${CITY}/mae-de-pet`)).url()).toMatch(/kukki-paper$/);
   const store = await (await request.get(`${CITY}/inzaggi-store`)).text();
   expect(store.includes('¥12.780')).toBe(true);
   expect((await request.get(`${CITY}/nao-existe`)).status()).toBe(404);

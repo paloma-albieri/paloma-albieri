@@ -123,7 +123,7 @@ function Stage({ scene }: { scene: SceneId }) {
   }, [egg, clearEgg]);
 
   const city = scene === 'city';
-  const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: 'psst… clica nas coisinhas da casa', social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha' }[scene];
+  const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: 'psst… clica nas coisinhas da casa', social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha', pokercat: 'O gato está no ar. Clique no estúdio!' }[scene];
   const objects = sceneObjects[scene];
 
   return (

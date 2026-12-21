@@ -2,9 +2,9 @@ import type { ServiceId } from '@/lib/content/services';
 
 export type Vec3 = [number, number, number];
 
-export type EstablishmentKey = 'quem' | 'social' | 'sites' | 'ugc' | 'inzaggi' | 'pet' | 'pokercat';
+export type EstablishmentKey = 'quem' | 'social' | 'sites' | 'ugc' | 'inzaggi' | 'kukki' | 'pokercat';
 export type ContactTopic = 'social' | 'sites' | 'agente' | 'assessoria' | 'ugc' | 'geral';
-export type SceneId = 'city' | 'quem' | 'social' | 'sites' | 'inzaggi';
+export type SceneId = 'city' | 'quem' | 'social' | 'sites' | 'inzaggi' | 'pokercat';
 
 export interface Establishment {
   key: EstablishmentKey;

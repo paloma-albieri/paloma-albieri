@@ -35,8 +35,12 @@
               "text": "O mundo dos gatinhos: a minha loja de produtos para gatos, aberta e vendendo. [Entrar →](go:inzaggi)"
             },
             {
-              "title": "Mãe de Pet · PokerCat",
-              "text": "Os outros endereços da minha vida, em construção neste mapa."
+              "title": "KUKKI Paper",
+              "text": "A minha papelaria kawaii. A loja está em construção. [Ver →](go:kukki)"
+            },
+            {
+              "title": "PokerCat",
+              "text": "Um gato que ensina poker, faz reviews e entrevista jogadores no próprio estúdio. [Entrar →](go:pokercat)"
             }
           ]
         },
@@ -485,6 +489,60 @@
         "kicker": "miau!",
         "title": "Quer ver a loja inteira?",
         "text": "Todos os produtos, preços e o checkout estão em [inzaggistore.com ↗](https://inzaggistore.com). Os gatinhos agradecem a visita."
+      },
+      "eggs": []
+    },
+    "pokercat": {
+      "roomSign": "Estúdio do PokerCat",
+      "speech": "Senta aí. Eu explico sem enrolação e com um pouco de deboche.",
+      "hero": {
+        "kicker": "all in, com humor",
+        "title": "Poker explicado *por um gato*",
+        "text": "O PokerCat ensina a jogar, testa produtos e recebe jogadores no estúdio de podcast. Tudo com humor e sem complicar. O canal no YouTube estreia em breve."
+      },
+      "sections": [
+        {
+          "kicker": "O canal",
+          "title": "O que vai *ao ar*",
+          "principles": [
+            {
+              "title": "Aprenda a jogar",
+              "text": "Regras, ordem das mãos e as primeiras decisões. Para quem nunca sentou à mesa e tem vergonha de perguntar."
+            },
+            {
+              "title": "Podcast com convidados",
+              "text": "Outros jogadores sentam na poltrona e contam como pensam, onde erraram e o que mudou no jogo deles."
+            },
+            {
+              "title": "Reviews",
+              "text": "Baralhos, fichas, livros e o que mais aparecer na mesa. O gato testa e diz o que achou."
+            },
+            {
+              "title": "Comentários da mesa",
+              "text": "Jogadas, notícias e histórias do poker, com reação e sarcasmo de gato."
+            }
+          ]
+        },
+        {
+          "kicker": "Lojinha do gato",
+          "title": "Produtos digitais *em preparação*",
+          "lead": "Ainda não estão à venda. Quando ficarem prontos, a compra vai aparecer aqui.",
+          "principles": [
+            {
+              "title": "Aprenda a jogar: o básico",
+              "text": "Um guia digital para iniciantes, com o caminho para entender uma mesa do começo ao fim. Em breve."
+            },
+            {
+              "title": "Stickers do gato All-in",
+              "text": "Figurinhas digitais do PokerCat para responder às mensagens com a cara certa. Em breve."
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "kicker": "acompanhe",
+        "title": "Quer ver a *estreia?*",
+        "text": "Os cortes e as novidades já saem no Instagram. Aqui o poker é tratado como jogo de estratégia: conteúdo educativo, para maiores de 18 anos e sem apostas."
       },
       "eggs": []
     }

@@ -1,6 +1,6 @@
 # Assets 3D
 
-A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 63 itens estão em `blockout`: geometria por código, provisória.
+A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 75 itens estão em `blockout`: geometria por código, provisória.
 
 ## Trocar um blockout por um GLB
 
@@ -94,7 +94,7 @@ Limites de hoje:
 52. `prop.telescope`
 53. `prop.easel`
 54. `prop.globe`
-55. `prop.instagram-phone`
+55. `prop.social-phone`
 56. `prop.post-basket`
 57. `prop.profile-mirror`
 58. `prop.compass`
@@ -103,6 +103,18 @@ Limites de hoje:
 61. `prop.results-screen`
 62. `prop.ring-light`
 63. `prop.talk-table`
+64. `building.pokercat`
+65. `room.pokercat`
+66. `character.pokercat`
+67. `prop.channel-screen`
+68. `prop.lesson-board`
+69. `prop.sticker-board`
+70. `prop.beginner-guide`
+71. `prop.podcast-desk`
+72. `prop.poker-table`
+73. `prop.review-shelf`
+74. `prop.chip-stack`
+75. `prop.ducks`
 
 **Fase 4, ainda fora do manifesto:** prédio e sala dos outros seis endereços, e os seis produtos da INZAGGI (precisam de fotos ou medidas reais).
 

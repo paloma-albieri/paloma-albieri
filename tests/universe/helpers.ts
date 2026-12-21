@@ -5,7 +5,7 @@ export async function open(page: Page, path: string) {
   await page.goto(path);
 }
 
-export async function waitScene(page: Page, scene: 'city' | 'quem' | 'social' | 'sites' | 'inzaggi') {
+export async function waitScene(page: Page, scene: 'city' | 'quem' | 'social' | 'sites' | 'inzaggi' | 'pokercat') {
   await expect(page.locator(`[data-scene="${scene}"][data-ready="true"]`)).toBeVisible({ timeout: 45_000 });
 }
 

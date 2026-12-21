@@ -23,6 +23,7 @@ const nextConfig = {
         destination: '/:lang/diagnostico',
         statusCode: 301
       },
+      { source: '/pt/universo/mae-de-pet', destination: '/pt/universo/kukki-paper', statusCode: 301 },
       // Endereços antigos. Aqui, e não só no netlify.toml: o middleware de idioma
       // responde antes da Netlify e levava /sobre para /pt/sobre, que é 404.
       ...[['sobre', '#sobre'], ['contato', '#contato'], ['trabalho', '']].flatMap(([from, hash]) => [

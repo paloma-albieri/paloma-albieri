@@ -3,14 +3,14 @@ import type { PartBuilder } from '../assets/PartBuilder';
 /** BLOCKOUT da praça. Topo do chão em y = 0. */
 export function drawGround(b: PartBuilder) {
   // Base da maquete e gramado: quatro quadras em volta de um cruzamento
-  b.box([41, 1.1, 41], { at: [5.7, -1.5, 5.7], color: '#B08A62', r: 0.35 });
-  b.box([41.4, 0.44, 41.4], { at: [5.7, -0.46, 5.7], color: '#93B57F', r: 0.2 });
+  b.box([48, 1.1, 48], { at: [9.2, -1.5, 9.2], color: '#B08A62', r: 0.35 });
+  b.box([48.4, 0.44, 48.4], { at: [9.2, -0.46, 9.2], color: '#93B57F', r: 0.2 });
 
   // Ruas, faixas centrais e travessias
   const asphalt = '#7F7B80';
-  b.box([3.6, 0.05, 40.6], { at: [12.4, -0.04, 5.7], color: asphalt });
-  b.box([40.6, 0.05, 3.58], { at: [5.7, -0.041, 12.4], color: asphalt });
-  for (let i = 0; i < 20; i++) {
+  b.box([3.6, 0.05, 47.6], { at: [12.4, -0.04, 9.2], color: asphalt });
+  b.box([47.6, 0.05, 3.58], { at: [9.2, -0.041, 12.4], color: asphalt });
+  for (let i = 0; i < 24; i++) {
     const along = -13.4 + i * 1.95;
     if (along > 9.4 && along < 15.6) continue;
     b.box([0.14, 0.02, 1.1], { at: [12.4, 0.01, along], color: '#F3ECDF' });
@@ -22,11 +22,11 @@ export function drawGround(b: PartBuilder) {
   }
 
   // Guias e calçadas em placas, dos dois lados de cada rua
-  for (const [center, length] of [[-1.9, 25], [20.3, 12]]) for (const edge of [10.5, 14.3]) {
+  for (const [center, length] of [[-1.9, 25], [23.8, 19]]) for (const edge of [10.5, 14.3]) {
     b.box([0.2, 0.12, length], { at: [edge, -0.03, center], color: '#EDE3D0', r: 0.03 });
     b.box([length, 0.12, 0.2], { at: [center, -0.03, edge], color: '#EDE3D0', r: 0.03 });
   }
-  for (let i = 0; i < 36; i++) {
+  for (let i = 0; i < 42; i++) {
     const along = -13.6 + i * 1.1;
     if (along > 10 && along < 14.8) continue;
     for (const line of [9.66, 15.14]) {
@@ -54,9 +54,10 @@ export function drawGround(b: PartBuilder) {
   for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) b.box([0.92, 0.05, 0.92], { at: [-7.7 + j, 0, -0.5 + i], color: '#F0D3BF', vary: 0.07, r: 0.02 });
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box([0.92, 0.045, 0.92], { at: [-3.7 + i, 0, 0.5 + j], color: '#F0D3BF', vary: 0.07, r: 0.02 });
 
-  // Pátio do café ao ar livre e caminho até a calçada
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) b.box([0.98, 0.05, 0.98], { at: [2.6 + i, 0, -9.6 + j], color: (i + j) % 2 ? '#F0D9BE' : '#E6C6A8', vary: 0.05, r: 0.02 });
-  for (let i = 0; i < 2; i++) b.box([0.92, 0.05, 0.92], { at: [8.5, 0, -7.5 + i], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+  // Recepção e jardim de rosas
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) b.box([0.92, 0.05, 0.92], { at: [3.7 + j, 0, -3.5 + i], color: '#F0D3BF', vary: 0.07, r: 0.02 });
+  for (let i = 0; i < 4; i++) b.box([0.92, 0.05, 0.92], { at: [8.4, 0, -10.6 + i], color: '#EFD9B4', vary: 0.07, r: 0.02 });
+  for (let i = 0; i < 3; i++) b.box([0.92, 0.05, 0.92], { at: [7.4 - i, 0, -9.6], color: '#EFD9B4', vary: 0.07, r: 0.02 });
 
   // Portas da quadra dos serviços até a calçada
   for (const [z, steps] of [[-4.4, 6], [3.2, 4]]) for (let i = 0; i < steps; i++) b.box([0.92, 0.05, 0.92], { at: [16.3 + i, 0, z], color: '#E8DCC4', vary: 0.07, r: 0.02 });

@@ -17,12 +17,13 @@ npm run test:universe    # Playwright com o Google Chrome instalado; usa a porta
 
 ## Rotas
 
-- `/pt/universo`: cidade em 3D com quatro quadras: a casa da Paloma com a praça, os serviços (Sites e Sistemas, Social Media e o terreno de UGC), os bichos (INZAGGI e Mãe de Pet) e o PokerCat e lista dos sete endereços em HTML.
+- `/pt/universo`: cidade em 3D com quatro quadras: a casa da Paloma com a praça e o lago; os serviços (Sites e Sistemas, Social Media e o terreno de UGC); as lojas (INZAGGI e o terreno da KUKKI Paper) com parquinho e coreto; e a beira do rio, com o PokerCat e o café. Tem também a lista dos sete endereços em HTML.
 - `/pt/universo/sites-e-sistemas`: sala 3D e conteúdo completo em HTML.
 - `/pt/universo/social-media`: estúdio com dez objetos. Cada um responde a uma dúvida do cliente, com os textos da seção "Comece por aqui" de `content.json`.
 - `/pt/universo/inzaggi-store`: sala 3D com os seis produtos do protótipo. Preço e link saem de `content.json`; a compra acontece na loja.
-- `/pt/universo/quem-e-a-paloma`: a casinha, com 23 objetos clicáveis, entre eles os que mostram o jeito de trabalhar da Paloma e o celular do Instagram: geladeira que abre, cafeteira com café quente, doces, vitrola, mesa de trabalho, espelho, estante, chaves, pole, cama, gatos e outros.
-- `/pt/universo/{social-media,ugc-creator,mae-de-pet,pokercat}`: só HTML por enquanto.
+- `/pt/universo/quem-e-a-paloma`: a casinha, com 26 objetos clicáveis, entre eles os que mostram o jeito de trabalhar da Paloma e a parede das redes (perfis em `lib/universe/socials.ts`): geladeira que abre, cafeteira com café quente, doces, vitrola, mesa de trabalho, espelho, estante, chaves, pole, cama, gatos e outros.
+- `/pt/universo/pokercat`: estúdio com nove objetos. Aulas, podcast, reviews e os produtos digitais em preparação, sem preço nem venda.
+- `/pt/universo/{ugc-creator,kukki-paper}`: só HTML por enquanto. `/pt/universo/mae-de-pet` redireciona para a KUKKI Paper.
 - `/{pt,jp}/universo/recepcao`: concierge e formulário de triagem, em HTML.
 - `/{pt,jp}/servicos/{automacao-ia-processos,sistemas-produtos-digitais,direcao-digital}`: páginas completas dos serviços que não tinham URL.
 - `/jp/universo` e os demais endereços em japonês: redirecionam para `/jp`, porque a cidade só existe em português.

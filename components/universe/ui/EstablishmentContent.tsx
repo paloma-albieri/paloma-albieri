@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { receptionCopy, receptionHref } from '@/lib/content/concierge';
 import { serviceHref, services, serviceSummary } from '@/lib/content/services';
-import { constructionContent, mapContent, pages, products } from '@/lib/universe/content';
+import { constructionContent, mapContent, pages, POKERCAT_INSTAGRAM, products } from '@/lib/universe/content';
 import { establishments, hrefFor, UNIVERSE_PATH } from '@/lib/universe/establishments';
 import type { ContentSection, Establishment, TitledText } from '@/lib/universe/types';
 import { ContactButton } from './ContactButton';
@@ -45,7 +45,7 @@ export function MapContent() {
 
 export function EstablishmentContent({ establishment }: { establishment: Establishment }) {
   const { key } = establishment;
-  if (key === 'pet' || key === 'pokercat') {
+  if (key === 'kukki') {
     const content = constructionContent[key];
     return (
       <header className={styles.hero}>
@@ -62,7 +62,9 @@ export function EstablishmentContent({ establishment }: { establishment: Establi
 
   const page = pages[key];
   const cta = key === 'ugc' ? 'Trabalhar comigo' : key === 'quem' ? 'Falar comigo' : 'Pedir orçamento';
-  const store = key === 'inzaggi';
+  // Loja e canal têm destino próprio; os serviços levam ao contato.
+  const external = key === 'inzaggi' ? { href: 'https://inzaggistore.com', hero: 'Comprar na loja', end: 'Ir para a INZAGGI Store' }
+    : key === 'pokercat' ? { href: POKERCAT_INSTAGRAM, hero: 'Acompanhar no Instagram', end: 'Abrir @all_in_pokercat' } : null;
   return (
     <article style={{ ['--accent' as string]: establishment.accent }}>
       <header className={styles.hero}>
@@ -70,8 +72,8 @@ export function EstablishmentContent({ establishment }: { establishment: Establi
         <h1><RichText text={page.hero.title} /></h1>
         <p><RichText text={page.hero.text} /></p>
         <div className={styles.actions}>
-          {store
-            ? <a className={styles.button} href="https://inzaggistore.com" target="_blank" rel="noopener noreferrer">Comprar na loja ↗</a>
+          {external
+            ? <a className={styles.button} href={external.href} target="_blank" rel="noopener noreferrer">{external.hero} ↗</a>
             : <ContactButton topic={establishment.contact} className={styles.button}>{cta}</ContactButton>}
           <Link href={UNIVERSE_PATH} className={styles.buttonGhost}>Voltar ao mapa</Link>
         </div>
@@ -81,8 +83,8 @@ export function EstablishmentContent({ establishment }: { establishment: Establi
       <section className={styles.band}>
         <h2><RichText text={page.cta.title} /></h2>
         <p><RichText text={page.cta.text} /></p>
-        {store
-          ? <a className={styles.button} href="https://inzaggistore.com" target="_blank" rel="noopener noreferrer">Ir para a INZAGGI Store ↗</a>
+        {external
+          ? <a className={styles.button} href={external.href} target="_blank" rel="noopener noreferrer">{external.end} ↗</a>
           : <ContactButton topic={establishment.contact} className={styles.button}>{cta === 'Falar comigo' ? 'Pedir orçamento' : cta}</ContactButton>}
       </section>
     </article>

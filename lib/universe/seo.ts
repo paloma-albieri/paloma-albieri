@@ -16,7 +16,7 @@ export function universeMetadata(establishment?: Establishment): Metadata {
   const url = `${base}${UNIVERSE_PATH}${establishment ? `/${establishment.slug}` : ''}`;
   const key = establishment?.key;
   const description = !key ? mapContent.text
-    : key === 'pet' || key === 'pokercat' ? constructionContent[key].text : pages[key].hero.text;
+    : key === 'kukki' ? constructionContent[key].text : pages[key].hero.text;
   const title = establishment ? `${establishment.name} | Universo Paloma` : 'Universo Paloma | Paloma Albieri';
   const indexable = UNIVERSE_LAUNCHED && establishment?.status !== 'construction';
   return {

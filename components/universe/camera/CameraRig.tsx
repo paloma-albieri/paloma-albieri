@@ -19,10 +19,11 @@ interface View {
 }
 
 const views: Record<SceneId, View> = {
-  city: { target: [5.3, 1, 5.3], fit: [50, 36.5], bounds: { min: [-10, 0, -10], max: [22, 3, 22] }, zoom: [0.75, 5] },
+  city: { target: [8.8, 1, 8.8], fit: [56, 42.5], bounds: { min: [-10, 0, -10], max: [29, 3, 29] }, zoom: [0.75, 5] },
   quem: { target: [0, 1.5, 0], fit: [19.4, 16.8], bounds: { min: [-6, 0, -5], max: [6, 2.5, 5] }, zoom: [0.8, 3.5] },
   social: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
   sites: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] },
+  pokercat: { target: [0, 1.5, 0], fit: [17.4, 15.4], bounds: { min: [-5, 0, -4], max: [5, 2.5, 4] }, zoom: [0.8, 3.5] },
   inzaggi: { target: [0, 1.6, 0], fit: [15.6, 14.4], bounds: { min: [-4.5, 0, -3.5], max: [4.5, 2.5, 3.5] }, zoom: [0.8, 3.5] }
 };
 const rad = MathUtils.degToRad;

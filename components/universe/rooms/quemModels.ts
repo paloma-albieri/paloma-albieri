@@ -21,9 +21,9 @@ export function drawQuemShell(b: PartBuilder) {
   roomShell(b, { base: '#6B3F2E', floor: '#CF9C6C', wall: '#F6DDCB', panel: '#C98B74', slat: '#D69C86', trim: '#FFF7EA' }, [3.5, 2.4]);
 
   // Janela redonda acima do sofá
-  b.torus(1.2, 0.12, { at: [-7.19, 2.75, 0.6], color: WOOD, rot: [0, Math.PI / 2, 0] });
-  b.box([0.08, 2.36, 0.08], { at: [-7.17, 1.57, 0.6], color: WOOD });
-  b.box([0.08, 0.08, 2.36], { at: [-7.17, 2.71, 0.6], color: WOOD });
+  b.torus(1.2, 0.12, { at: [-7.19, 2.75, -0.1], color: WOOD, rot: [0, Math.PI / 2, 0] });
+  b.box([0.08, 2.36, 0.08], { at: [-7.17, 1.57, -0.1], color: WOOD });
+  b.box([0.08, 0.08, 2.36], { at: [-7.17, 2.71, -0.1], color: WOOD });
 }
 
 export function drawQuemDecor(b: PartBuilder) {

@@ -1,7 +1,6 @@
-import type { Draw2D } from '../assets/CanvasPlane';
 import type { PartBuilder } from '../assets/PartBuilder';
 
-/** BLOCKOUT dos objetos que representam o jeito de trabalhar da Paloma, e do celular do Instagram. */
+/** BLOCKOUT dos objetos que representam o jeito de trabalhar da Paloma. */
 const GOLD = '#86602B';
 const BRASS = '#D9B468';
 const CREAM = '#FAF1DF';
@@ -105,30 +104,3 @@ export function drawEasel(b: PartBuilder) {
     b.cyl(0.012, 0.012, 0.3, { at: [0.09, 0.56, 0.07], color: GOLD, rot: [0.2, 0, -0.3] });
   });
 }
-
-/** Moldura do celular gigante na parede. A tela é um CanvasPlane. */
-export function drawPhoneFrame(b: PartBuilder) {
-  b.box([1.24, 2.16, 0.12], { at: [0, 1.5, 0], color: '#2B2522', r: 0.055, mat: 'satin' });
-  b.box([1.34, 2.26, 0.06], { at: [0, 1.45, -0.03], color: PINK, r: 0.03, mat: 'glow' });
-  for (const [x, y, s] of [[0.78, 3.05, 0.8], [0.92, 2.55, 0.55]]) {
-    for (const side of [-1, 1]) b.ball(0.1 * s, { at: [x + side * 0.07 * s, y, 0.06], color: '#C9364B', scale: [1, 1, 0.4], seg: 12 });
-    b.box([0.17 * s, 0.17 * s, 0.06], { at: [x, y - 0.02, 0.06], color: '#C9364B', rot: [0, 0, Math.PI / 4], r: 0.01 });
-  }
-}
-
-/** Tela com uma grade de fotos desenhada, sem copiar a interface de nenhum aplicativo. */
-export const drawPhoneScreen: Draw2D = (ctx, w, h, fonts) => {
-  ctx.fillStyle = '#FFF9EC'; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#F0A7B2'; ctx.beginPath(); ctx.arc(w * 0.5, h * 0.16, w * 0.16, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#FFF9EC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `700 ${w * 0.2}px ${fonts.display}`; ctx.fillText('P', w * 0.5, h * 0.165);
-  ctx.fillStyle = '#3A2A20'; ctx.font = `700 ${w * 0.098}px ${fonts.body}`;
-  ctx.fillText('@paloma.albieri', w / 2, h * 0.31, w * 0.92);
-  const colors = ['#E2856E', '#8FB7A8', '#E9B65F', '#C98BA8', '#3F7F6C', '#F0A7B2', '#7A9CC6', '#E9B65F', '#E2856E'];
-  colors.forEach((color, i) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(w * (0.05 + (i % 3) * 0.305), h * (0.38 + Math.floor(i / 3) * 0.175), w * 0.29, h * 0.165);
-  });
-  ctx.fillStyle = '#7A1226'; ctx.fillRect(w * 0.18, h * 0.92, w * 0.64, h * 0.055);
-  ctx.fillStyle = '#FFF9EC'; ctx.font = `700 ${w * 0.075}px ${fonts.body}`; ctx.fillText('Me acompanhe', w / 2, h * 0.949);
-};

@@ -14,6 +14,12 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 | 6 | **Agentes de IA** | IA com objetivo e supervisão definidos | "Agentes de IA que atendem enquanto você dorme" | Manter a versão oficial, que promete menos |
 | 7 | **Assessoria tecnológica** | Não existe com esse nome | Serviço próprio | Tratar como parte de Direção Digital, se for a mesma entrega |
 
+## Mudanças pedidas pela Paloma (dez/2026)
+
+- **Mãe de Pet** deu lugar à **KUKKI Paper**, loja de papelaria kawaii em construção.
+- **PokerCat** passou de canal de comentários a canal no YouTube, com aulas, reviews, podcast e produtos digitais em preparação.
+- Faltam os endereços do TikTok, do LinkedIn, do YouTube da Paloma e do canal do PokerCat.
+
 ## Diferenças de tom
 
 - O site proíbe, em teste automático, travessão, preços e palavras como "essência" e "vitrine". O protótipo usa todos.

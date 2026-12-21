@@ -1,18 +1,18 @@
 import raw from './content.json';
 import type { ContactTopic, EstablishmentKey, PageContent, Product } from './types';
 
-type OpenKey = Exclude<EstablishmentKey, 'pet' | 'pokercat'>;
+type OpenKey = Exclude<EstablishmentKey, 'kukki'>;
 
 export const mapContent = raw.map;
 export const pages = raw.pages as unknown as Record<OpenKey, PageContent>;
 export const products = raw.products as Product[];
 
-export const constructionContent: Record<'pet' | 'pokercat', { title: string; kicker: string; text: string }> = {
-  pet: { title: 'Mãe de Pet', kicker: 'vida real, com gatos',
-    text: 'Aqui vai morar a parte do universo que não é trabalho: a rotina com os meus gatos, o processo e os dias comuns. Ainda em construção — porque a vida real também merece um endereço bonito.' },
-  pokercat: { title: 'PokerCat', kicker: 'all in, com humor',
-    text: 'O @all_in_pokercat é o meu canal de comentários do mundo do poker — cortes, reação e sarcasmo. O endereço dele neste mapa está em construção.' }
+export const constructionContent: Record<'kukki', { title: string; kicker: string; text: string }> = {
+  kukki: { title: 'KUKKI Paper', kicker: 'papelaria kawaii',
+    text: 'A KUKKI Paper é a minha loja de papelaria kawaii. Estou construindo cada detalhe com carinho, e a porta vai abrir por aqui.' }
 };
+
+export const POKERCAT_INSTAGRAM = 'https://www.instagram.com/all_in_pokercat';
 
 export const contactTopics: readonly { id: ContactTopic; label: string; message: string }[] = [
   { id: 'social', label: 'Social Media', message: 'AGENDA — Oi, Paloma! Quero saber mais sobre social media e assessoria estratégica para a minha empresa.' },

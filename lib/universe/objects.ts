@@ -1,6 +1,7 @@
 import { receptionCopy } from '@/lib/content/concierge';
 import { serviceSummary } from '@/lib/content/services';
-import { constructionContent, egg, pages, products } from './content';
+import { constructionContent, egg, pages, POKERCAT_INSTAGRAM, products } from './content';
+import { socials, type Social } from './socials';
 import type { ContentSection, InteractiveObjectDef, SceneId } from './types';
 
 const proofs = pages.sites.sections.find((section) => section.kicker === 'Trabalhos e provas');
@@ -43,28 +44,33 @@ const cityObjects: InteractiveObjectDef[] = [
     action: { panel: { kicker: pages.ugc.hero.kicker, title: pages.ugc.hero.title, items: [{ title: pages.ugc.hero.title, text: pages.ugc.hero.text }], link: { label: 'Ver a página de UGC', href: '/pt/universo/ugc-creator' } } }
   },
   {
-    id: 'obra-pet', name: 'Mãe de Pet', hint: 'Em construção', type: 'building', model: 'building.lot',
+    id: 'obra-kukki', name: 'KUKKI Paper', hint: 'Papelaria kawaii em construção', type: 'building', model: 'building.lot',
     position: [4, 0, 20.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
-    action: { panel: { kicker: constructionContent.pet.kicker, title: constructionContent.pet.title, items: [{ title: constructionContent.pet.title, text: constructionContent.pet.text }] } }
+    action: { panel: { kicker: constructionContent.kukki.kicker, title: constructionContent.kukki.title, items: [{ title: constructionContent.kukki.title, text: constructionContent.kukki.text }] } }
   },
   {
-    id: 'obra-pokercat', name: 'PokerCat', hint: 'Em construção', type: 'building', model: 'building.lot',
-    position: [20.4, 0, 20.4], hitArea: { size: [6, 2.6, 5], offset: [0, 1.3, 0] }, markerY: 3.1, animation: 'none',
-    action: { panel: { kicker: constructionContent.pokercat.kicker, title: constructionContent.pokercat.title, items: [{ title: constructionContent.pokercat.title, text: constructionContent.pokercat.text }] } }
+    id: 'predio-pokercat', name: 'PokerCat', hint: 'Entrar', type: 'building', model: 'building.pokercat',
+    position: [20.2, 0, 19.8], hitArea: { size: [6.4, 5.4, 5], offset: [0, 2.7, 0] }, markerY: 6.2, animation: 'none',
+    action: { enter: 'pokercat' }
+  },
+  {
+    id: 'patinhos', name: 'Família de patos', hint: 'Dar oi', type: 'character', model: 'prop.ducks',
+    position: [30, 0, 1.6], hitArea: { size: [1.6, 0.9, 2.6], offset: [0, 0.3, 0.7] }, markerY: 1, animation: 'none',
+    action: { egg: { text: 'Quá! Quá!', fx: 'hop' } }
   },
   {
     id: 'recepcao', name: receptionCopy.pt.name, hint: receptionCopy.pt.hint, type: 'building', model: 'building.reception',
-    position: [3.2, 0, -2.6], hitArea: { size: [3.9, 3.5, 2.6], offset: [0, 1.75, 0] }, markerY: 4, animation: 'none',
+    position: [4.7, 0, -5.3], hitArea: { size: [3.9, 3.5, 2.6], offset: [0, 1.75, 0] }, markerY: 4, animation: 'none',
     action: { concierge: true }
   },
   {
     id: 'mapa-diagnostico', name: 'Painel do diagnóstico', hint: serviceSummary('diagnostico', 'pt').title, type: 'furniture', model: 'prop.diagnostic-board',
-    position: [0.2, 0, -0.9], hitArea: { size: [1.7, 2, 0.6], offset: [0, 1, 0] }, markerY: 2.35, animation: 'lift',
+    position: [1.5, 0, -4.2], hitArea: { size: [1.7, 2, 0.6], offset: [0, 1, 0] }, markerY: 2.35, animation: 'lift',
     action: { service: 'diagnostico' }
   },
   {
     id: 'placa-enderecos', name: 'Placa dos endereços', hint: 'Ver todos os endereços', type: 'furniture', model: 'prop.signpost',
-    position: [7.6, 0, -2.6], hitArea: { size: [2, 3.4, 2], offset: [0, 1.7, 0] }, markerY: 3.9, animation: 'lift',
+    position: [6.9, 0, 8.7], hitArea: { size: [2, 3.4, 2], offset: [0, 1.7, 0] }, markerY: 3.9, animation: 'lift',
     action: { directory: true }
   },
   {
@@ -172,6 +178,19 @@ function sectionOf(sections: ContentSection[], kicker: string): ContentSection {
 }
 const manner = sectionOf(pages.quem.sections, 'Meu jeito');
 const clarity = sectionOf(pages.social.sections, 'Comece por aqui');
+const channel = sectionOf(pages.pokercat.sections, 'O canal');
+const pokerShop = sectionOf(pages.pokercat.sections, 'Lojinha do gato');
+const pokerLink = { label: 'Acompanhar @all_in_pokercat', href: POKERCAT_INSTAGRAM };
+
+function socialPhone({ id, name, href, text }: Social, index: number): InteractiveObjectDef {
+  const title = `Me acompanhe no ${name}`;
+  return {
+    id: `celular-${id}`, name, hint: href ? `Abrir o meu ${name}` : 'Em breve', type: 'device', model: 'prop.social-phone',
+    position: [-7.08, 0.35, 1.85 + index * 1.1], rotation: [0, Math.PI / 2, 0], scale: 0.8,
+    hitArea: { size: [1.3, 2.3, 0.4], offset: [0, 2.58, 0] }, markerY: 4, animation: 'none',
+    action: { panel: { kicker: name, title, items: [{ title, text: href ? text : `${text} O link do perfil entra aqui em breve.` }], ...(href && { link: { label: `Abrir o meu ${name}`, href } }) } }
+  };
+}
 
 /** Painel com um item da seção: o mesmo texto que aparece na página em HTML. */
 function textPanel(section: ContentSection, title: string) {
@@ -230,7 +249,7 @@ const quemObjects: InteractiveObjectDef[] = [
   },
   {
     id: 'fotos', name: 'Quadrinhos da parede', hint: 'Vida real faz parte', type: 'furniture', model: 'prop.wall-photos',
-    position: [-7.12, 0, -2.6], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.5, 1.4, 0.4], offset: [0, 2.6, 0] }, markerY: 3.6, animation: 'none',
+    position: [-7.12, 0, -2.75], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.5, 1.4, 0.4], offset: [0, 2.6, 0] }, markerY: 3.6, animation: 'none',
     action: { panel: essencePanel('Vida real faz parte') }
   },
   {
@@ -298,11 +317,8 @@ const quemObjects: InteractiveObjectDef[] = [
     position: [6.6, 0, -0.2], hitArea: { size: [1.3, 1.9, 1.3], offset: [0, 0.95, 0] }, markerY: 2.1, animation: 'none',
     action: { egg: { text: 'Pode apontar para qualquer lugar!', fx: 'spin' }, panel: textPanel(manner, 'Atuação remota') }
   },
-  {
-    id: 'celular-instagram', name: 'Celular gigante', hint: 'Ver o meu Instagram', type: 'device', model: 'prop.instagram-phone',
-    position: [-7.08, 0, 4.5], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.4, 2.4, 0.4], offset: [0, 2.55, 0] }, markerY: 3.95, animation: 'none',
-    action: { panel: { kicker: '@paloma.albieri', title: 'Me acompanhe no Instagram', items: [{ title: 'Me acompanhe no Instagram', text: 'É lá que eu mostro os bastidores, os projetos e o dia a dia. Também é um bom lugar para me chamar.' }], link: { label: 'Abrir @paloma.albieri', href: 'https://www.instagram.com/paloma.albieri' } } }
-  }
+  // Parede das redes: um celular gigante para cada perfil.
+  ...socials.map(socialPhone)
 ];
 
 const socialObjects: InteractiveObjectDef[] = [
@@ -358,7 +374,55 @@ const socialObjects: InteractiveObjectDef[] = [
   }
 ];
 
-export const sceneObjects: Record<SceneId, InteractiveObjectDef[]> = { city: cityObjects, quem: quemObjects, social: socialObjects, sites: sitesObjects, inzaggi: inzaggiObjects };
+const pokerObjects: InteractiveObjectDef[] = [
+  {
+    id: 'tela-canal', name: 'Tela do canal', hint: 'O canal no YouTube', type: 'device', model: 'prop.channel-screen',
+    position: [-2.7, 0, -4.7], hitArea: { size: [3.5, 3.6, 0.9], offset: [0, 1.85, 0.2] }, markerY: 3.95, animation: 'none',
+    action: { panel: { kicker: pages.pokercat.hero.kicker, title: pages.pokercat.hero.title, items: [{ title: pages.pokercat.hero.title, text: pages.pokercat.hero.text }], link: pokerLink } }
+  },
+  {
+    id: 'lousa', name: 'Lousa', hint: 'Aprenda a jogar', type: 'furniture', model: 'prop.lesson-board',
+    position: [1.4, 0, -4.72], hitArea: { size: [2.7, 2, 0.4], offset: [0, 2.6, 0] }, markerY: 3.8, animation: 'none',
+    action: { panel: { ...textPanel(channel, 'Aprenda a jogar'), link: pokerLink } }
+  },
+  {
+    id: 'stickers', name: 'Mural de stickers', hint: 'Produto digital em preparação', type: 'furniture', model: 'prop.sticker-board',
+    position: [4.6, 0, -4.7], hitArea: { size: [2.1, 3.6, 0.9], offset: [0, 1.8, 0.2] }, markerY: 3.85, animation: 'none',
+    action: { panel: { ...textPanel(pokerShop, 'Stickers do gato All-in'), link: pokerLink } }
+  },
+  {
+    id: 'guia-basico', name: 'Guia gigante', hint: 'Produto digital em preparação', type: 'furniture', model: 'prop.beginner-guide',
+    position: [4.8, 0, -1.7], rotation: [0, 0.45, 0], hitArea: { size: [1.2, 1.85, 1.1], offset: [0, 0.92, 0] }, markerY: 2.15, animation: 'lift',
+    action: { panel: { ...textPanel(pokerShop, 'Aprenda a jogar: o básico'), link: pokerLink } }
+  },
+  {
+    id: 'podcast', name: 'Mesa do podcast', hint: 'Quem senta na poltrona?', type: 'furniture', model: 'prop.podcast-desk',
+    position: [-2.5, 0, 1.5], hitArea: { size: [2.8, 1.25, 1.8], offset: [0.5, 0.6, 0] }, markerY: 1.65, animation: 'none',
+    action: { panel: { ...textPanel(channel, 'Podcast com convidados'), link: pokerLink } }
+  },
+  {
+    id: 'pokercat', name: 'PokerCat', hint: 'Falar com o apresentador', type: 'cat', model: 'character.pokercat',
+    position: [-2.9, 0, -0.6], rotation: [0, 0.5, 0], hitArea: { size: [1.45, 1.9, 1.1], offset: [0, 1.05, 0] }, markerY: 2.35, animation: 'none',
+    action: { egg: { text: pages.pokercat.speech, fx: 'hop' } }
+  },
+  {
+    id: 'mesa-poker', name: 'Mesa de poker', hint: 'Comentários da mesa', type: 'furniture', model: 'prop.poker-table',
+    position: [3.1, 0, 1.9], hitArea: { size: [2.8, 1.1, 2], offset: [0, 0.55, 0.1] }, markerY: 1.6, animation: 'none',
+    action: { panel: { ...textPanel(channel, 'Comentários da mesa'), link: pokerLink } }
+  },
+  {
+    id: 'reviews', name: 'Estante de reviews', hint: 'O que o gato testou?', type: 'furniture', model: 'prop.review-shelf',
+    position: [-5.85, 0, -1.8], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2, 2.5, 0.8], offset: [0, 1.25, 0] }, markerY: 2.8, animation: 'none',
+    action: { panel: { ...textPanel(channel, 'Reviews'), link: pokerLink } }
+  },
+  {
+    id: 'fichas', name: 'Fichas gigantes', hint: 'Embaralhar', type: 'furniture', model: 'prop.chip-stack',
+    position: [-4.9, 0, 3.7], hitArea: { size: [1.7, 0.9, 1.4], offset: [0.2, 0.4, 0.1] }, markerY: 1.1, animation: 'none',
+    action: { egg: { text: 'Tudo no centro. Era blefe.', fx: 'wiggle' } }
+  }
+];
+
+export const sceneObjects: Record<SceneId, InteractiveObjectDef[]> = { city: cityObjects, quem: quemObjects, social: socialObjects, pokercat: pokerObjects, sites: sitesObjects, inzaggi: inzaggiObjects };
 
 export function objectDef(scene: SceneId, id: string): InteractiveObjectDef {
   const found = sceneObjects[scene].find((item) => item.id === id);

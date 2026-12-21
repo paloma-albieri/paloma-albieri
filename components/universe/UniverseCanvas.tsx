@@ -10,18 +10,19 @@ import { CameraRig } from './camera/CameraRig';
 import { roomLoaders } from './rooms/loaders';
 import { useUniverse, type Quality } from './state/store';
 
-const scenes = { city: lazy(roomLoaders.city), quem: lazy(roomLoaders.quem), social: lazy(roomLoaders.social), sites: lazy(roomLoaders.sites), inzaggi: lazy(roomLoaders.inzaggi) };
+const scenes = { city: lazy(roomLoaders.city), quem: lazy(roomLoaders.quem), social: lazy(roomLoaders.social), sites: lazy(roomLoaders.sites), inzaggi: lazy(roomLoaders.inzaggi), pokercat: lazy(roomLoaders.pokercat) };
 
 const pixelRatio: Record<Quality, number> = { low: 1, medium: 1.5, high: 2 };
 const shadowMap: Record<Quality, number> = { low: 0, medium: 1024, high: 2048 };
 const stepDown: Record<Quality, Quality> = { high: 'medium', medium: 'low', low: 'low' };
 
 const moods = {
-  city: { sky: '#FFF6E6', ground: '#B9C9A6', ambient: 1.35, sun: '#FFE2B8', sunPower: 2.6, sunAt: [9, 20, 13], center: [5.7, 0, 5.7], area: 29, environment: 0.34 },
+  city: { sky: '#FFF6E6', ground: '#B9C9A6', ambient: 1.35, sun: '#FFE2B8', sunPower: 2.6, sunAt: [9, 20, 13], center: [9.2, 0, 9.2], area: 34, environment: 0.34 },
   quem: { sky: '#FFF0E2', ground: '#D6A98F', ambient: 1.25, sun: '#FFD9B0', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
   social: { sky: '#FFF0EA', ground: '#D79C9C', ambient: 1.25, sun: '#FFDCC0', sunPower: 2.3, sunAt: [6, 13, 9], area: 10, environment: 0.3 },
   sites: { sky: '#FFF1DC', ground: '#8FAF9F', ambient: 1.15, sun: '#FFDDB0', sunPower: 2.1, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
-  inzaggi: { sky: '#FFF6E2', ground: '#D9B98C', ambient: 1.3, sun: '#FFE4B5', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 }
+  inzaggi: { sky: '#FFF6E2', ground: '#D9B98C', ambient: 1.3, sun: '#FFE4B5', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
+  pokercat: { sky: '#FFEFE0', ground: '#8E6A86', ambient: 1.3, sun: '#FFD2A0', sunPower: 2.3, sunAt: [6, 13, 9], area: 10, environment: 0.35 }
 } as const;
 
 export default function UniverseCanvas({ scene, active, debug }: { scene: SceneId; active: boolean; debug: boolean }) {
@@ -103,7 +104,7 @@ function Lights({ scene, mapSize }: { scene: SceneId; mapSize: number }) {
         shadow-camera-top={mood.area}
         shadow-camera-bottom={-mood.area}
         shadow-camera-near={1}
-        shadow-camera-far={70}
+        shadow-camera-far={90}
       />
       {scene === 'sites' && <pointLight position={[-4.6, 2.2, -3.6]} color="#FFC46B" intensity={5} distance={7} />}
       {scene === 'sites' && <pointLight position={[-0.9, 3.3, -3.9]} color="#FF9DB8" intensity={5} distance={5} />}

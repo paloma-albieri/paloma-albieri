@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { routes } from '@/lib/universe/navigation';
 import { objectDef } from '@/lib/universe/objects';
+import { socials } from '@/lib/universe/socials';
 import { AssetSlot } from '../assets/AssetSlot';
 import { CanvasPlane } from '../assets/CanvasPlane';
 import { Blockout } from '../assets/Model';
@@ -15,7 +16,8 @@ import {
   drawAddresses, drawBed, drawBoard, drawBookshelf, drawCoffeeMaker, drawCoffeeTable, drawDeskScreen, drawKeys, drawMirror, drawPhotos, drawPole,
   drawQuemDecor, drawQuemShell, drawRecordPlayer, drawSunset, drawSweets, drawWorkDesk
 } from './quemModels';
-import { drawEasel, drawGlobe, drawPhoneFrame, drawPhoneScreen, drawPuzzle, drawTelescope, drawToolbox } from './essenceModels';
+import { drawEasel, drawGlobe, drawPuzzle, drawTelescope, drawToolbox } from './essenceModels';
+import { phoneFrames, phoneScreens } from './socialPhones';
 import { FloorLamp, Fridge, Record } from './quemProps';
 
 const naps: { at: [number, number, number]; turn: number; coat: Coat }[] = [
@@ -47,7 +49,7 @@ const props: [id: string, content: ReactNode][] = [
   ['telescopio', <Blockout key="m" draw={drawTelescope} />],
   ['atelie', <Blockout key="m" draw={drawEasel} />],
   ['globo', <Blockout key="m" draw={drawGlobe} />],
-  ['celular-instagram', <><Blockout draw={drawPhoneFrame} /><CanvasPlane draw={drawPhoneScreen} size={[1.08, 1.96]} position={[0, 2.58, 0.07]} resolution={280} glow /></>]
+  ...socials.map(({ id }): [string, ReactNode] => [`celular-${id}`, <><Blockout draw={phoneFrames[id]} /><CanvasPlane draw={phoneScreens[id]} size={[1.08, 1.96]} position={[0, 2.58, 0.07]} resolution={280} glow /></>])
 ];
 
 /** Interior da casinha da Paloma: café quente, doces, gatos, pole e o jeito de pensar da Paloma em objetos. */
@@ -56,7 +58,7 @@ export default function QuemRoom() {
     <>
       <AssetSlot id="room.quem"><Blockout draw={drawQuemShell} seed={33} /></AssetSlot>
       <Blockout draw={drawQuemDecor} seed={14} />
-      <CanvasPlane draw={drawSunset} size={[2.36, 2.36]} position={[-7.22, 2.75, 0.6]} rotation={[0, Math.PI / 2, 0]} glow />
+      <CanvasPlane draw={drawSunset} size={[2.36, 2.36]} position={[-7.22, 2.75, -0.1]} rotation={[0, Math.PI / 2, 0]} glow />
 
       {props.map(([id, content]) => <InteractiveObject key={id} def={objectDef('quem', id)}>{content}</InteractiveObject>)}
       {naps.map(({ at, turn, coat }) => (

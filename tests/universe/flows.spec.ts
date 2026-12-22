@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { establishments } from '../../lib/universe/establishments';
-import { socials } from '../../lib/universe/socials';
+import { homeSocials } from '../../lib/universe/socials';
 import { locate, open, position, waitScene } from './helpers';
 
 const CITY = '/pt/universo';
@@ -100,7 +100,6 @@ test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', as
   await open(page, `${CITY}/quem-e-a-paloma?debug=1`);
   await waitScene(page, 'quem');
   for (const [id, title, text] of [
-    ['album-historia', 'Um pouco do meu caminho', 'o meu coração é de Piracicaba'],
     ['gato-oruin', 'Oruin, o modo caverna', 'Hmpf. Pode olhar. De longe.'],
     ['gato-maron', 'Maron, o equilíbrio', 'dorme grudadinho em mim'],
     ['gato-casa', 'Kukki, o modo sou da galera', 'morto de fome'],
@@ -127,7 +126,7 @@ test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', as
   await expect(about.getByRole('img', { name: /Paloma olhando por cima do ombro/ })).toBeVisible();
   await page.keyboard.press('Escape');
   const player = await locate(page, 'toca-discos');
-  for (const line of ['Essa toda Army conhece 💜', 'Cala boooooca, Ferrugeeeeem']) {
+  for (const line of ['Essa toda Army conhece 💜🎤✨', 'Cala boooooca, Ferrugeeeeem 🥁🎶']) {
     await page.mouse.click(player.x, player.y);
     await expect(page.getByText(line).first()).toBeVisible();
   }
@@ -225,7 +224,7 @@ test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async (
   await expect(page.getByRole('dialog').getByRole('link', { name: /Abrir o meu Instagram/ })).toHaveAttribute('href', 'https://www.instagram.com/paloma.albieri');
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
-  for (const { id, name, href } of socials.filter((item) => item.id !== 'instagram')) {
+  for (const { id, name, href } of homeSocials.filter((item) => item.id !== 'instagram')) {
     const spot = await locate(page, `celular-${id}`);
     await page.mouse.click(spot.x, spot.y);
     const dialog = page.getByRole('dialog', { name: `Me acompanhe no ${name}` });

@@ -3,8 +3,9 @@
 import { useEffect } from 'react';
 import { Cat, Lamp, Moon, Music } from 'lucide-react';
 import { homeZones } from '@/lib/universe/homeZones';
+import { objectDef } from '@/lib/universe/objects';
 import { useUniverse, type Home } from '../state/store';
-import { startMusic, stopMusic } from './homeMusic';
+import { playTrack } from './homeMusic';
 import styles from './universe.module.css';
 
 const switches: { key: keyof Home; label: string; Icon: typeof Moon }[] = [
@@ -17,22 +18,28 @@ const switches: { key: keyof Home; label: string; Icon: typeof Moon }[] = [
 export function HomeControls() {
   const zone = useUniverse((s) => s.zone);
   const home = useUniverse((s) => s.home);
-  const { setZone, toggleHome, callCats } = useUniverse.getState();
+  const track = useUniverse((s) => s.track);
+  const { setZone, toggleHome, callCats, interact } = useUniverse.getState();
 
-  // A música para ao sair da casa ou esconder a aba.
+  // Cada clique na vitrola toca a faixa da frase uma vez. Ela para sozinha no fim,
+  // ao desligar o interruptor, ao sair da casa ou ao esconder a aba.
   useEffect(() => {
     if (!home.music) return;
-    startMusic();
-    const pause = () => (document.hidden ? stopMusic() : startMusic());
-    document.addEventListener('visibilitychange', pause);
-    return () => { document.removeEventListener('visibilitychange', pause); stopMusic(); };
-  }, [home.music]);
+    const off = () => { if (useUniverse.getState().home.music) toggleHome('music'); };
+    const stop = playTrack(track.index, off);
+    const hide = () => { if (document.hidden) off(); };
+    document.addEventListener('visibilitychange', hide);
+    return () => { document.removeEventListener('visibilitychange', hide); stop(); };
+  }, [home.music, track, toggleHome]);
+
+  /** Ligar a vitrola pelo interruptor é o mesmo que clicar nela: próxima frase, próxima faixa. */
+  const flip = (key: keyof typeof home) => (key === 'music' && !home.music ? interact(objectDef('quem', 'toca-discos')) : toggleHome(key));
 
   return (
     <>
       <div className={styles.switches} role="group" aria-label="Interruptores da casa">
         {switches.map(({ key, label, Icon }) => (
-          <button key={key} type="button" role="switch" aria-checked={home[key]} onClick={() => toggleHome(key)}>
+          <button key={key} type="button" role="switch" aria-checked={home[key]} onClick={() => flip(key)}>
             <Icon size={18} aria-hidden="true" /><span>{label}</span><i aria-hidden="true" />
           </button>
         ))}

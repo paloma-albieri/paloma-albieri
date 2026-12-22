@@ -30,6 +30,8 @@ interface UniverseState {
   home: Home;
   /** Muda a cada chamado: os gatos vêm correndo. */
   catCall: number;
+  /** Faixa da vitrola: uma por frase. `nonce` recomeça a faixa a cada clique. */
+  track: { index: number; nonce: number };
   setZone: (zone: string | null) => void;
   toggleHome: (key: keyof Home) => void;
   callCats: () => void;
@@ -71,6 +73,7 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   catCall: 0,
   setZone: (zone) => set({ zone }),
   toggleHome: (key) => set({ home: { ...get().home, [key]: !get().home[key] } }),
+  track: { index: 0, nonce: 0 },
   callCats: () => set({ catCall: ++nonce, zone: 'gatos', egg: { objectId: 'paloma-casa', text: 'Kukki! Oruin! Maron! Petisco!', fx: 'glow', nonce: ++nonce } }),
   setReady: (readyScene) => set({ readyScene }),
   setHovered: (hovered) => { if (get().hovered !== hovered) set({ hovered }); },
@@ -93,7 +96,7 @@ export const useUniverse = create<UniverseState>((set, get) => ({
     const line = lines[turn % (lines.length || 1)];
     set({
       ...(action.egg ? { egg: { text: line, fx: action.egg.fx, objectId: id, nonce: ++nonce } } : {}),
-      ...(action.music ? { home: { ...get().home, music: true } } : {}),
+      ...(action.music ? { home: { ...get().home, music: true }, track: { index: turn % (lines.length || 1), nonce: ++nonce } } : {}),
       ...(action.panel ? { panel: { ...action.panel, quote: line } } : {}),
       ...(action.service ? { panel: { service: action.service, quote: line } } : {}),
       ...(action.product ? { panel: { product: action.product } } : {}),

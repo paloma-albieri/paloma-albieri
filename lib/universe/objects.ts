@@ -1,7 +1,7 @@
 import { receptionCopy } from '@/lib/content/concierge';
 import { serviceSummary } from '@/lib/content/services';
 import { egg, pages, POKERCAT_INSTAGRAM, products } from './content';
-import { socials, type Social } from './socials';
+import { homeSocials, type Social } from './socials';
 import type { ContentSection, InteractiveObjectDef, SceneId } from './types';
 
 const proofs = pages.sites.sections.find((section) => section.kicker === 'Trabalhos e provas');
@@ -200,7 +200,7 @@ function socialPhone({ id, name, href, text }: Social, index: number): Interacti
   const title = `Me acompanhe no ${name}`;
   return {
     id: `celular-${id}`, name, hint: href ? `Abrir o meu ${name}` : 'Em breve', type: 'device', model: 'prop.social-phone',
-    position: [-7.08, 0.35, 1.85 + index * 1.1], rotation: [0, Math.PI / 2, 0], scale: 0.8,
+    position: [1.45 + index * 0.85, 0.9, -5.62], scale: 0.6,
     hitArea: { size: [1.3, 2.3, 0.4], offset: [0, 2.58, 0] }, markerY: 4, animation: 'none',
     action: { panel: { kicker: name, title, items: [{ title, text: href ? text : `${text} O link do perfil entra aqui em breve.` }], ...(href && { link: { label: `Abrir o meu ${name}`, href } }) } }
   };
@@ -231,13 +231,8 @@ const wallPhotos = [
 const quemObjects: InteractiveObjectDef[] = [
   {
     id: 'retrato-sobre-mim', name: 'Retrato', hint: 'Sobre mim', type: 'furniture', model: 'prop.wall-photos',
-    position: [2.7, 0, -5.7], hitArea: { size: [1.25, 1.5, 0.4], offset: [0, 3.2, 0] }, markerY: 4.25, animation: 'none',
+    position: [-7.12, 0, 4.4], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.25, 1.5, 0.4], offset: [0, 3.2, 0] }, markerY: 4.25, animation: 'none',
     action: { panel: { kicker: pages.quem.hero.kicker, title: 'Sobre *mim*', items: [{ title: 'Sobre mim', photo: 'sobreMim', text: pages.quem.hero.text }], link: { label: 'Ler a minha história', href: '#conteudo-principal' } } }
-  },
-  {
-    id: 'album-historia', name: 'Álbum', hint: 'A minha história', type: 'furniture', model: 'prop.story-album',
-    position: [-2.6, 0, -2.5], rotation: [0, 0.35, 0], hitArea: { size: [1.6, 1.5, 1.1], offset: [0, 0.75, 0] }, markerY: 1.85, animation: 'lift',
-    action: { panel: { kicker: story.kicker, title: story.title, items: story.principles ?? [] } }
   },
   {
     id: 'mala', name: 'Mala', hint: 'Estrada e descanso', type: 'furniture', model: 'prop.suitcase',
@@ -280,11 +275,6 @@ const quemObjects: InteractiveObjectDef[] = [
     action: { panel: { kicker: work.kicker, title: work.title, items: [{ title: work.title, text: work.lead ?? '' }], link: { label: 'Entrar em Sites e Sistemas', href: '/pt/universo/sites-e-sistemas' } } }
   },
   {
-    id: 'chaves', name: 'Porta-chaves', hint: 'Uma chave para cada frente', type: 'furniture', model: 'prop.key-rack',
-    position: [2.3, 0.15, -5.55], hitArea: { size: [1.8, 0.95, 0.4], offset: [0, 2.6, 0] }, markerY: 3.35, animation: 'none',
-    action: { panel: essencePanel('Uma frente, um endereço') }
-  },
-  {
     id: 'espelho', name: 'Espelho', hint: 'Mudar o meu cabelo', type: 'furniture', model: 'prop.mirror',
     position: [4.15, 0, -5.3], hitArea: { size: [0.95, 2, 0.5], offset: [0, 1, 0] }, markerY: 2.2, animation: 'none',
     action: { hair: true }
@@ -307,7 +297,7 @@ const quemObjects: InteractiveObjectDef[] = [
   {
     id: 'toca-discos', name: 'Vitrola', hint: 'Colocar um disco', type: 'device', model: 'prop.record-player',
     position: [-6.75, 0, -2.6], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.5, 1.2, 0.8], offset: [0, 0.6, 0] }, markerY: 1.5, animation: 'none',
-    action: { music: true, egg: { text: 'Essa toda Army conhece 💜', fx: 'glow', more: ['Cala boooooca, Ferrugeeeeem', 'Que pedrada!', 'Deeeeesce a cachaça!', 'Eu sou uma gostosa, aham, aham'] } }
+    action: { music: true, egg: { text: 'Essa toda Army conhece 💜🎤✨', fx: 'glow', more: ['Cala boooooca, Ferrugeeeeem 🥁🎶', 'Que pedrada! 🪨💥🔥', 'Deeeeesce a cachaça! 🤠🥃🎻', 'Obcecado por mim? Entra na fila 💅🎤✨'] } }
   },
   {
     id: 'abajur', name: 'Abajur', hint: 'Clareza para contratar', type: 'device', model: 'prop.floor-lamp',
@@ -361,7 +351,7 @@ const quemObjects: InteractiveObjectDef[] = [
   },
   {
     id: 'atelie', name: 'Cavalete', hint: 'Criativa: papel e tinta', type: 'furniture', model: 'prop.easel',
-    position: [3.4, 0, 4.7], rotation: [0, 0.45, 0], hitArea: { size: [2, 1.9, 1.1], offset: [0.3, 0.95, 0] }, markerY: 2.1, animation: 'lift',
+    position: [0.1, 0, -4], rotation: [0, 0.3, 0], hitArea: { size: [2, 1.9, 1.1], offset: [0.3, 0.95, 0] }, markerY: 2.1, animation: 'lift',
     action: { panel: { ...textPanel(manner, 'Criativa'), items: [...textPanel(manner, 'Criativa').items, ...textPanel(sides, 'Papel e tinta').items] } }
   },
   {
@@ -370,7 +360,7 @@ const quemObjects: InteractiveObjectDef[] = [
     action: { egg: { text: 'Pode apontar para qualquer lugar!', fx: 'spin' }, panel: textPanel(manner, 'Atuação remota') }
   },
   // Parede das redes: um celular gigante para cada perfil.
-  ...socials.map(socialPhone)
+  ...homeSocials.map(socialPhone)
 ];
 
 const socialObjects: InteractiveObjectDef[] = [

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { objectDef } from '@/lib/universe/objects';
-import { socials } from '@/lib/universe/socials';
+import { homeSocials } from '@/lib/universe/socials';
 import { AssetSlot } from '../assets/AssetSlot';
 import { CanvasPlane } from '../assets/CanvasPlane';
 import { Blockout } from '../assets/Model';
@@ -13,8 +13,8 @@ import { InteractiveObject } from '../interactions/InteractiveObject';
 import { Steam } from '../world/Steam';
 import { drawHomeTower } from './inzaggiModels';
 import {
-  drawAddresses, drawBed, drawBoard, drawBookshelf, drawBowls, drawCatCave, drawCoffeeMaker, drawCoffeeTable, drawDeskScreen, drawKeys, drawMirror, drawPhotos, drawPole,
-  drawPortraitFrame, drawQuemDecor, drawQuemShell, drawRecordPlayer, drawStoryAlbum, drawSuitcase, drawSunset, drawSweets, drawWorkDesk, photoWall
+  drawAddresses, drawBed, drawBoard, drawBookshelf, drawBowls, drawCatCave, drawCoffeeMaker, drawCoffeeTable, drawDeskScreen, drawMirror, drawPhotos, drawPole,
+  drawPortraitFrame, drawQuemDecor, drawQuemShell, drawRecordPlayer, drawSuitcase, drawSunset, drawSweets, drawWorkDesk, photoWall
 } from './quemModels';
 import { drawEasel, drawGlobe, drawPuzzle, drawTelescope, drawToolbox } from './essenceModels';
 import { phoneFrames, phoneScreens } from './socialPhones';
@@ -27,12 +27,10 @@ const props: [id: string, content: ReactNode][] = [
   ['doces', <Blockout key="m" draw={drawSweets} />],
   ['mural-frentes', <><Blockout draw={drawBoard} /><CanvasPlane draw={drawAddresses} size={[2.44, 1.64]} position={[0, 2.55, 0.08]} resolution={320} /></>],
   ['mesa-trabalho', <><Blockout draw={drawWorkDesk} /><CanvasPlane draw={drawDeskScreen} size={[1.08, 0.64]} position={[-0.15, 1.44, -0.2]} resolution={300} glow /></>],
-  ['chaves', <Blockout key="m" draw={drawKeys} />],
   ['espelho', <Blockout key="m" draw={drawMirror} />],
   ['estante-livros', <Blockout key="m" draw={drawBookshelf} seed={18} />],
   ['fotos', <><Blockout draw={drawPhotos} />{photoWall.map(({ image, x, y, w }) => <ImagePlane key={image} image={image} width={w} position={[x, y - w / brandImages[image].ratio / 2, 0.04]} />)}</>],
   ['retrato-sobre-mim', <><Blockout draw={drawPortraitFrame} /><ImagePlane image="sobreMim" width={0.95} position={[0, 3.95 - 0.95 / brandImages.sobreMim.ratio / 2, 0.06]} /></>],
-  ['album-historia', <Blockout key="m" draw={drawStoryAlbum} />],
   ['mala', <Blockout key="m" draw={drawSuitcase} />],
   ['gato-oruin', <><Blockout draw={drawCatCave} /><group position={[0, 0.3, 0.42]}>
     <HomeCat coat={coats.oruin} sleep origin={[5.5, 0, 5]} turn={0.6} home={[5.74, 0.3, 5.35]} path={[[4.4, 0, 3.6], [2.3, 0, 3.15]]} />
@@ -51,7 +49,7 @@ const props: [id: string, content: ReactNode][] = [
   ['telescopio', <Blockout key="m" draw={drawTelescope} />],
   ['atelie', <Blockout key="m" draw={drawEasel} />],
   ['globo', <Blockout key="m" draw={drawGlobe} />],
-  ...socials.map(({ id }): [string, ReactNode] => [`celular-${id}`, <><Blockout draw={phoneFrames[id]} /><CanvasPlane draw={phoneScreens[id]} size={[1.08, 1.96]} position={[0, 2.58, 0.07]} resolution={280} glow /></>])
+  ...homeSocials.map(({ id }): [string, ReactNode] => [`celular-${id}`, <><Blockout draw={phoneFrames[id]} /><CanvasPlane draw={phoneScreens[id]} size={[1.08, 1.96]} position={[0, 2.58, 0.07]} resolution={280} glow /></>])
 ];
 
 /** Luminárias pendentes: cozinha, escritório, sala e canto dos gatos. */

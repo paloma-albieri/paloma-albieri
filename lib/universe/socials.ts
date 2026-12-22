@@ -11,3 +11,6 @@ export const socials: readonly Social[] = [
   { id: 'instagram', name: 'Instagram', color: '#B49A5F', href: 'https://www.instagram.com/paloma.albieri',
     text: 'É lá que eu mostro os bastidores, os projetos e o dia a dia. Também é um bom lugar para me chamar.' }
 ];
+
+/** Na casa, por enquanto: só Instagram, TikTok e LinkedIn. */
+export const homeSocials = (['instagram', 'tiktok', 'linkedin'] as const).map((id) => socials.find((social) => social.id === id) as Social);

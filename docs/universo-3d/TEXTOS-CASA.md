@@ -32,17 +32,6 @@ Escreva por cima do que quiser mudar. O que não mudar, deixe como está.
 - **Pop-up — Sobre mim:** Sou brasileira e moro no Japão. Tenho formação em Marketing e um lado tech que vem de família. Gosto de gente e de silêncio, de criar e de planejar. Aqui você conhece os dois lados.
 - **Pop-up — botão:** Ler a minha história
 
-### Álbum
-
-- **Etiqueta ao passar o mouse:** A minha história
-- **Pop-up — título:** Um pouco do meu caminho
-- **Pop-up — linha acima do título:** Minha história
-- **Pop-up — Coração de Piracicaba:** Morei em muitas cidades do Brasil, então não tenho um lar só. Mas o meu coração é de Piracicaba.
-- **Pop-up — Câmera, teatro e gente:** Desde pequena eu gosto de foto, maquiagem e produção. Fiz curso de teatro e, com 14, 15 anos, queria ser atriz. Também criava grupos e organizava encontros. E já gostava de planejar tudo isso, nem sempre de estar na frente da câmera.
-- **Pop-up — Marketing e tecnologia:** Eu me formei em Marketing e logo depois comecei Engenharia da Computação. Tranquei o curso quando vim para o Japão.
-- **Pop-up — Japão:** Vim trabalhar e buscar uma vida melhor. Comecei no chão de fábrica e depois virei desenvolvedora de sistemas.
-- **Pop-up — Tudo junto:** Social media, edição de vídeo e identidade visual sempre foram a minha renda extra. A curiosidade me levou à IA, e planejar sempre foi o meu forte. Hoje eu tenho a oportunidade de trabalhar com tudo isso.
-
 ### Mala
 
 - **Etiqueta ao passar o mouse:** Estrada e descanso
@@ -100,13 +89,6 @@ E gosto muito de batata.
 - **Pop-up — Estratégia digital, com essência.:** Desenvolvedora web e empreendedora. Construo presença digital para empresas — social media, sites, sistemas e agentes de IA — sem apagar quem está por trás da marca. A começar por mim: este universo é a prova.
 - **Pop-up — botão:** Entrar em Sites e Sistemas
 
-### Porta-chaves
-
-- **Etiqueta ao passar o mouse:** Uma chave para cada frente
-- **Pop-up — título:** Uma frente, um endereço
-- **Pop-up — linha acima do título:** Como eu penso
-- **Pop-up — Uma frente, um endereço:** Social media de um lado, sites e sistemas de outro, UGC em outro. Nada misturado, nada genérico — cada portfólio fala com o cliente certo.
-
 ### Espelho
 
 - **Etiqueta ao passar o mouse:** Mudar o meu cabelo
@@ -139,11 +121,11 @@ E gosto muito de batata.
 ### Vitrola
 
 - **Etiqueta ao passar o mouse:** Colocar um disco
-- **Balão de fala:** Essa toda Army conhece 💜
-- **Balão (clique seguinte):** Cala boooooca, Ferrugeeeeem
-- **Balão (clique seguinte):** Que pedrada!
-- **Balão (clique seguinte):** Deeeeesce a cachaça!
-- **Balão (clique seguinte):** Eu sou uma gostosa, aham, aham
+- **Balão de fala:** Essa toda Army conhece 💜🎤✨
+- **Balão (clique seguinte):** Cala boooooca, Ferrugeeeeem 🥁🎶
+- **Balão (clique seguinte):** Que pedrada! 🪨💥🔥
+- **Balão (clique seguinte):** Deeeeesce a cachaça! 🤠🥃🎻
+- **Balão (clique seguinte):** Obcecado por mim? Entra na fila 💅🎤✨
 
 ### Abajur
 
@@ -235,19 +217,13 @@ Agora estou na fase de desenhar e pintar com tinta. Os meus hobbies mudam com o 
 - **Pop-up — linha acima do título:** Meu jeito
 - **Pop-up — Atuação remota:** Eu trabalho à distância. A sua empresa pode estar em qualquer lugar do mundo.
 
-### YouTube
+### Instagram
 
-- **Etiqueta ao passar o mouse:** Em breve
-- **Pop-up — título:** Me acompanhe no YouTube
-- **Pop-up — linha acima do título:** YouTube
-- **Pop-up — Me acompanhe no YouTube:** Aqui ficam os vídeos mais longos, para ver com calma e café. O link do perfil entra aqui em breve.
-
-### LinkedIn
-
-- **Etiqueta ao passar o mouse:** Em breve
-- **Pop-up — título:** Me acompanhe no LinkedIn
-- **Pop-up — linha acima do título:** LinkedIn
-- **Pop-up — Me acompanhe no LinkedIn:** O lado profissional: estratégia, projetos e o que eu aprendo pelo caminho. O link do perfil entra aqui em breve.
+- **Etiqueta ao passar o mouse:** Abrir o meu Instagram
+- **Pop-up — título:** Me acompanhe no Instagram
+- **Pop-up — linha acima do título:** Instagram
+- **Pop-up — Me acompanhe no Instagram:** É lá que eu mostro os bastidores, os projetos e o dia a dia. Também é um bom lugar para me chamar.
+- **Pop-up — botão:** Abrir o meu Instagram
 
 ### TikTok
 
@@ -256,13 +232,12 @@ Agora estou na fase de desenhar e pintar com tinta. Os meus hobbies mudam com o 
 - **Pop-up — linha acima do título:** TikTok
 - **Pop-up — Me acompanhe no TikTok:** Vídeos curtos, ideias rápidas e um pouco da vida real. O link do perfil entra aqui em breve.
 
-### Instagram
+### LinkedIn
 
-- **Etiqueta ao passar o mouse:** Abrir o meu Instagram
-- **Pop-up — título:** Me acompanhe no Instagram
-- **Pop-up — linha acima do título:** Instagram
-- **Pop-up — Me acompanhe no Instagram:** É lá que eu mostro os bastidores, os projetos e o dia a dia. Também é um bom lugar para me chamar.
-- **Pop-up — botão:** Abrir o meu Instagram
+- **Etiqueta ao passar o mouse:** Em breve
+- **Pop-up — título:** Me acompanhe no LinkedIn
+- **Pop-up — linha acima do título:** LinkedIn
+- **Pop-up — Me acompanhe no LinkedIn:** O lado profissional: estratégia, projetos e o que eu aprendo pelo caminho. O link do perfil entra aqui em breve.
 
 ## Easter eggs da casa
 

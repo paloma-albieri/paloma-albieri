@@ -47,9 +47,8 @@ export const obstacles: Record<SceneId, Obstacle[]> = {
     { id: 'quebra-cabeca', x: 0.95, z: 1.3, w: 1.8, d: 1.4 },
     { id: 'ferramentas', x: 6.6, z: 3.1, w: 1.4, d: 1.4 },
     { id: 'telescopio', x: -3, z: 4.7, w: 1.1, d: 1 },
-    { id: 'atelie', x: 3.6, z: 4.7, w: 2, d: 1.4 },
+    { id: 'atelie', x: 0.2, z: -4, w: 1.9, d: 1.4 },
     { id: 'globo', x: 6.6, z: -0.2, w: 1.1, d: 1.1 },
-    { id: 'album-historia', x: -2.6, z: -2.5, w: 1.5, d: 1 },
     { id: 'mala', x: 3.4, z: -2.1, w: 1, d: 0.8 },
     { id: 'gato-oruin', x: 5.5, z: 5, w: 1.3, d: 1.3 }
   ],

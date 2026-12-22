@@ -3,7 +3,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { PerformanceMonitor } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { NeutralToneMapping, PMREMGenerator, Vector3, type DirectionalLight } from 'three';
+import { Color, MathUtils, NeutralToneMapping, PMREMGenerator, Vector3, type DirectionalLight, type HemisphereLight } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { SceneId } from '@/lib/universe/types';
 import { CameraRig } from './camera/CameraRig';
@@ -18,7 +18,7 @@ const stepDown: Record<Quality, Quality> = { high: 'medium', medium: 'low', low:
 
 const moods = {
   city: { sky: '#FFF6E6', ground: '#B9C9A6', ambient: 1.35, sun: '#FFE2B8', sunPower: 2.6, sunAt: [9, 20, 13], center: [9.2, 0, 9.2], area: 34, environment: 0.34 },
-  quem: { sky: '#FFF0E2', ground: '#D6A98F', ambient: 1.25, sun: '#FFD9B0', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
+  quem: { sky: '#FFF0EE', ground: '#C9A0B8', ambient: 1.25, sun: '#FFD9B0', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
   social: { sky: '#FFF0EA', ground: '#D79C9C', ambient: 1.25, sun: '#FFDCC0', sunPower: 2.3, sunAt: [6, 13, 9], area: 10, environment: 0.3 },
   sites: { sky: '#FFF1DC', ground: '#8FAF9F', ambient: 1.15, sun: '#FFDDB0', sunPower: 2.1, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
   inzaggi: { sky: '#FFF6E2', ground: '#D9B98C', ambient: 1.3, sun: '#FFE4B5', sunPower: 2.3, sunAt: [6, 13, 9], area: 9, environment: 0.3 },
@@ -69,6 +69,28 @@ function Lights({ scene, mapSize }: { scene: SceneId; mapSize: number }) {
   const { gl, scene: root } = useThree();
   const mood = moods[scene];
   const sun = useRef<DirectionalLight>(null);
+  const sky = useRef<HemisphereLight>(null);
+  const dark = useRef(0);
+  const tones = useMemo(() => ({
+    day: { sky: new Color(mood.sky), ground: new Color(mood.ground), sun: new Color(mood.sun) },
+    night: { sky: new Color('#6F7FB8'), ground: new Color('#3B2C3F'), sun: new Color('#8FA3E0') }
+  }), [mood]);
+
+  // Na casa da Paloma, o interruptor de noite escurece tudo aos poucos.
+  useFrame((_, delta) => {
+    if (scene !== 'quem' || !sky.current || !sun.current) return;
+    const { home: { night }, reducedMotion } = useUniverse.getState();
+    const goal = night ? 1 : 0;
+    if (dark.current === goal) return;
+    dark.current = reducedMotion || Math.abs(dark.current - goal) < 0.002 ? goal : MathUtils.damp(dark.current, goal, 2.6, Math.min(delta, 0.1));
+    const k = dark.current;
+    sky.current.intensity = mood.ambient * (1 - 0.62 * k);
+    sky.current.color.lerpColors(tones.day.sky, tones.night.sky, k);
+    sky.current.groundColor.lerpColors(tones.day.ground, tones.night.ground, k);
+    sun.current.intensity = mood.sunPower * (1 - 0.8 * k);
+    sun.current.color.lerpColors(tones.day.sun, tones.night.sun, k);
+    root.environmentIntensity = mood.environment * (1 - 0.6 * k);
+  });
 
   // A sombra acompanha o centro da cena.
   const [cx, , cz] = 'center' in mood ? mood.center : [0, 0, 0];
@@ -90,7 +112,7 @@ function Lights({ scene, mapSize }: { scene: SceneId; mapSize: number }) {
 
   return (
     <>
-      <hemisphereLight args={[mood.sky, mood.ground, mood.ambient]} />
+      <hemisphereLight ref={sky} args={[mood.sky, mood.ground, mood.ambient]} />
       <directionalLight
         ref={sun}
         position={[mood.sunAt[0] + cx, mood.sunAt[1], mood.sunAt[2] + cz]}

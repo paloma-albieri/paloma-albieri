@@ -20,7 +20,6 @@ test('nenhuma rota de NPC atravessa obstáculos', () => {
   expect(routeCollisions(routes.plazaCat, 'city')).toEqual([]);
   for (const route of [routes.eastSidewalk, routes.shopSidewalk, routes.southSidewalk, routes.crosser, routes.parkWalk, routes.riverWalk, routes.promenade]) expect(routeCollisions(route, 'city')).toEqual([]);
   expect(routeCollisions(routes.labTeam, 'sites')).toEqual([]);
-  expect(routeCollisions(routes.homeCat, 'quem')).toEqual([]);
   expect(routeCollisions(routes.socialTeam, 'social')).toEqual([]);
   expect(routeCollisions(routes.pokerGuest, 'pokercat')).toEqual([]);
   expect(routeCollisions(routes.ugcGuest, 'ugc')).toEqual([]);

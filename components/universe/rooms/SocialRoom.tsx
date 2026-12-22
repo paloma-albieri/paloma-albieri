@@ -25,7 +25,7 @@ const props: [id: string, content: ReactNode][] = [
   ['ring-light', <Blockout key="m" draw={drawRingLight} />],
   ['mesa-social', <><Blockout draw={drawTalkTable} /><Steam position={[-0.26, 0.8, 0.1]} /></>],
   ['paloma-social', <Paloma key="m" objectId="paloma-social" />],
-  ['gato-social', <Cat key="m" coat={coats.cream} />]
+  ['gato-social', <Cat key="m" coat={coats.maron} />]
 ];
 
 /** Estúdio de Social Media: cada objeto responde, em palavras simples, a uma dúvida de quem contrata. */

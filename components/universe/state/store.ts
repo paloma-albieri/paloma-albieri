@@ -1,12 +1,15 @@
 import { create } from 'zustand';
 import type { ServiceId } from '@/lib/content/services';
+import type { HairId } from '@/lib/universe/hair';
 import type { ContactTopic, EggFx, EstablishmentKey, InteractiveObjectDef, PanelContent, SceneId } from '@/lib/universe/types';
 
 export type Quality = 'low' | 'medium' | 'high';
 type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number };
 type CameraCommand = 'reset' | 'in' | 'out';
+/** Interruptores da casa da Paloma. */
+export interface Home { night: boolean; lights: boolean; music: boolean }
 
-export type Panel = PanelContent | { service: ServiceId; quote?: string } | { product: string } | 'directory' | 'concierge';
+export type Panel = PanelContent | { service: ServiceId; quote?: string } | { product: string } | 'directory' | 'concierge' | 'hair';
 
 interface UniverseState {
   /** Cena cujos primeiros quadros já foram desenhados. */
@@ -16,12 +19,23 @@ interface UniverseState {
   panel: Panel | null;
   contact: ContactTopic | null;
   egg: EggEvent | null;
+  /** Fase do cabelo escolhida no espelho. Vale em todas as salas. */
+  hair: HairId;
   quality: Quality;
   reducedMotion: boolean;
   failed: boolean;
   cameraCommand: { type: CameraCommand; nonce: number } | null;
+  /** Cantinho da casa em foco; null = a casa toda. */
+  zone: string | null;
+  home: Home;
+  /** Muda a cada chamado: os gatos vêm correndo. */
+  catCall: number;
+  setZone: (zone: string | null) => void;
+  toggleHome: (key: keyof Home) => void;
+  callCats: () => void;
   setReady: (scene: SceneId | null) => void;
   setHovered: (id: string | null) => void;
+  setHair: (hair: HairId) => void;
   setQuality: (quality: Quality) => void;
   setReducedMotion: (value: boolean) => void;
   setFailed: (failed: boolean) => void;
@@ -37,6 +51,8 @@ interface UniverseState {
 }
 
 let nonce = 0;
+/** Quantas vezes cada objeto já falou: as falas com `more` mudam a cada clique. */
+const turns = new Map<string, number>();
 
 export const useUniverse = create<UniverseState>((set, get) => ({
   readyScene: null,
@@ -45,12 +61,20 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   panel: null,
   contact: null,
   egg: null,
+  hair: 'vinho',
   quality: 'medium',
   reducedMotion: false,
   failed: false,
   cameraCommand: null,
+  zone: null,
+  home: { night: false, lights: true, music: false },
+  catCall: 0,
+  setZone: (zone) => set({ zone }),
+  toggleHome: (key) => set({ home: { ...get().home, [key]: !get().home[key] } }),
+  callCats: () => set({ catCall: ++nonce, zone: 'gatos', egg: { objectId: 'paloma-casa', text: 'Kukki! Oruin! Maron! Petisco!', fx: 'glow', nonce: ++nonce } }),
   setReady: (readyScene) => set({ readyScene }),
   setHovered: (hovered) => { if (get().hovered !== hovered) set({ hovered }); },
+  setHair: (hair) => set({ hair }),
   setQuality: (quality) => set({ quality }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setFailed: (failed) => set({ failed }),
@@ -59,16 +83,22 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   openContact: (contact) => set({ contact, panel: null }),
   closeContact: () => set({ contact: null }),
   clearEgg: (id) => { if (get().egg?.nonce === id) set({ egg: null }); },
-  cancelEntering: () => set({ entering: null, hovered: null }),
-  camera: (type) => set({ cameraCommand: { type, nonce: ++nonce } }),
+  cancelEntering: () => set({ entering: null, hovered: null, zone: null, home: { night: false, lights: true, music: false } }),
+  camera: (type) => set({ cameraCommand: { type, nonce: ++nonce }, ...(type === 'reset' ? { zone: null } : {}) }),
   interact: ({ id, action }) => {
     if (get().entering) return;
+    const lines = action.egg ? [action.egg.text, ...(action.egg.more ?? [])] : [];
+    const turn = turns.get(id) ?? 0;
+    turns.set(id, turn + 1);
+    const line = lines[turn % (lines.length || 1)];
     set({
-      ...(action.egg ? { egg: { ...action.egg, objectId: id, nonce: ++nonce } } : {}),
-      ...(action.panel ? { panel: { ...action.panel, quote: action.egg?.text } } : {}),
-      ...(action.service ? { panel: { service: action.service, quote: action.egg?.text } } : {}),
+      ...(action.egg ? { egg: { text: line, fx: action.egg.fx, objectId: id, nonce: ++nonce } } : {}),
+      ...(action.music ? { home: { ...get().home, music: true } } : {}),
+      ...(action.panel ? { panel: { ...action.panel, quote: line } } : {}),
+      ...(action.service ? { panel: { service: action.service, quote: line } } : {}),
       ...(action.product ? { panel: { product: action.product } } : {}),
       ...(action.concierge ? { panel: 'concierge' as const } : {}),
+      ...(action.hair ? { panel: 'hair' as const } : {}),
       ...(action.directory ? { panel: 'directory' as const } : {}),
       ...(action.contact ? { contact: action.contact } : {}),
       ...(action.enter ? { entering: action.enter, hovered: id, panel: null } : {})

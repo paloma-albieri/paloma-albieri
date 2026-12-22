@@ -9,8 +9,10 @@ import { servicesCopy } from '@/lib/site/services';
 import { trackContactClick } from '@/lib/tracking';
 import { contactTopics, product } from '@/lib/universe/content';
 import { establishments, hrefFor } from '@/lib/universe/establishments';
+import { hairCopy, hairStyles } from '@/lib/universe/hair';
 import { useUniverse } from '../state/store';
 import { Concierge } from './Concierge';
+import { Photo } from './Photo';
 import { RichText } from './RichText';
 import styles from './universe.module.css';
 
@@ -49,10 +51,10 @@ function PanelDialog() {
   const panel = useUniverse((s) => s.panel);
   const closePanel = useUniverse((s) => s.closePanel);
   const openContact = useUniverse((s) => s.openContact);
-  const title = !panel ? '' : panel === 'directory' ? 'Placa dos endereços' : panel === 'concierge' ? receptionCopy.pt.name
+  const title = !panel ? '' : panel === 'directory' ? 'Placa dos endereços' : panel === 'concierge' ? receptionCopy.pt.name : panel === 'hair' ? hairCopy.title
     : 'service' in panel ? serviceSummary(panel.service, 'pt').title : 'product' in panel ? product(panel.product).name : panel.title.replaceAll('*', '');
   return (
-    <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.drawer}>
+    <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.sheet}>
       {panel === 'directory' ? (
         <>
           <h2 className={styles.dialogTitle}>Escolha a sua <em>porta</em></h2>
@@ -74,7 +76,7 @@ function PanelDialog() {
             ))}
           </ul>
         </>
-      ) : panel === 'concierge' ? <ConciergePanel onNavigate={closePanel} />
+      ) : panel === 'concierge' ? <ConciergePanel onNavigate={closePanel} /> : panel === 'hair' ? <HairPanel />
         : panel && 'service' in panel ? <ServicePanel id={panel.service} quote={panel.quote} />
         : panel && 'product' in panel ? <ProductPanel id={panel.product} />
         : panel && (
@@ -83,17 +85,37 @@ function PanelDialog() {
           <h2 className={styles.dialogTitle}><RichText text={panel.title} /></h2>
           {panel.items.map((item) => (
             <section key={item.title} className={styles.panelItem}>
-              {(panel.items.length > 1 || item.title !== panel.title) && <h3><RichText text={item.title} /></h3>}
+              {item.photo && <Photo id={item.photo} />}
+              {(panel.items.length > 1 || item.title !== panel.title.replaceAll('*', '')) && <h3><RichText text={item.title} /></h3>}
               <p><RichText text={item.text} /></p>
             </section>
           ))}
           {panel.link && (panel.link.href.startsWith('http')
             ? <a className={styles.button} href={panel.link.href} target="_blank" rel="noopener noreferrer">{panel.link.label} ↗</a>
-            : <a className={styles.button} href={panel.link.href}>{panel.link.label}</a>)}
+            : <a className={styles.button} href={panel.link.href} onClick={closePanel}>{panel.link.label}</a>)}
           {panel.contact && <button type="button" className={styles.button} onClick={() => openContact(panel.contact ?? 'geral')}>Pedir orçamento</button>}
         </>
       )}
     </Dialog>
+  );
+}
+
+/** Escolher uma fase muda na hora o cabelo da Paloma na cena. */
+function HairPanel() {
+  const current = useUniverse((s) => s.hair);
+  const setHair = useUniverse((s) => s.setHair);
+  return (
+    <>
+      <h2 className={styles.dialogTitle}>{hairCopy.title}</h2>
+      <p>{hairCopy.lead}</p>
+      <div className={styles.hairs} role="group" aria-label="Fases do cabelo">
+        {hairStyles.map(({ id, name, hair, streak, tips }) => (
+          <button key={id} type="button" aria-pressed={current === id} onClick={() => setHair(id)}>
+            <span aria-hidden="true" style={{ background: `linear-gradient(100deg, ${streak} 0 26%, ${hair} 26% 62%, ${tips} 62%)` }} />{name}
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
 

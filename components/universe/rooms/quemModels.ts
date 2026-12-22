@@ -1,24 +1,25 @@
 import { establishments } from '@/lib/universe/establishments';
+import { photos } from '@/lib/universe/photos';
 import type { Draw2D } from '../assets/CanvasPlane';
 import type { PartBuilder } from '../assets/PartBuilder';
 import { plant } from './sitesModels';
 import { roomShell } from './shell';
 
 /** BLOCKOUT da casinha da Paloma. Modelos próprios. */
-const GOLD = '#86602B';
-const CREAM = '#FAF1DF';
-const CORAL = '#E2856E';
-const ROSE = '#EBB9A4';
-const WOOD = '#B98253';
-const TEAL = '#3F7F6C';
-const HONEY = '#E9B65F';
-const PINK = '#E58FA6';
-const DARK = '#4A3517';
+const GOLD = '#5B0618';
+const CREAM = '#F5EFE6';
+const CORAL = '#8E1B32';
+const ROSE = '#D9C6DE';
+const WOOD = '#7B4B4A';
+const TEAL = '#3C2446';
+const HONEY = '#C75B6E';
+const PINK = '#F0DEE2';
+const DARK = '#14100E';
 const CHROME = '#DDE1E4';
 
 /** Sala maior que as outras: 15 x 11,9 m. Paredes internas em x = -7,2 e z = -5,65. */
 export function drawQuemShell(b: PartBuilder) {
-  roomShell(b, { base: '#6B3F2E', floor: '#CF9C6C', wall: '#F6DDCB', panel: '#C98B74', slat: '#D69C86', trim: '#FFF7EA' }, [3.5, 2.4]);
+  roomShell(b, { base: '#2A1420', floor: '#C29B90', wall: '#F5EFE6', panel: '#3C2446', slat: '#6E3A8E', trim: '#B9A0CF' }, [3.5, 2.4]);
 
   // Janela redonda acima do sofá
   b.torus(1.2, 0.12, { at: [-7.19, 2.75, -0.1], color: WOOD, rot: [0, Math.PI / 2, 0] });
@@ -29,18 +30,18 @@ export function drawQuemShell(b: PartBuilder) {
 export function drawQuemDecor(b: PartBuilder) {
   // Tapetes
   b.cyl(2.35, 2.35, 0.035, { at: [-2.4, 0, 1.2], color: ROSE, seg: 52 });
-  b.cyl(2.1, 2.1, 0.04, { at: [-2.4, 0, 1.2], color: '#FBEBDD', seg: 52 });
+  b.cyl(2.1, 2.1, 0.04, { at: [-2.4, 0, 1.2], color: '#F5EFE6', seg: 52 });
   b.torus(1.75, 0.03, { at: [-2.4, 0.04, 1.2], color: CORAL, rot: [Math.PI / 2, 0, 0], scale: [1, 1, 0.4] });
-  b.box([2.6, 0.03, 1.5], { at: [2.3, 0, -3.9], color: '#8FB7A8', r: 0.01 });
-  b.box([2.3, 0.035, 1.2], { at: [2.3, 0, -3.9], color: '#DCEBE2', r: 0.01 });
+  b.box([2.6, 0.03, 1.5], { at: [2.3, 0, -3.9], color: '#D9C6DE', r: 0.01 });
+  b.box([2.3, 0.035, 1.2], { at: [2.3, 0, -3.9], color: '#F5EFE6', r: 0.01 });
 
   // Sofá encostado na parede da janela
   b.group([-6.4, 0, 0.6], Math.PI / 2, () => {
     b.box([3, 0.42, 1.1], { at: [0, 0.12, 0], color: TEAL, r: 0.1 });
     b.box([3, 0.85, 0.32], { at: [0, 0.4, -0.45], color: TEAL, r: 0.13 });
     for (const x of [-1, 1]) {
-      b.box([0.34, 0.72, 1.12], { at: [x * 1.42, 0.12, 0], color: '#356E5D', r: 0.13 });
-      b.box([1.18, 0.2, 0.84], { at: [x * 0.61, 0.5, 0.08], color: '#4F937F', r: 0.08 });
+      b.box([0.34, 0.72, 1.12], { at: [x * 1.42, 0.12, 0], color: '#4A2530', r: 0.13 });
+      b.box([1.18, 0.2, 0.84], { at: [x * 0.61, 0.5, 0.08], color: '#6E3A8E', r: 0.08 });
       for (const z of [-0.4, 0.4]) b.cyl(0.05, 0.04, 0.14, { at: [x * 1.3, 0, z], color: DARK });
     }
     b.box([0.5, 0.46, 0.18], { at: [-0.95, 0.68, -0.18], color: HONEY, rot: [-0.25, 0.2, 0], r: 0.08 });
@@ -57,11 +58,11 @@ export function drawQuemDecor(b: PartBuilder) {
     }
     // Fogão com panelinha
     b.box([0.86, 0.72, 0.05], { at: [0.45, 0.12, 0.45], color: CORAL, r: 0.03, mat: 'satin' });
-    b.box([0.6, 0.34, 0.03], { at: [0.45, 0.2, 0.48], color: '#5A3524', r: 0.03, mat: 'satin' });
+    b.box([0.6, 0.34, 0.03], { at: [0.45, 0.2, 0.48], color: '#4A2530', r: 0.03, mat: 'satin' });
     b.cyl(0.02, 0.02, 0.6, { at: [0.45, 0.36, 0.53], color: CHROME, rot: [0, 0, Math.PI / 2], mat: 'satin' });
     b.box([0.84, 0.03, 0.74], { at: [0.45, 1.01, 0], color: '#4A4340', r: 0.01 });
     b.cyl(0.2, 0.18, 0.2, { at: [0.62, 1.04, -0.1], color: TEAL, mat: 'satin' });
-    b.cyl(0.21, 0.21, 0.03, { at: [0.62, 1.24, -0.1], color: '#356E5D', mat: 'satin' });
+    b.cyl(0.21, 0.21, 0.03, { at: [0.62, 1.24, -0.1], color: '#4A2530', mat: 'satin' });
     b.ball(0.035, { at: [0.62, 1.27, -0.1], color: GOLD, seg: 8 });
     // Prateleira com potes
     b.box([3.1, 0.08, 0.36], { at: [0, 2.3, -0.32], color: WOOD, r: 0.02 });
@@ -69,7 +70,6 @@ export function drawQuemDecor(b: PartBuilder) {
   });
 
   // Plantas, luzinhas e novelos
-  b.group([6.7, 0, 5.3], 0, () => plant(b, 0.9, CREAM));
   b.group([0.75, 0, -5.15], 0, () => plant(b, 1.2, CORAL));
   for (let i = 0; i < 33; i++) {
     const k = i / 32;
@@ -83,7 +83,7 @@ export function drawQuemDecor(b: PartBuilder) {
 
 /** Geladeira retrô: corpo com prateleiras de doces. A porta é outra peça, para abrir. */
 export function drawFridge(b: PartBuilder) {
-  const shell = '#9CC9BC';
+  const shell = '#2A211C';
   b.box([1.15, 2.2, 0.12], { at: [0, 0.08, -0.42], color: shell, r: 0.05, mat: 'satin' });
   for (const x of [-0.53, 0.53]) b.box([0.1, 2.2, 0.92], { at: [x, 0.08, 0], color: shell, r: 0.04, mat: 'satin' });
   for (const y of [0.08, 2.18]) b.box([1.15, 0.1, 0.92], { at: [0, y, 0], color: shell, r: 0.04, mat: 'satin' });
@@ -96,15 +96,22 @@ export function drawFridge(b: PartBuilder) {
   b.ball(0.05, { at: [-0.18, 1.5, 0.08], color: '#C9364B', seg: 8 });
   for (let i = 0; i < 6; i++) b.ball(0.075, { at: [-0.32 + (i % 3) * 0.2, 0.74, i < 3 ? -0.05 : 0.17], color: ['#7A4A32', PINK, HONEY][i % 3], seg: 10 });
   b.box([0.2, 0.36, 0.2], { at: [0.3, 1.26, 0], color: '#FFFDF6', r: 0.03 });
-  b.box([0.21, 0.1, 0.21], { at: [0.3, 1.4, 0], color: '#7A9CC6', r: 0.02 });
+  b.box([0.21, 0.1, 0.21], { at: [0.3, 1.4, 0], color: '#3C2446', r: 0.02 });
   b.cyl(0.13, 0.13, 0.2, { at: [0.28, 0.74, 0.02], color: CORAL, mat: 'satin' });
-  for (const x of [-0.24, 0.02, 0.28]) b.cyl(0.08, 0.07, 0.2, { at: [x, 1.76, 0.05], color: x ? HONEY : PINK, mat: 'satin' });
+  // Sorvete não pode faltar: pote aberto com três bolas e duas casquinhas
+  b.cyl(0.17, 0.15, 0.2, { at: [-0.22, 1.76, 0.06], color: '#F0DEE2', mat: 'satin', seg: 24 });
+  b.torus(0.165, 0.018, { at: [-0.22, 1.96, 0.06], color: '#8E1B32', rot: [Math.PI / 2, 0, 0] });
+  for (const [x, z, color] of [[-0.29, 0.02, '#F6C9D6'], [-0.15, 0.03, '#7A4A32'], [-0.22, 0.14, '#FFF3DC']] as const) b.ball(0.08, { at: [x, 1.92, z], color, seg: 12 });
+  for (const x of [0.12, 0.32]) {
+    b.cyl(0.065, 0.01, 0.2, { at: [x, 1.76, 0.12], color: '#D9A35F', seg: 12, rot: [Math.PI, 0, 0] });
+    b.ball(0.07, { at: [x, 1.95, 0.12], color: x < 0.2 ? '#B9A0CF' : '#F6C9D6', seg: 12 });
+  }
 }
 
 /** Porta com a dobradiça na origem, à esquerda. */
 export function drawFridgeDoor(b: PartBuilder) {
-  b.box([1.08, 2.1, 0.1], { at: [0.53, 0.13, 0.04], color: '#AED6CA', r: 0.05, mat: 'satin' });
-  b.box([1.04, 0.03, 0.02], { at: [0.53, 1.44, 0.095], color: '#86B3A6' });
+  b.box([1.08, 2.1, 0.1], { at: [0.53, 0.13, 0.04], color: '#1C1613', r: 0.05, mat: 'satin' });
+  b.box([1.04, 0.03, 0.02], { at: [0.53, 1.44, 0.095], color: '#3C2446' });
   for (const y of [1, 1.6]) b.box([0.06, 0.34, 0.08], { at: [0.93, y, 0.12], color: CHROME, r: 0.025, mat: 'satin' });
   // Ímãs: bilhete, patinha
   b.box([0.3, 0.34, 0.015], { at: [0.34, 1.68, 0.095], color: '#FFF9EC', rot: [0, 0, -0.08] });
@@ -123,6 +130,9 @@ export function drawCoffeeMaker(b: PartBuilder) {
     b.cyl(0.09, 0.075, 0.16, { at: [x, 0, 0.14], color, mat: 'satin' });
     b.cyl(0.075, 0.075, 0.01, { at: [x, 0.155, 0.14], color: '#3B2518' });
     b.torus(0.05, 0.014, { at: [x + 0.1, 0.09, 0.14], color, mat: 'satin' });
+    // Chantilly do mocha
+    b.ball(0.07, { at: [x, 0.15, 0.14], color: '#FFFDF6', scale: [1, 0.7, 1], seg: 12 });
+    b.ball(0.04, { at: [x, 0.23, 0.14], color: '#FFFDF6', seg: 10 });
   }
 }
 
@@ -134,7 +144,14 @@ export function drawSweets(b: PartBuilder) {
   b.cyl(0.29, 0.29, 0.05, { at: [0, 0.39, 0], color: '#FBE3DA', seg: 28 });
   for (let i = 0; i < 6; i++) b.ball(0.04, { at: [Math.cos(i) * 0.19, 0.43, Math.sin(i) * 0.19], color: '#C9364B', seg: 8 });
   b.cyl(0.22, 0.17, 0.04, { at: [0.55, 0, 0.16], color: '#FFFDF6', seg: 24 });
-  for (let i = 0; i < 5; i++) b.ball(0.065, { at: [0.55 + Math.cos(i * 1.26) * 0.11, 0.035, 0.16 + Math.sin(i * 1.26) * 0.11], color: i % 2 ? '#5A3524' : PINK, seg: 10 });
+  for (let i = 0; i < 5; i++) b.ball(0.065, { at: [0.55 + Math.cos(i * 1.26) * 0.11, 0.035, 0.16 + Math.sin(i * 1.26) * 0.11], color: i % 2 ? '#4A2530' : PINK, seg: 10 });
+  // Sorvete com confeitos e batatinha
+  b.cyl(0.14, 0.08, 0.14, { at: [1.02, 0, 0.2], color: '#FFFDF6', mat: 'satin' });
+  b.ball(0.12, { at: [0.98, 0.1, 0.2], color: '#4A2530' });
+  b.ball(0.1, { at: [1.08, 0.12, 0.22], color: '#F7E9CF' });
+  for (const [x, y, z, color] of [[0.94, 0.31, 0.24, '#D9A32F'], [1.02, 0.3, 0.28, '#C9364B'], [1.1, 0.3, 0.27, '#3C2446'], [1, 0.33, 0.17, '#D9A32F']] as const) b.ball(0.022, { at: [x, y, z], color, seg: 8 });
+  b.cyl(0.13, 0.08, 0.2, { at: [0.95, 0, -0.16], color: GOLD, seg: 18 });
+  for (let i = 0; i < 9; i++) b.box([0.03, 0.2, 0.03], { at: [0.95 + Math.cos(i * 2.1) * 0.07, 0.12 + (i % 3) * 0.025, -0.16 + Math.sin(i * 2.1) * 0.07], color: '#EBC66B', rot: [Math.sin(i) * 0.2, 0, Math.cos(i) * 0.2] });
 }
 
 /** Mesa de trabalho com computador, caderno e luminária. */
@@ -150,7 +167,7 @@ export function drawWorkDesk(b: PartBuilder) {
   b.cyl(0.08, 0.07, 0.15, { at: [0.6, 0.87, 0.2], color: PINK, mat: 'satin' });
   b.cyl(0.066, 0.066, 0.01, { at: [0.6, 1.012, 0.2], color: '#3B2518' });
   b.box([0.3, 0.03, 0.4], { at: [-0.85, 0.87, 0.12], color: TEAL, rot: [0, 0.25, 0], r: 0.01 });
-  for (let i = 0; i < 4; i++) b.box([0.12, 0.12, 0.012], { at: [0.62 + (i % 2) * 0.16, 1.12 + Math.floor(i / 2) * 0.16, -0.42], color: [HONEY, PINK, '#A9D3C6', CORAL][i] });
+  for (let i = 0; i < 4; i++) b.box([0.12, 0.12, 0.012], { at: [0.62 + (i % 2) * 0.16, 1.12 + Math.floor(i / 2) * 0.16, -0.42], color: [HONEY, PINK, '#8E1B32', CORAL][i] });
   // Cadeira
   b.group([-0.1, 0, 0.95], 0.35, () => {
     b.cyl(0.33, 0.33, 0.1, { at: [0, 0.46, 0], color: PINK, seg: 28 });
@@ -166,9 +183,9 @@ export function drawKeys(b: PartBuilder) {
   establishments.forEach(({ accent }, i) => {
     const x = -0.69 + i * 0.23;
     b.cyl(0.02, 0.02, 0.09, { at: [x, 2.8, 0.09], color: GOLD, rot: [Math.PI / 2, 0, 0], seg: 8 });
-    b.torus(0.06, 0.018, { at: [x, 2.71, 0.11], color: '#E8CF9A', mat: 'satin' });
-    b.box([0.028, 0.22, 0.02], { at: [x, 2.42, 0.11], color: '#E8CF9A', mat: 'satin' });
-    for (const y of [2.44, 2.5]) b.box([0.05, 0.02, 0.02], { at: [x + 0.035, y, 0.11], color: '#E8CF9A', mat: 'satin' });
+    b.torus(0.06, 0.018, { at: [x, 2.71, 0.11], color: '#E6DCEC', mat: 'satin' });
+    b.box([0.028, 0.22, 0.02], { at: [x, 2.42, 0.11], color: '#E6DCEC', mat: 'satin' });
+    for (const y of [2.44, 2.5]) b.box([0.05, 0.02, 0.02], { at: [x + 0.035, y, 0.11], color: '#E6DCEC', mat: 'satin' });
     b.box([0.12, 0.15, 0.025], { at: [x, 2.24, 0.1], color: accent, r: 0.01 });
   });
 }
@@ -183,23 +200,79 @@ export function drawMirror(b: PartBuilder) {
   for (const x of [-0.34, 0.34]) b.box([0.08, 0.14, 0.4], { at: [x, 0, 0], color: GOLD, r: 0.02 });
 }
 
-/** Molduras na parede com desenhos dos gatos, do café e do coração. */
+/** Parede de fotos: centro (x, y) e largura de cada quadro. */
+export const photoWall = [
+  { image: 'quadroGatos', x: 0, y: 3.9, w: 1.05 },
+  { image: 'quadroPrada', x: -0.96, y: 2.95, w: 0.5 },
+  { image: 'quadroNaruto', x: -0.32, y: 2.95, w: 0.5 },
+  { image: 'quadroBts', x: 0.32, y: 2.95, w: 0.5 },
+  { image: 'quadroPirata', x: 0.96, y: 2.95, w: 0.5 }
+] as const;
+
+/** Retrato da Paloma na parede: abre o "Sobre mim". */
+export function drawPortraitFrame(b: PartBuilder) {
+  const w = 0.95;
+  const h = w / photos.sobreMim.ratio;
+  b.box([w + 0.2, h + 0.2, 0.08], { at: [0, 3.95 - h - 0.1, 0], color: GOLD, r: 0.03 });
+  b.box([w + 0.08, h + 0.08, 0.09], { at: [0, 3.95 - h - 0.04, 0], color: CREAM, r: 0.01 });
+}
+
 export function drawPhotos(b: PartBuilder) {
-  for (const [x, y, w, h, color] of [[-0.72, 2.3, 0.7, 0.86, '#FBE6D6'], [0.1, 2.62, 0.74, 0.56, '#DCEBE2'], [0.1, 1.98, 0.74, 0.5, '#FCE0B4'], [0.86, 2.2, 0.6, 0.8, '#F6D3DC']] as const) {
-    b.box([w, h, 0.07], { at: [x, y, 0], color: GOLD, r: 0.02 });
-    b.box([w - 0.12, h - 0.12, 0.02], { at: [x, y + 0.06, 0.035], color });
+  photoWall.forEach(({ image, x, y, w }, i) => {
+    const h = w / photos[image].ratio;
+    b.box([w + 0.12, h + 0.12, 0.06], { at: [x, y - h - 0.06, 0], color: i === 0 ? PINK : i % 2 ? GOLD : TEAL, r: 0.015 });
+  });
+}
+
+/** Álbum aberto num suporte, com retratos colados e fita marcando a página. */
+export function drawStoryAlbum(b: PartBuilder) {
+  b.cyl(0.3, 0.38, 0.07, { at: [0, 0, 0], color: DARK, seg: 28 });
+  b.cyl(0.06, 0.08, 0.9, { at: [0, 0.05, 0], color: WOOD });
+  b.box([1.5, 0.06, 1], { at: [0, 0.98, 0], color: '#5A2B36', rot: [0.42, 0, 0], r: 0.02 });
+  b.box([1.5, 0.08, 0.06], { at: [0, 0.82, 0.48], color: GOLD, r: 0.02 });
+  for (const side of [-1, 1]) {
+    b.box([0.68, 0.07, 0.86], { at: [side * 0.345, 1.04, 0.01], color: '#FFFDF6', rot: [0.42, 0, 0], r: 0.02 });
+    for (const [row, color] of [[-0.2, side < 0 ? TEAL : CORAL], [0.2, side < 0 ? ROSE : DARK]] as const) {
+      const lift = (z: number) => 1.11 - z * 0.447;
+      b.box([0.28, 0.02, 0.28], { at: [side * 0.18, lift(row), row], color, rot: [0.42, 0, 0] });
+      for (let i = 0; i < 3; i++) b.box([0.2 - i * 0.03, 0.02, 0.025], { at: [side * 0.48, lift(row - 0.08 + i * 0.075), row - 0.08 + i * 0.075], color: '#8C7F8F', rot: [0.42, 0, 0] });
+    }
   }
-  // Gato
-  b.ball(0.16, { at: [-0.72, 2.44, 0.05], color: '#E8984C', scale: [1, 1.1, 0.15] });
-  b.ball(0.12, { at: [-0.72, 2.74, 0.05], color: '#E8984C', scale: [1.1, 0.95, 0.15] });
-  for (const side of [-1, 1]) b.cyl(0, 0.05, 0.1, { at: [-0.72 + side * 0.08, 2.93, 0.05], color: '#E8984C', seg: 4, scale: [1, 1, 0.2] });
-  // Montanha, xícara e coração
-  b.cyl(0, 0.2, 0.26, { at: [0.02, 2.74, 0.055], color: TEAL, seg: 3, scale: [1, 1, 0.08] });
-  b.ball(0.06, { at: [0.3, 2.92, 0.05], color: HONEY, scale: [1, 1, 0.2] });
-  b.box([0.2, 0.16, 0.02], { at: [0.08, 2.14, 0.05], color: CORAL, r: 0.008 });
-  b.torus(0.05, 0.016, { at: [0.21, 2.22, 0.055], color: CORAL, scale: [1, 1, 0.4] });
-  for (const side of [-1, 1]) b.ball(0.08, { at: [0.86 + side * 0.06, 2.56, 0.05], color: '#C9364B', scale: [1, 1, 0.2] });
-  b.box([0.14, 0.14, 0.015], { at: [0.86, 2.5, 0.052], color: '#C9364B', rot: [0, 0, Math.PI / 4] });
+  b.box([0.06, 0.012, 0.34], { at: [0.03, 0.72, 0.53], color: CORAL, rot: [1.4, 0, 0] });
+}
+
+/** Mala de viagem com chapéu de palha e óculos escuros. */
+export function drawSuitcase(b: PartBuilder) {
+  b.box([0.92, 0.84, 0.4], { at: [0, 0.1, 0], color: CORAL, r: 0.08, mat: 'satin' });
+  for (const x of [-0.3, -0.1, 0.1, 0.3]) b.box([0.035, 0.78, 0.42], { at: [x, 0.13, 0], color: GOLD, r: 0.012 });
+  for (const x of [-0.45, 0.45]) for (const y of [0.1, 0.86]) b.box([0.1, 0.1, 0.42], { at: [x, y, 0], color: DARK, r: 0.03 });
+  for (const x of [-0.34, 0.34]) for (const z of [-0.13, 0.13]) b.ball(0.06, { at: [x, 0, z], color: DARK, seg: 10 });
+  for (const x of [-0.17, 0.17]) b.cyl(0.018, 0.018, 0.36, { at: [x, 0.93, -0.16], color: CHROME, mat: 'satin' });
+  b.box([0.42, 0.05, 0.07], { at: [0, 1.27, -0.16], color: DARK, r: 0.02 });
+  b.cyl(0.36, 0.36, 0.025, { at: [0.06, 0.95, 0.1], color: '#E6DCEC', seg: 32 });
+  b.cyl(0.17, 0.2, 0.16, { at: [0.06, 0.97, 0.1], color: '#E6DCEC', seg: 24 });
+  b.cyl(0.203, 0.206, 0.045, { at: [0.06, 0.975, 0.1], color: DARK, seg: 24 });
+  for (const x of [-0.14, 0.14]) b.box([0.22, 0.12, 0.03], { at: [x, 0.6, 0.23], color: DARK, r: 0.012, mat: 'satin' });
+  b.box([0.1, 0.03, 0.03], { at: [0, 0.66, 0.23], color: DARK });
+}
+
+/** A caverna do Oruin: toca de tecido com a entrada virada para +z. */
+export function drawCatCave(b: PartBuilder) {
+  b.cyl(0.62, 0.66, 0.1, { at: [0, 0, 0], color: '#4A2530', seg: 32 });
+  b.ball(0.62, { at: [0, 0, -0.05], color: TEAL, scale: [1, 0.86, 1], seg: 28 });
+  b.ball(0.43, { at: [0, 0.06, 0.22], color: DARK, scale: [1, 0.92, 0.88], seg: 24 });
+  b.torus(0.41, 0.05, { at: [0, 0.46, 0.5], color: CORAL, rot: [-0.24, 0, 0] });
+  b.cyl(0.42, 0.42, 0.08, { at: [0, 0.06, 0.46], color: '#F0DEE2', seg: 28 });
+}
+
+/** Potinhos do Kukki, já quase vazios, e um petisco ao lado. */
+export function drawBowls(b: PartBuilder) {
+  b.box([0.86, 0.03, 0.46], { at: [0, 0, 0], color: ROSE, r: 0.012 });
+  for (const [x, color] of [[-0.2, '#5A2B36'], [0.2, '#DCEAEC']] as const) {
+    b.cyl(0.17, 0.13, 0.11, { at: [x, 0.03, 0], color: DARK, seg: 24, mat: 'satin' });
+    b.cyl(0.145, 0.145, 0.01, { at: [x, 0.132, 0], color, seg: 24 });
+  }
+  b.box([0.09, 0.015, 0.3], { at: [0.62, 0, 0.1], color: CORAL, rot: [0, 0.5, 0], r: 0.006 });
 }
 
 /** Móvel da vitrola. O disco é outra peça, para girar. */
@@ -207,7 +280,7 @@ export function drawRecordPlayer(b: PartBuilder) {
   b.box([1.4, 0.62, 0.62], { at: [0, 0.16, 0], color: WOOD, r: 0.04 });
   for (const x of [-0.58, 0.58]) for (const z of [-0.2, 0.2]) b.cyl(0.04, 0.03, 0.18, { at: [x, 0, z], color: DARK });
   for (let i = 0; i < 11; i++) b.box([0.045, 0.42, 0.4], { at: [-0.56 + i * 0.06, 0.26, 0.12], color: [CORAL, TEAL, HONEY, PINK, CREAM][i % 5] });
-  b.box([0.56, 0.46, 0.02], { at: [0.34, 0.24, 0.31], color: '#8A5A36', r: 0.01 });
+  b.box([0.56, 0.46, 0.02], { at: [0.34, 0.24, 0.31], color: '#5A2B36', r: 0.01 });
   b.box([0.86, 0.14, 0.56], { at: [-0.12, 0.78, 0], color: CORAL, r: 0.04 });
   b.cyl(0.018, 0.018, 0.3, { at: [0.2, 0.86, 0.02], color: CHROME, rot: [Math.PI / 2, 0, 0.35], mat: 'satin' });
   b.cyl(0.05, 0.05, 0.08, { at: [0.22, 0.91, -0.14], color: CHROME, mat: 'satin' });
@@ -232,7 +305,7 @@ export function drawBed(b: PartBuilder) {
   b.box([2.5, 0.3, 2.1], { at: [0, 0.12, 0], color: WOOD, r: 0.05 });
   b.box([0.14, 1.25, 2.2], { at: [-1.24, 0.05, 0], color: WOOD, r: 0.06 });
   b.box([2.36, 0.3, 1.96], { at: [0.03, 0.4, 0], color: '#FFF9EC', r: 0.1 });
-  const patch = [ROSE, '#A9D3C6', HONEY, PINK, CREAM];
+  const patch = [ROSE, '#8E1B32', HONEY, PINK, CREAM];
   for (let i = 0; i < 4; i++) for (let k = 0; k < 5; k++) b.box([0.41, 0.07, 0.41], { at: [-0.18 + i * 0.41, 0.67, -0.82 + k * 0.41], color: patch[(i * 2 + k) % 5], r: 0.03 });
   b.box([1.66, 0.36, 0.06], { at: [0.44, 0.36, 1.02], color: ROSE, r: 0.03 });
   for (const z of [-0.48, 0.48]) b.box([0.5, 0.2, 0.8], { at: [-0.84, 0.68, z], color: '#FFFDF6', r: 0.09 });
@@ -242,15 +315,15 @@ export function drawBed(b: PartBuilder) {
 
 /** Barra de pole com base, colchonete e fita: a fita mostra o giro. */
 export function drawPole(b: PartBuilder) {
-  b.cyl(1.2, 1.2, 0.09, { at: [0, 0, 0], color: '#B97A95', seg: 48 });
-  b.cyl(1.06, 1.06, 0.02, { at: [0, 0.09, 0], color: '#D79DB3', seg: 48 });
+  b.cyl(1.2, 1.2, 0.09, { at: [0, 0, 0], color: '#3C2446', seg: 48 });
+  b.cyl(1.06, 1.06, 0.02, { at: [0, 0.09, 0], color: '#F0DEE2', seg: 48 });
   b.cyl(0.28, 0.34, 0.06, { at: [0, 0.1, 0], color: CHROME, mat: 'satin', seg: 32 });
   b.cyl(0.045, 0.045, 3.6, { at: [0, 0.12, 0], color: '#EEF1F2', mat: 'satin' });
   b.ball(0.09, { at: [0, 3.66, 0], color: CHROME, mat: 'satin' });
   for (let i = 0; i < 46; i++) {
     const angle = i * 0.36;
     const radius = 0.1 + (i / 46) * 0.46;
-    b.box([0.13, 0.1, 0.025], { at: [Math.cos(angle) * radius, 3.4 - i * 0.045, Math.sin(angle) * radius], rot: [0, -angle + Math.PI / 2, 0.12], color: i % 8 < 4 ? PINK : '#F3B4C4' });
+    b.box([0.13, 0.1, 0.025], { at: [Math.cos(angle) * radius, 3.4 - i * 0.045, Math.sin(angle) * radius], rot: [0, -angle + Math.PI / 2, 0.12], color: i % 8 < 4 ? PINK : '#8E1B32' });
   }
   for (let i = 0; i < 5; i++) {
     const angle = (i / 5) * Math.PI * 2;
@@ -261,14 +334,14 @@ export function drawPole(b: PartBuilder) {
 /** Mural com os sete endereços do universo. */
 export function drawBoard(b: PartBuilder) {
   b.box([2.7, 1.9, 0.1], { at: [0, 1.6, 0], color: WOOD, r: 0.05 });
-  b.box([2.5, 1.7, 0.04], { at: [0, 1.7, 0.05], color: '#E7C79C', r: 0.01 });
+  b.box([2.5, 1.7, 0.04], { at: [0, 1.7, 0.05], color: '#E6DCEC', r: 0.01 });
 }
 
 export function drawBookshelf(b: PartBuilder) {
-  b.box([1.8, 2.6, 0.08], { at: [0, 0, -0.22], color: '#A06D42' });
+  b.box([1.8, 2.6, 0.08], { at: [0, 0, -0.22], color: '#5A2B36' });
   for (const x of [-0.88, 0.88]) b.box([0.09, 2.6, 0.5], { at: [x, 0, 0], color: WOOD, r: 0.02 });
   for (const y of [0, 0.66, 1.32, 1.96, 2.54]) b.box([1.8, 0.08, 0.5], { at: [0, y, 0], color: WOOD, r: 0.02 });
-  const colors = [CORAL, TEAL, HONEY, '#7A9CC6', CREAM, '#8E6FB0', PINK];
+  const colors = [CORAL, TEAL, HONEY, '#3C2446', CREAM, '#14100E', PINK];
   [0.08, 0.74, 1.4].forEach((y, shelf) => {
     let x = -0.8;
     while (x < (shelf === 1 ? 0.1 : 0.66)) {
@@ -340,7 +413,7 @@ export const drawAddresses: Draw2D = (ctx, w, h, fonts) => {
     ctx.fillStyle = '#FFF9EC';
     ctx.font = `700 ${ch * 0.34}px ${fonts.display}`;
     ctx.fillText(number, 0, -ch * 0.17);
-    ctx.fillStyle = '#3B2A20';
+    ctx.fillStyle = '#4A2530';
     ctx.font = `700 ${ch * 0.19}px ${fonts.body}`;
     ctx.fillText(name, 0, ch * 0.28, cw * 0.9);
     ctx.fillStyle = '#C9364B';
@@ -351,12 +424,12 @@ export const drawAddresses: Draw2D = (ctx, w, h, fonts) => {
 
 /** Tela do computador: um site em construção. */
 export const drawDeskScreen: Draw2D = (ctx, w, h) => {
-  ctx.fillStyle = '#0E4A3C'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#14100E'; ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = '#FFF9EC'; ctx.fillRect(w * 0.05, h * 0.08, w * 0.55, h * 0.84);
-  ctx.fillStyle = '#E2856E'; ctx.fillRect(w * 0.09, h * 0.16, w * 0.47, h * 0.3);
-  ctx.fillStyle = '#C9BBA6';
+  ctx.fillStyle = '#8E1B32'; ctx.fillRect(w * 0.09, h * 0.16, w * 0.47, h * 0.3);
+  ctx.fillStyle = '#D9C6DE';
   for (const y of [0.54, 0.63, 0.72]) ctx.fillRect(w * 0.09, h * y, w * (0.47 - (y - 0.54) * 0.9), h * 0.045);
-  ['#8BF3D0', '#F2C230', '#F0A7B2', '#8BF3D0', '#FFF9EC', '#F2C230', '#8BF3D0'].forEach((color, i) => {
+  ['#8E1B32', '#F0DEE2', '#F0A7B2', '#8E1B32', '#FFF9EC', '#F0DEE2', '#8E1B32'].forEach((color, i) => {
     ctx.fillStyle = color; ctx.fillRect(w * (0.65 + (i % 3) * 0.03), h * (0.12 + i * 0.115), w * (0.24 - (i % 3) * 0.05), h * 0.05);
   });
 };

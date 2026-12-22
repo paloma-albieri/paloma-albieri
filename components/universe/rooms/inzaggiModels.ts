@@ -79,8 +79,11 @@ function post(b: PartBuilder, x: number, z: number, from: number, to: number) {
   for (let y = from + 0.08; y < to - 0.04; y += 0.1) b.torus(0.112, 0.022, { at: [x, y, z], color: '#C9A56E', rot: [Math.PI / 2, 0, 0] });
 }
 
+/** A mesma torre, em dourado, na casa da Paloma. */
+export const drawHomeTower = (b: PartBuilder) => drawTower(b, '#B49A5F');
+
 /** Torre com arranhador e casinha. */
-export function drawTower(b: PartBuilder) {
+export function drawTower(b: PartBuilder, accent: string = CORAL) {
   b.box([1.7, 0.12, 1.3], { at: [0, 0, 0], color: PLUSH, r: 0.05 });
   post(b, -0.6, -0.35, 0.12, 2.3);
   post(b, 0.6, -0.35, 0.12, 1.5);
@@ -88,11 +91,11 @@ export function drawTower(b: PartBuilder) {
   // Casinha
   b.box([1, 0.72, 0.8], { at: [0.25, 0.12, 0.15], color: PLUSH, r: 0.1 });
   b.cyl(0.26, 0.26, 0.03, { at: [0.25, 0.46, 0.55], color: '#4A3517', rot: [Math.PI / 2, 0, 0], seg: 28 });
-  b.torus(0.27, 0.035, { at: [0.25, 0.475, 0.565], color: CORAL });
+  b.torus(0.27, 0.035, { at: [0.25, 0.475, 0.565], color: accent });
   // Plataformas
-  b.box([0.95, 0.1, 0.75], { at: [-0.45, 0.85, 0.15], color: CORAL, r: 0.045 });
+  b.box([0.95, 0.1, 0.75], { at: [-0.45, 0.85, 0.15], color: accent, r: 0.045 });
   b.box([1, 0.1, 0.75], { at: [0.45, 1.5, -0.2], color: PLUSH, r: 0.045 });
-  b.cyl(0.52, 0.52, 0.1, { at: [-0.5, 2.3, -0.3], color: CORAL, seg: 32 });
+  b.cyl(0.52, 0.52, 0.1, { at: [-0.5, 2.3, -0.3], color: accent, seg: 32 });
   b.torus(0.5, 0.09, { at: [-0.5, 2.42, -0.3], color: PLUSH, rot: [Math.PI / 2, 0, 0] });
   // Bolinha pendurada
   b.cyl(0.01, 0.01, 0.36, { at: [0.8, 1.14, 0.1], color: GOLD, seg: 6 });

@@ -3,13 +3,15 @@
 import { useEffect, useState } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { photos } from '@/lib/universe/photos';
 import type { Vec3 } from '@/lib/universe/types';
 
 /** Imagens oficiais enviadas pela Paloma. `ratio` = largura ÷ altura do arquivo. */
 export const brandImages = {
   kukki: { url: '/assets/universo/kukki-paper.webp', ratio: 1200 / 355 },
   inzaggi: { url: '/assets/universo/inzaggi.webp', ratio: 374 / 138 },
-  allIn: { url: '/assets/universo/pokercat-all-in.webp', ratio: 1 }
+  allIn: { url: '/assets/universo/pokercat-all-in.webp', ratio: 1 },
+  ...photos
 } as const;
 
 /** Imagem num plano, sempre na proporção original. `crop` = [início, altura] da faixa vertical visível, de 0 a 1 a partir do topo. */

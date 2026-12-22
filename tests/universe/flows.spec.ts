@@ -76,18 +76,136 @@ test('Quem é a Paloma: entrar na casinha, mexer nos objetos e conhecer a Paloma
   await page.mouse.click(house.x, house.y);
   await expect(page).toHaveURL(/quem-e-a-paloma/);
   await waitScene(page, 'quem');
-  for (const [id, text] of [['geladeira', 'Tem bolo, docinhos e o petisco dos gatos!'], ['cafeteira', 'Café quentinho saindo! Aceita uma xícara?'], ['paloma-casa', 'Bem-vindo à minha casinha! Café, gatos e pole — tudo eu.'], ['pole', 'Girando! O processo também é diversão.'], ['gato-casa', 'Miau! (ele aprovou a visita)']]) {
+  for (const [id, text] of [['geladeira', 'Tem bolo, docinhos e o petisco dos gatos!'], ['cafeteira', 'Café mocha quentinho, com chantilly. O meu preferido!'], ['paloma-casa', 'Bem-vindo à minha casinha! Café, gatos e pole — tudo eu.'], ['pole', 'Girando! O processo também é diversão.'], ['gato-casa', 'Miau! (ele aprovou a visita)']]) {
     const spot = await locate(page, id);
     await page.mouse.click(spot.x, spot.y);
     await expect(page.getByText(text).first()).toBeVisible();
+    // Alguns objetos também abrem um painel: fecha antes do próximo clique
+    if (await page.getByRole('dialog').count()) await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
   }
-  const mirror = await locate(page, 'espelho');
-  await page.mouse.click(mirror.x, mirror.y);
+  const shelf = await locate(page, 'estante-livros');
+  await page.mouse.click(shelf.x, shelf.y);
   const panel = page.getByRole('dialog', { name: 'Autenticidade não é enfeite. É estratégia.' });
   await expect(panel).toContainText('a minha primeira cliente sou eu mesma');
   await expect(panel).not.toContainText('*');
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}/quem-e-a-paloma?debug=1`);
+  await waitScene(page, 'quem');
+  for (const [id, title, text] of [
+    ['album-historia', 'Um pouco do meu caminho', 'o meu coração é de Piracicaba'],
+    ['gato-oruin', 'Oruin, o modo caverna', 'Hmpf. Pode olhar. De longe.'],
+    ['gato-maron', 'Maron, o equilíbrio', 'dorme grudadinho em mim'],
+    ['gato-casa', 'Kukki, o modo sou da galera', 'morto de fome'],
+    ['mala', 'Estrada e descanso', 'dormir ao ar livre'],
+    ['pole', 'Força e calma', 'a minha confiança cresceu']
+  ]) {
+    const spot = await locate(page, id);
+    await page.mouse.click(spot.x, spot.y);
+    const panel = page.getByRole('dialog', { name: title });
+    await expect(panel).toContainText(text);
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+  }
+  const wall = await locate(page, 'fotos');
+  await page.mouse.click(wall.x, wall.y);
+  const photo = page.getByRole('dialog').getByRole('img', { name: /Kukki, Oruin e Maron sentados/ });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  const portrait = await locate(page, 'retrato-sobre-mim');
+  await page.mouse.click(portrait.x, portrait.y);
+  const about = page.getByRole('dialog', { name: 'Sobre mim' });
+  await expect(about).toContainText('Sou brasileira e moro no Japão');
+  await expect(about.getByRole('img', { name: /Paloma olhando por cima do ombro/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  const player = await locate(page, 'toca-discos');
+  for (const line of ['Essa toda Army conhece 💜', 'Cala boooooca, Ferrugeeeeem']) {
+    await page.mouse.click(player.x, player.y);
+    await expect(page.getByText(line).first()).toBeVisible();
+  }
+  await expect(page.getByRole('switch', { name: 'Vitrola' })).toHaveAttribute('aria-checked', 'true');
+  const mirror = await locate(page, 'espelho');
+  await page.mouse.click(mirror.x, mirror.y);
+  const hair = page.getByRole('dialog', { name: 'Meu cabelo sempre está mudando' });
+  await expect(hair.getByRole('button', { name: 'Pontas vinho' })).toHaveAttribute('aria-pressed', 'true');
+  await hair.getByRole('button', { name: 'Mechas azuis' }).click();
+  await expect(hair.getByRole('button', { name: 'Mechas azuis' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(hair.getByRole('button', { name: 'Pontas vinho' })).toHaveAttribute('aria-pressed', 'false');
+  expect(errors).toEqual([]);
+});
+
+test('página da Paloma: os dois lados, com as fotos sem fundo', async ({ page }) => {
+  await open(page, `${CITY}/quem-e-a-paloma`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Nunca fui de fazer uma coisa só.' })).toBeAttached();
+  await expect(page.getByRole('heading', { level: 3, name: /Força\s+e\s+Calma/i })).toBeAttached();
+  for (const name of [/Paloma sentada, de blazer/, /Kukki, Oruin e Maron/]) {
+    const photo = page.getByRole('img', { name });
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('página da Paloma: as fotos ganham vida uma vez e terminam na foto final', async ({ page }) => {
+  await open(page, `${CITY}/quem-e-a-paloma`);
+  for (const [name, clip] of [[/Paloma sentada, de blazer/, 'moeda-caindo'], [/Kukki, Oruin e Maron/, 'gatos-entrada']] as const) {
+    const box = page.locator('[data-phase]').filter({ has: page.getByRole('img', { name }) });
+    const loaded = page.waitForResponse((response) => response.url().includes(clip) && response.ok());
+    await box.scrollIntoViewIfNeeded();
+    await loaded;
+    await expect(box).toHaveAttribute('data-phase', 'playing');
+    await expect(box).toHaveAttribute('data-phase', 'still');
+    await expect(box.locator('img')).toHaveCount(1);
+  }
+});
+
+test('página da Paloma: com movimento reduzido, só as fotos', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const clips: string[] = [];
+  page.on('request', (request) => { if (/moeda-caindo|gatos-entrada/.test(request.url())) clips.push(request.url()); });
+  await open(page, `${CITY}/quem-e-a-paloma`);
+  await page.getByRole('img', { name: /Kukki, Oruin e Maron/ }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  expect(clips).toEqual([]);
+  for (const box of await page.locator('[data-phase]').all()) await expect(box).toHaveAttribute('data-phase', 'still');
+});
+
+test('casa da Paloma: cômodos, interruptores e os gatos que atendem ao chamado', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}/quem-e-a-paloma?debug=1`);
+  await waitScene(page, 'quem');
+  const rooms = page.getByRole('navigation', { name: 'Cômodos da casa' });
+  await rooms.getByRole('button', { name: 'Escritório' }).click();
+  await expect(page.getByText('Mural, computador e as ideias virando projeto.')).toBeVisible();
+  await expect(rooms.getByRole('button', { name: 'Escritório' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Redefinir câmera' }).click();
+  await expect(rooms.getByRole('button', { name: 'Casa toda' })).toHaveAttribute('aria-pressed', 'true');
+
+  for (const name of ['Noite', 'Vitrola']) {
+    const toggle = page.getByRole('switch', { name });
+    await expect(toggle).toHaveAttribute('aria-checked', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  }
+  await expect(page.locator('[data-scene="quem"]')).toHaveAttribute('data-night', 'true');
+  await page.getByRole('switch', { name: 'Vitrola' }).click();
+
+  const kukki = await position(page, 'corrida-#E5A05A');
+  await page.getByRole('button', { name: 'Chamar os gatos' }).click();
+  await expect(page.getByText('Kukki! Oruin! Maron! Petisco!').first()).toBeVisible();
+  await expect.poll(async () => {
+    const now = await position(page, 'corrida-#E5A05A');
+    return Math.hypot(now![0] - kukki![0], now![2] - kukki![2]);
+  }).toBeGreaterThan(0.8);
   expect(errors).toEqual([]);
 });
 

@@ -5,6 +5,7 @@ import { mapContent, pages, POKERCAT_INSTAGRAM, products } from '@/lib/universe/
 import { establishments, hrefFor, UNIVERSE_PATH } from '@/lib/universe/establishments';
 import type { ContentSection, Establishment, TitledText } from '@/lib/universe/types';
 import { ContactButton } from './ContactButton';
+import { QuemPage } from './QuemPage';
 import { RichText } from './RichText';
 import styles from './universe.module.css';
 
@@ -45,8 +46,9 @@ export function MapContent() {
 
 export function EstablishmentContent({ establishment }: { establishment: Establishment }) {
   const { key } = establishment;
+  if (key === 'quem') return <QuemPage contact={establishment.contact} />;
   const page = pages[key];
-  const cta = key === 'ugc' ? 'Trabalhar comigo' : key === 'quem' || key === 'kukki' ? 'Falar comigo' : 'Pedir orçamento';
+  const cta = key === 'ugc' ? 'Trabalhar comigo' : key === 'kukki' ? 'Falar comigo' : 'Pedir orçamento';
   // Loja e canal têm destino próprio; os serviços levam ao contato.
   const external = key === 'inzaggi' ? { href: 'https://inzaggistore.com', hero: 'Comprar na loja', end: 'Ir para a INZAGGI Store' }
     : key === 'pokercat' ? { href: POKERCAT_INSTAGRAM, hero: 'Acompanhar no Instagram', end: 'Abrir @all_in_pokercat' } : null;
@@ -70,7 +72,7 @@ export function EstablishmentContent({ establishment }: { establishment: Establi
         <p><RichText text={page.cta.text} /></p>
         {external
           ? <a className={styles.button} href={external.href} target="_blank" rel="noopener noreferrer">{external.end} ↗</a>
-          : <ContactButton topic={establishment.contact} className={styles.button}>{key === 'quem' ? 'Pedir orçamento' : cta}</ContactButton>}
+          : <ContactButton topic={establishment.contact} className={styles.button}>{cta}</ContactButton>}
       </section>
     </article>
   );

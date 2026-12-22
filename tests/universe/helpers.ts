@@ -11,7 +11,15 @@ export async function waitScene(page: Page, scene: 'city' | 'quem' | 'social' | 
 
 /** Coordenada real na tela de um objeto da cena (depende de ?debug=1). */
 export async function locate(page: Page, id: string) {
-  const point = await page.evaluate((name) => window.__universe?.locate(name) ?? null, id);
+  // A câmera pode estar em movimento (chegada à casa, passeio pelos cômodos): espera ela parar.
+  const read = () => page.evaluate((name) => window.__universe?.locate(name) ?? null, id);
+  let point = await read();
+  for (let i = 0; i < 40 && point; i++) {
+    await page.waitForTimeout(80);
+    const again = await read();
+    if (again && Math.hypot(again.x - point.x, again.y - point.y) < 0.5) { point = again; break; }
+    point = again;
+  }
   expect(point, `objeto ${id} na tela`).not.toBeNull();
   return point!;
 }

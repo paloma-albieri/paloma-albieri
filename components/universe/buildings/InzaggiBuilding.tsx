@@ -20,7 +20,7 @@ export function InzaggiBuilding() {
       <Blockout draw={drawBuilding} seed={53} />
       <ImagePlane image="inzaggi" width={2.75} position={[0, 3.36, 2.79]} />
       <CanvasPlane draw={drawPaw} size={[1.3, 1.3]} position={[3.29, 1.95, 0.4]} rotation={[0, Math.PI / 2, 0]} />
-      <group position={[2.1, 4.1, 2.05]} rotation={[0, 0.9, 0]}><Cat coat={coats.cream} sleep /></group>
+      <group position={[2.1, 4.1, 2.05]} rotation={[0, 0.9, 0]}><Cat coat={coats.maron} sleep /></group>
     </>
   );
 }

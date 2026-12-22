@@ -30,7 +30,7 @@ const props: [id: string, content: ReactNode][] = [
   ['camera-ugc', <Blockout key="m" draw={drawStudioCamera} />],
   ['mesa-ugc', <><Blockout draw={drawTalkTable} /><Steam position={[-0.26, 0.8, 0.1]} /></>],
   ['paloma-ugc', <Paloma key="m" objectId="paloma-ugc" />],
-  ['gato-ugc', <Cat key="m" coat={coats.orange} />]
+  ['gato-ugc', <Cat key="m" coat={coats.kukki} />]
 ];
 
 /** Estúdio de UGC: um canto para cada área. Por enquanto só com frases; as três telas esperam os primeiros vídeos. */

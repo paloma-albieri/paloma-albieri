@@ -22,9 +22,9 @@ const products: [id: string, draw: (b: PartBuilder) => void][] = [
 
 /** Gatos que dormem pela loja. Ficam fora dos objetos para sobreviver à troca pelos GLB. */
 const naps: { at: [number, number, number]; turn: number; coat: Coat }[] = [
-  { at: [-4.6, 2.42, -3.5], turn: 0.9, coat: coats.charcoal },
-  { at: [2.9, 0.3, 2.36], turn: 0.7, coat: coats.orange },
-  { at: [-0.35, 3.29, -4.18], turn: 1.4, coat: coats.cream }
+  { at: [-4.6, 2.42, -3.5], turn: 0.9, coat: coats.oruin },
+  { at: [2.9, 0.3, 2.36], turn: 0.7, coat: coats.kukki },
+  { at: [-0.35, 3.29, -4.18], turn: 1.4, coat: coats.maron }
 ];
 
 /** Interior da INZAGGI Store, o mundo dos gatinhos. */
@@ -39,12 +39,12 @@ export default function InzaggiRoom() {
       {products.map(([id, draw]) => <InteractiveObject key={id} def={objectDef('inzaggi', id)}><Blockout draw={draw} /></InteractiveObject>)}
       <InteractiveObject def={objectDef('inzaggi', 'balcao-loja')}><Blockout draw={drawCounter} /></InteractiveObject>
       <InteractiveObject def={objectDef('inzaggi', 'paloma-loja')}><Paloma objectId="paloma-loja" /></InteractiveObject>
-      <InteractiveObject def={objectDef('inzaggi', 'gato-loja')}><Cat coat={coats.cream} /></InteractiveObject>
+      <InteractiveObject def={objectDef('inzaggi', 'gato-loja')}><Cat coat={coats.maron} /></InteractiveObject>
 
       {naps.map(({ at, turn, coat }) => (
         <group key={at.join()} position={at} rotation={[0, turn, 0]}><AssetSlot id="character.cat"><Cat coat={coat} sleep /></AssetSlot></group>
       ))}
-      <WalkingCat route={routes.shopCat} coat={coats.charcoal} />
+      <WalkingCat route={routes.shopCat} coat={coats.oruin} />
       <WalkingNpc route={routes.shopVisitor} look={visitorLook} />
     </>
   );

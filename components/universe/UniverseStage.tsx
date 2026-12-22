@@ -7,11 +7,13 @@ import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { ArrowLeft, Minus, Plus, RotateCcw } from 'lucide-react';
 import { pages } from '@/lib/universe/content';
 import { byKey, bySlug, hrefFor, UNIVERSE_PATH } from '@/lib/universe/establishments';
+import { homeZone } from '@/lib/universe/homeZones';
 import { sceneObjects } from '@/lib/universe/objects';
 import type { SceneId } from '@/lib/universe/types';
 import { roomLoaders } from './rooms/loaders';
 import { useUniverse } from './state/store';
 import { Dialogs } from './ui/Dialogs';
+import { HomeControls } from './ui/HomeControls';
 import styles from './ui/universe.module.css';
 
 const loadCanvas = () => import('./UniverseCanvas');
@@ -57,7 +59,7 @@ function Stage({ scene }: { scene: SceneId }) {
   const [debug, setDebug] = useState(false);
   const [shown, setShown] = useState<SceneId>(scene);
   const [listOpen, setListOpen] = useState(false);
-  const { readyScene, entering, egg, failed, quality, reducedMotion } = useUniverse();
+  const { readyScene, entering, egg, failed, quality, reducedMotion, zone, home } = useUniverse();
   const { setQuality, setReducedMotion, setFailed, setHovered, clearEgg, cancelEntering, camera, interact, openPanel } = useUniverse.getState();
   const ready = readyScene === scene && shown === scene;
   const broken = supported === false || failed;
@@ -125,9 +127,10 @@ function Stage({ scene }: { scene: SceneId }) {
   const city = scene === 'city';
   const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: 'psst… clica nas coisinhas da casa', social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha', pokercat: 'O gato está no ar. Clique no estúdio!', ugc: 'Cada canto é uma área. Clique na sua!', kukki: 'A loja abre em breve. Pode mexer em tudo!' }[scene];
   const objects = sceneObjects[scene];
+  const spot = scene === 'quem' ? homeZone(zone) : null;
 
   return (
-    <section ref={host} className={styles.stage} data-scene={scene} data-ready={ready} data-quality={quality}
+    <section ref={host} className={styles.stage} data-scene={scene} data-ready={ready} data-quality={quality} data-night={scene === 'quem' && home.night}
       aria-label={scene === 'city' ? 'Praça do Universo Paloma em 3D' : `${pages[scene].roomSign} em 3D`}>
       <div className={styles.viewport}>
         {supported && !failed && (
@@ -152,7 +155,9 @@ function Stage({ scene }: { scene: SceneId }) {
                   <ArrowLeft size={18} aria-hidden="true" /> Voltar à praça
                 </Link>
               )}
-              <p className={styles.hint}>{hint}</p>
+              {spot
+                ? <p className={styles.zoneTitle} aria-live="polite"><strong>{spot.name}</strong>{spot.text}</p>
+                : <p className={styles.hint}>{hint}</p>}
             </div>
 
             <div className={styles.cameraButtons} role="group" aria-label="Câmera">
@@ -160,6 +165,8 @@ function Stage({ scene }: { scene: SceneId }) {
               <button type="button" onClick={() => camera('out')} aria-label="Afastar"><Minus size={20} aria-hidden="true" /></button>
               <button type="button" onClick={() => camera('reset')} aria-label="Redefinir câmera"><RotateCcw size={18} aria-hidden="true" /></button>
             </div>
+
+            {scene === 'quem' && ready && <HomeControls />}
 
             <div className={styles.objects}>
               {listOpen && (

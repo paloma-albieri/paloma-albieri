@@ -27,7 +27,9 @@ export function Fridge() {
 /** Disco da vitrola: gira devagar e acelera com o clique. */
 export function Record({ position }: { position: Vec3 }) {
   const disc = useRef<Group>(null);
-  const playing = useActive('toca-discos');
+  const clicked = useActive('toca-discos');
+  const music = useUniverse((s) => s.home.music);
+  const playing = clicked || music;
   const reduced = useUniverse((s) => s.reducedMotion);
   useFrame((_, delta) => { if (disc.current && !reduced) disc.current.rotation.y -= Math.min(delta, 0.1) * (playing ? 7 : 0.8); });
   return <group ref={disc} position={position}><Blockout draw={drawRecord} /></group>;

@@ -18,6 +18,8 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 
 - **Mãe de Pet** deu lugar à **Kukki Paper**, papelaria kawaii para o Japão, em preparação. O nome se escreve exatamente assim. O mascote em 3D segue o logo oficial; o link da loja entra na inauguração.
 - **PokerCat** passou de canal de comentários a canal no YouTube, com aulas, reviews, podcast e produtos digitais em preparação. O apresentador é o **All-in**, o gato tigrado da Paloma.
+- **Paleta oficial:** um acento por endereço, nunca todos juntos. Esmeralda em Sites e Sistemas, rubi em Social Media, dourado em Quem é a Paloma e INZAGGI, ametista em UGC Creator. A casa da Paloma já segue; os outros interiores são recoloridos conforme cada um é aprofundado.
+- **Quem é a Paloma** ganhou história, gatos e "dois lados", escritos a partir das respostas dela. O texto do protótipo continua na seção "O que eu faço". Os três gatos da cidade são os reais.
 - Faltam os endereços do TikTok, do LinkedIn, do YouTube da Paloma e do canal do PokerCat.
 
 ## Diferenças de tom

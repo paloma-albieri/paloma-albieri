@@ -44,8 +44,8 @@ export default function SitesRoom() {
       </InteractiveObject>
       <InteractiveObject def={objectDef('sites', 'mesa-reuniao')}><Blockout draw={drawMeeting} /></InteractiveObject>
       <InteractiveObject def={objectDef('sites', 'robo')}><Robot objectId="robo" /></InteractiveObject>
-      <InteractiveObject def={objectDef('sites', 'gato')}><Cat coat={coats.cream} sleep /></InteractiveObject>
-      <InteractiveObject def={objectDef('sites', 'paloma')}><Paloma objectId="paloma" /></InteractiveObject>
+      <InteractiveObject def={objectDef('sites', 'gato')}><Cat coat={coats.maron} sleep /></InteractiveObject>
+      <InteractiveObject def={objectDef('sites', 'paloma')}><Paloma objectId="paloma" outfit="moletom" /></InteractiveObject>
       <WalkingNpc route={routes.labTeam} look={labLook} />
     </>
   );

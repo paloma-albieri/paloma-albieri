@@ -5,6 +5,7 @@ import { CameraControls } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import CameraControlsImpl from 'camera-controls';
 import { Box3, MathUtils, Vector3 } from 'three';
+import { homeZone } from '@/lib/universe/homeZones';
 import { objectDef } from '@/lib/universe/objects';
 import type { SceneId, Vec3 } from '@/lib/universe/types';
 import { useUniverse } from '../state/store';
@@ -45,8 +46,24 @@ export function CameraRig({ scene }: { scene: SceneId }) {
   const command = useUniverse((s) => s.cameraCommand);
   const entering = useUniverse((s) => s.entering);
   const reduced = useUniverse((s) => s.reducedMotion);
+  const ready = useUniverse((s) => s.readyScene === scene);
+  const zone = useUniverse((s) => (scene === 'quem' ? s.zone : null));
   const view = views[scene];
   const fitZoom = Math.min(width / view.fit[0], height / view.fit[1]);
+  const framed = useRef<string | null>(null);
+
+  /** Leva a câmera ao cantinho em foco ou à casa toda. */
+  const frameZone = (animate: boolean) => {
+    const api = controls.current;
+    const spot = homeZone(useUniverse.getState().zone);
+    if (!api || !spot) return false;
+    // Em tela em pé, aceita cortar as laterais para o cantinho aparecer maior.
+    const wide = width < height ? spot.fit[0] * 0.62 : spot.fit[0];
+    const zoom = Math.min(Math.min(width / wide, height / spot.fit[1]), api.maxZoom);
+    void api.setLookAt(...eye(spot.target, rad(spot.azimuth), rad(spot.polar)), ...spot.target, animate);
+    void api.zoomTo(zoom, animate);
+    return true;
+  };
 
   // Enquadra a cena ao entrar nela e quando a tela muda de tamanho.
   useEffect(() => {
@@ -55,9 +72,43 @@ export function CameraRig({ scene }: { scene: SceneId }) {
     api.minZoom = fitZoom * view.zoom[0];
     api.maxZoom = fitZoom * view.zoom[1];
     api.setBoundary(new Box3(new Vector3(...view.bounds.min), new Vector3(...view.bounds.max)));
+    if (scene === 'quem' && frameZone(false)) return;
     void api.setLookAt(...eye(view.target), ...view.target, false);
     void api.zoomTo(fitZoom, false);
+    // frameZone lê a tela atual; depende das mesmas medidas.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitZoom, view]);
+
+  // A casa abre como uma maquete: a câmera desce girando até o enquadramento.
+  useEffect(() => {
+    const api = controls.current;
+    if (!api || !ready || scene !== 'quem' || reduced) return;
+    void api.setLookAt(...eye(view.target, rad(18), rad(47)), ...view.target, false);
+    void api.zoomTo(fitZoom * 0.82, false);
+    api.smoothTime = 0.9;
+    void api.setLookAt(...eye(view.target), ...view.target, true);
+    void api.zoomTo(fitZoom, true);
+    const timer = window.setTimeout(() => { api.smoothTime = 0.25; }, 2600);
+    return () => { window.clearTimeout(timer); api.smoothTime = 0.25; };
+    // Só na chegada à cena.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, scene]);
+
+  // Passeio pelos cantinhos da casa.
+  useEffect(() => {
+    const api = controls.current;
+    if (!api || framed.current === zone) return;
+    framed.current = zone;
+    api.smoothTime = reduced ? 0.25 : 0.55;
+    if (!frameZone(!reduced)) {
+      void api.setLookAt(...eye(view.target), ...view.target, !reduced);
+      void api.zoomTo(fitZoom, !reduced);
+    }
+    const timer = window.setTimeout(() => { api.smoothTime = 0.25; }, 1800);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zone]);
+
 
   useEffect(() => {
     const api = controls.current;

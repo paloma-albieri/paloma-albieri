@@ -48,7 +48,10 @@ export const obstacles: Record<SceneId, Obstacle[]> = {
     { id: 'ferramentas', x: 6.6, z: 3.1, w: 1.4, d: 1.4 },
     { id: 'telescopio', x: -3, z: 4.7, w: 1.1, d: 1 },
     { id: 'atelie', x: 3.6, z: 4.7, w: 2, d: 1.4 },
-    { id: 'globo', x: 6.6, z: -0.2, w: 1.1, d: 1.1 }
+    { id: 'globo', x: 6.6, z: -0.2, w: 1.1, d: 1.1 },
+    { id: 'album-historia', x: -2.6, z: -2.5, w: 1.5, d: 1 },
+    { id: 'mala', x: 3.4, z: -2.1, w: 1, d: 0.8 },
+    { id: 'gato-oruin', x: 5.5, z: 5, w: 1.3, d: 1.3 }
   ],
   social: [
     { id: 'cesto-posts', x: -4.3, z: 3.4, w: 1.7, d: 1.8 },
@@ -129,7 +132,6 @@ export const routes = {
   parkWalk: { id: 'parkWalk', points: [[-3.4, 15.4], [-3.4, 23.9], [-7.6, 23.9], [-3.4, 23.9]], speed: 0.9, pause: 2.6 },
   shopCat: { id: 'shopCat', points: [[-2.4, -1], [-2.3, 4.1], [1.4, 4.1], [-1.6, 4.1], [-1.7, 0.6]], speed: 0.8, pause: 2.2 },
   shopVisitor: { id: 'shopVisitor', points: [[-1.4, -2.2], [0.9, -2.2], [3.4, -1.5], [4.6, 0.3], [1.2, 0.3]], speed: 0.95, pause: 2.6 },
-  homeCat: { id: 'homeCat', points: [[-4.2, -2.8], [-4.2, 2.8], [-0.6, 3.2], [2.4, 3], [2.3, -2.6]], speed: 0.8, pause: 2.4 },
   riverWalk: { id: 'riverWalk', points: [[27.5, 16.6], [27.5, 32]], speed: 0.95, pause: 2.2 },
   promenade: { id: 'promenade', points: [[27.6, 7.4], [27.6, -13]], speed: 0.95, pause: 2 },
   pokerGuest: { id: 'pokerGuest', points: [[-0.3, -3.1], [2.8, -3.2], [1.4, -0.4], [2.8, -0.2], [0.4, -1.2]], speed: 0.9, pause: 2.6 },

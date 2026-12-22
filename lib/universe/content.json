@@ -10,10 +10,121 @@
       "speech": "Bem-vindo à minha casinha! Café, gatos e pole — tudo eu.",
       "hero": {
         "kicker": "eu sou a Paloma",
-        "title": "Estratégia digital, *com essência.*",
-        "text": "Desenvolvedora web e empreendedora. Construo presença digital para empresas — social media, sites, sistemas e agentes de IA — sem apagar quem está por trás da marca. A começar por mim: este universo é a prova."
+        "title": "Nunca fui de fazer *uma coisa só.*",
+        "text": "Sou brasileira e moro no Japão. Tenho formação em Marketing e um lado tech que vem de família. Gosto de gente e de silêncio, de criar e de planejar. Aqui você conhece os dois lados."
       },
       "sections": [
+        {
+          "kicker": "Minha história",
+          "title": "Um pouco do *meu caminho*",
+          "principles": [
+            {
+              "title": "Coração de Piracicaba",
+              "text": "Morei em muitas cidades do Brasil, então não tenho um lar só. Mas o meu coração é de Piracicaba."
+            },
+            {
+              "title": "Câmera, teatro e gente",
+              "text": "Desde pequena eu gosto de foto, maquiagem e produção. Fiz curso de teatro e, com 14, 15 anos, queria ser atriz. Também criava grupos e organizava encontros. E já gostava de planejar tudo isso, nem sempre de estar na frente da câmera."
+            },
+            {
+              "title": "Marketing e tecnologia",
+              "text": "Eu me formei em Marketing e logo depois comecei Engenharia da Computação. Tranquei o curso quando vim para o Japão."
+            },
+            {
+              "title": "Japão",
+              "text": "Vim trabalhar e buscar uma vida melhor. Comecei no chão de fábrica e depois virei desenvolvedora de sistemas."
+            },
+            {
+              "title": "Tudo junto",
+              "text": "Social media, edição de vídeo e identidade visual sempre foram a minha renda extra. A curiosidade me levou à IA, e planejar sempre foi o meu forte. Hoje eu tenho a oportunidade de trabalhar com tudo isso.",
+              "photo": "codigo"
+            }
+          ]
+        },
+        {
+          "kicker": "Meus gatos",
+          "title": "Três gatos, *três lados meus*",
+          "lead": "Cada um tem um pouco da minha personalidade.",
+          "principles": [
+            {
+              "title": "Kukki, o modo sou da galera",
+              "text": "Laranja, carinhoso e amigo de todo mundo. Também é morto de fome: um sachê some em menos de dois segundos.",
+              "photo": "kukkiMaron"
+            },
+            {
+              "title": "Oruin, o modo caverna",
+              "text": "O nome dele é All-in, do poker. Em japonês se fala Oruin, e ficou assim. Não gosta de visita, sabe impor limites e só aceita carinho quando quer. O meu carinho, não o de qualquer um.",
+              "photo": "oruin"
+            },
+            {
+              "title": "Maron, o equilíbrio",
+              "text": "Calmo, quase elegante, come bem devagar. Mas às vezes faz bagunça, principalmente com o Kukki. Pede carinho se esfregando na mão e dorme grudadinho em mim.",
+              "photo": "maron"
+            }
+          ]
+        },
+        {
+          "kicker": "Os dois lados",
+          "title": "Tudo tem *dois lados*",
+          "lead": "Eu também.",
+          "principles": [
+            {
+              "title": "Força e calma",
+              "text": "O pole junta dança, sensualidade, força e alongamento. Foi ali que a minha confiança cresceu.\nTambém é onde eu me acalmo e vivo a minha feminilidade, sem pensar em mais nada."
+            },
+            {
+              "title": "Rua e casa",
+              "text": "Gosto muito de sair para comer em restaurante.\nE amo ficar em casa com os meus gatos."
+            },
+            {
+              "title": "Estrada e descanso",
+              "text": "Gosto de viajar, de natureza e de paisagem. Só não me peça para andar muito a pé.\nO que eu gosto mesmo é de dormir ao ar livre ou num lugar com vista bonita."
+            },
+            {
+              "title": "Papel e tinta",
+              "text": "Gosto de ler e amo papelaria.\nAgora estou na fase de desenhar e pintar com tinta. Os meus hobbies mudam com o humor e com a época do ano."
+            },
+            {
+              "title": "Doce e salgado",
+              "text": "Amo chocolate, café mocha com chantilly e sorvete com M&M’s e Nutella.\nE gosto muito de batata."
+            },
+            {
+              "title": "Barulho e silêncio",
+              "text": "Sou de conversa, de projeto e de muita ideia ao mesmo tempo.\nMas principalmente amo o silêncio e amo dormir."
+            }
+          ]
+        },
+        {
+          "kicker": "Meu jeito",
+          "title": "Como é trabalhar *comigo*",
+          "principles": [
+            {
+              "title": "Estratégica, analítica e observadora",
+              "text": "Antes de sugerir qualquer coisa, eu observo como as peças do negócio se encaixam. Só depois decido por onde começar."
+            },
+            {
+              "title": "Eu também construo",
+              "text": "O plano não fica no papel. Depois de entender o problema, eu construo o que ele pede: site, sistema ou automação."
+            },
+            {
+              "title": "Curiosa",
+              "text": "Eu pergunto até entender de verdade. Uma boa pergunta costuma mostrar o que ninguém tinha visto."
+            },
+            {
+              "title": "Criativa",
+              "text": "Cada projeto ganha uma cara própria. A ideia pode ser bonita, mas precisa ter função."
+            },
+            {
+              "title": "Atuação remota",
+              "text": "Eu trabalho à distância. A sua empresa pode estar em qualquer lugar do mundo."
+            }
+          ]
+        },
+        {
+          "kicker": "O que eu faço",
+          "title": "Estratégia digital, *com essência.*",
+          "lead": "Desenvolvedora web e empreendedora. Construo presença digital para empresas — social media, sites, sistemas e agentes de IA — sem apagar quem está por trás da marca. A começar por mim: este universo é a prova."
+        },
         {
           "kicker": "As frentes",
           "title": "Por onde você quer *começar?*",
@@ -41,32 +152,6 @@
             {
               "title": "PokerCat",
               "text": "Um gato que ensina poker, faz reviews e entrevista jogadores no próprio estúdio. [Entrar →](go:pokercat)"
-            }
-          ]
-        },
-        {
-          "kicker": "Meu jeito",
-          "title": "Como é trabalhar *comigo*",
-          "principles": [
-            {
-              "title": "Estratégica, analítica e observadora",
-              "text": "Antes de sugerir qualquer coisa, eu observo como as peças do negócio se encaixam. Só depois decido por onde começar."
-            },
-            {
-              "title": "Eu também construo",
-              "text": "O plano não fica no papel. Depois de entender o problema, eu construo o que ele pede: site, sistema ou automação."
-            },
-            {
-              "title": "Curiosa",
-              "text": "Eu pergunto até entender de verdade. Uma boa pergunta costuma mostrar o que ninguém tinha visto."
-            },
-            {
-              "title": "Criativa",
-              "text": "Cada projeto ganha uma cara própria. A ideia pode ser bonita, mas precisa ter função."
-            },
-            {
-              "title": "Atuação remota",
-              "text": "Eu trabalho à distância. A sua empresa pode estar em qualquer lugar do mundo."
             }
           ]
         },

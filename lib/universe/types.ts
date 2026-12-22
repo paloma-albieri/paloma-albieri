@@ -1,4 +1,5 @@
 import type { ServiceId } from '@/lib/content/services';
+import type { PhotoId } from './photos';
 
 export type Vec3 = [number, number, number];
 
@@ -21,7 +22,7 @@ export interface Establishment {
   scene: Exclude<SceneId, 'city'> | null;
 }
 
-export interface TitledText { title: string; text: string }
+export interface TitledText { title: string; text: string; photo?: PhotoId }
 
 export interface ContentSection {
   kicker: string;
@@ -61,9 +62,14 @@ export interface PanelContent {
 
 /** Tudo o que pode acontecer ao clicar. Os campos podem ser combinados. */
 export interface InteractionAction {
-  egg?: { text: string; fx: EggFx };
+  /** `more`: outras falas, uma a cada clique, em rodízio. */
+  egg?: { text: string; fx: EggFx; more?: string[] };
   panel?: PanelContent;
+  /** Liga a vitrola da casa. */
+  music?: true;
   directory?: true;
+  /** Espelho: escolher a fase do cabelo da Paloma. */
+  hair?: true;
   contact?: ContactTopic;
   /** Serviço oficial do catálogo (lib/content/services). */
   service?: ServiceId;

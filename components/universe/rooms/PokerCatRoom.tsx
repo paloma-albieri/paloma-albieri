@@ -37,7 +37,7 @@ export default function PokerCatRoom() {
       <Blockout draw={drawPokerDecor} seed={23} />
       <CanvasPlane draw={drawOnAir} size={[1.5, 0.5]} position={[-6.2, 3.65, 2.8]} rotation={[0, Math.PI / 2, 0]} glow />
       {props.map(([id, content]) => <InteractiveObject key={id} def={objectDef('pokercat', id)}>{content}</InteractiveObject>)}
-      <group position={[3.95, 1.02, 1.75]} rotation={[0, 0.9, 0]}><AssetSlot id="character.cat"><Cat coat={coats.orange} sleep /></AssetSlot></group>
+      <group position={[3.95, 1.02, 1.75]} rotation={[0, 0.9, 0]}><AssetSlot id="character.cat"><Cat coat={coats.kukki} sleep /></AssetSlot></group>
       <WalkingNpc route={routes.pokerGuest} look={{ ...labLook, top: '#D9A441', pants: '#2F2934' }} />
     </>
   );

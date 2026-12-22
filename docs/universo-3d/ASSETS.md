@@ -1,6 +1,6 @@
 # Assets 3D
 
-A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 95 itens estão em `blockout`: geometria por código, provisória.
+A lista viva está em `components/universe/assets/manifest.ts` (origem, licença, versão, caminho, dimensões, orçamento e estado). Todos os 97 itens estão em `blockout`: geometria por código, provisória.
 
 ## Trocar um blockout por um GLB
 
@@ -139,6 +139,8 @@ Imagens enviadas pela Paloma, recortadas e reduzidas em `public/assets/universo/
 93. `prop.washi-shelf`
 94. `prop.desk-set`
 95. `prop.kukki-counter`
+96. `prop.story-album`
+97. `prop.suitcase`
 
 **Fase 4, ainda fora do manifesto:** prédio e sala dos outros seis endereços, e os seis produtos da INZAGGI (precisam de fotos ou medidas reais).
 

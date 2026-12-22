@@ -132,14 +132,14 @@ export default function City() {
       <group position={[4.7, 0.16, -5.65]}><ConciergeNpc /></group>
       <InteractiveObject def={objectDef('city', 'mapa-diagnostico')}><DiagnosticBoard /></InteractiveObject>
       <InteractiveObject def={objectDef('city', 'placa-enderecos')}><Blockout draw={drawSignpost} /></InteractiveObject>
-      <InteractiveObject def={objectDef('city', 'gato-praca')}><Cat coat={coats.charcoal} sleep /></InteractiveObject>
+      <InteractiveObject def={objectDef('city', 'gato-praca')}><Cat coat={coats.oruin} sleep /></InteractiveObject>
 
       <InteractiveObject def={objectDef('city', 'predio-ugc')}><UgcBuilding /></InteractiveObject>
       <InteractiveObject def={objectDef('city', 'predio-kukki')}><KukkiBuilding /></InteractiveObject>
 
       {strangers.slice(0, quality === 'low' ? 2 : strangers.length).map(({ route, look }) => <WalkingNpc key={route.id} route={route} look={look} />)}
       <WalkingNpc route={routes.plazaVisitor} look={visitorLook} />
-      <WalkingCat route={routes.plazaCat} coat={coats.orange} />
+      <WalkingCat route={routes.plazaCat} coat={coats.kukki} />
     </>
   );
 }

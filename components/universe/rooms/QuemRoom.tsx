@@ -1,30 +1,25 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { routes } from '@/lib/universe/navigation';
 import { objectDef } from '@/lib/universe/objects';
 import { socials } from '@/lib/universe/socials';
 import { AssetSlot } from '../assets/AssetSlot';
 import { CanvasPlane } from '../assets/CanvasPlane';
 import { Blockout } from '../assets/Model';
-import { Cat, coats, type Coat } from '../characters/Cat';
-import { Paloma, WalkingCat } from '../characters/Npc';
+import { brandImages, ImagePlane } from '../assets/ImagePlane';
+import { coats } from '../characters/Cat';
+import { Paloma } from '../characters/Npc';
 import { InteractiveObject } from '../interactions/InteractiveObject';
 import { Steam } from '../world/Steam';
-import { drawTower } from './inzaggiModels';
+import { drawHomeTower } from './inzaggiModels';
 import {
-  drawAddresses, drawBed, drawBoard, drawBookshelf, drawCoffeeMaker, drawCoffeeTable, drawDeskScreen, drawKeys, drawMirror, drawPhotos, drawPole,
-  drawQuemDecor, drawQuemShell, drawRecordPlayer, drawSunset, drawSweets, drawWorkDesk
+  drawAddresses, drawBed, drawBoard, drawBookshelf, drawBowls, drawCatCave, drawCoffeeMaker, drawCoffeeTable, drawDeskScreen, drawKeys, drawMirror, drawPhotos, drawPole,
+  drawPortraitFrame, drawQuemDecor, drawQuemShell, drawRecordPlayer, drawStoryAlbum, drawSuitcase, drawSunset, drawSweets, drawWorkDesk, photoWall
 } from './quemModels';
 import { drawEasel, drawGlobe, drawPuzzle, drawTelescope, drawToolbox } from './essenceModels';
 import { phoneFrames, phoneScreens } from './socialPhones';
 import { FloorLamp, Fridge, Record } from './quemProps';
-
-const naps: { at: [number, number, number]; turn: number; coat: Coat }[] = [
-  { at: [-6.2, 0.7, 0], turn: 1.2, coat: coats.cream },
-  { at: [-5.2, 0.76, 4.1], turn: 0.8, coat: coats.charcoal },
-  { at: [6, 2.42, -2.5], turn: 0.9, coat: coats.orange }
-];
+import { GlowDimmer, Groove, HomeCat, MusicNotes, NightSparkles, NightWindow, Pendant, PopIn } from './homeLife';
 
 const props: [id: string, content: ReactNode][] = [
   ['geladeira', <Fridge key="m" />],
@@ -35,15 +30,22 @@ const props: [id: string, content: ReactNode][] = [
   ['chaves', <Blockout key="m" draw={drawKeys} />],
   ['espelho', <Blockout key="m" draw={drawMirror} />],
   ['estante-livros', <Blockout key="m" draw={drawBookshelf} seed={18} />],
-  ['fotos', <Blockout key="m" draw={drawPhotos} />],
-  ['toca-discos', <><Blockout draw={drawRecordPlayer} /><Record position={[-0.22, 0.92, 0.02]} /></>],
+  ['fotos', <><Blockout draw={drawPhotos} />{photoWall.map(({ image, x, y, w }) => <ImagePlane key={image} image={image} width={w} position={[x, y - w / brandImages[image].ratio / 2, 0.04]} />)}</>],
+  ['retrato-sobre-mim', <><Blockout draw={drawPortraitFrame} /><ImagePlane image="sobreMim" width={0.95} position={[0, 3.95 - 0.95 / brandImages.sobreMim.ratio / 2, 0.06]} /></>],
+  ['album-historia', <Blockout key="m" draw={drawStoryAlbum} />],
+  ['mala', <Blockout key="m" draw={drawSuitcase} />],
+  ['gato-oruin', <><Blockout draw={drawCatCave} /><group position={[0, 0.3, 0.42]}>
+    <HomeCat coat={coats.oruin} sleep origin={[5.5, 0, 5]} turn={0.6} home={[5.74, 0.3, 5.35]} path={[[4.4, 0, 3.6], [2.3, 0, 3.15]]} />
+  </group></>],
+  ['gato-maron', <HomeCat key="m" coat={coats.maron} sleep scale={1.2} origin={[-5, 0.86, 4.3]} turn={0.8} home={[-5, 0.86, 4.3]} path={[[-3.9, 0, 3.05], [0.5, 0, 3.15]]} />],
+  ['toca-discos', <><Blockout draw={drawRecordPlayer} /><Record position={[-0.22, 0.92, 0.02]} /><MusicNotes position={[-0.22, 0.9, 0]} /></>],
   ['abajur', <FloorLamp key="m" />],
   ['pole', <Blockout key="m" draw={drawPole} />],
   ['mesa-cafe', <><Blockout draw={drawCoffeeTable} /><Steam position={[-0.3, 0.72, 0.3]} /><Steam position={[0.3, 0.72, -0.28]} /></>],
   ['cama', <Blockout key="m" draw={drawBed} />],
-  ['torre-casa', <Blockout key="m" draw={drawTower} />],
-  ['paloma-casa', <Paloma key="m" objectId="paloma-casa" />],
-  ['gato-casa', <Cat key="m" coat={coats.orange} />],
+  ['torre-casa', <Blockout key="m" draw={drawHomeTower} />],
+  ['paloma-casa', <Groove key="m"><Paloma objectId="paloma-casa" /></Groove>],
+  ['gato-casa', <><HomeCat coat={coats.kukki} scale={1.2} origin={[1.2, 0, 4.6]} turn={0.4} home={[1.2, 0, 4.6]} path={[[1.4, 0, 3.4]]} /><group position={[0.1, 0, 0.98]}><Blockout draw={drawBowls} /></group></>],
   ['quebra-cabeca', <Blockout key="m" draw={drawPuzzle} />],
   ['ferramentas', <Blockout key="m" draw={drawToolbox} />],
   ['telescopio', <Blockout key="m" draw={drawTelescope} />],
@@ -52,6 +54,9 @@ const props: [id: string, content: ReactNode][] = [
   ...socials.map(({ id }): [string, ReactNode] => [`celular-${id}`, <><Blockout draw={phoneFrames[id]} /><CanvasPlane draw={phoneScreens[id]} size={[1.08, 1.96]} position={[0, 2.58, 0.07]} resolution={280} glow /></>])
 ];
 
+/** Luminárias pendentes: cozinha, escritório, sala e canto dos gatos. */
+const lamps: [number, number, number][] = [[-3.6, 3.05, -4.2], [2.3, 3.05, -3.7], [-2.5, 3.05, 1.1], [2.9, 3.05, 3.4]];
+
 /** Interior da casinha da Paloma: café quente, doces, gatos, pole e o jeito de pensar da Paloma em objetos. */
 export default function QuemRoom() {
   return (
@@ -59,12 +64,15 @@ export default function QuemRoom() {
       <AssetSlot id="room.quem"><Blockout draw={drawQuemShell} seed={33} /></AssetSlot>
       <Blockout draw={drawQuemDecor} seed={14} />
       <CanvasPlane draw={drawSunset} size={[2.36, 2.36]} position={[-7.22, 2.75, -0.1]} rotation={[0, Math.PI / 2, 0]} glow />
+      <NightWindow size={[2.36, 2.36]} position={[-7.2, 2.75, -0.1]} rotation={[0, Math.PI / 2, 0]} />
+      {lamps.map((at) => <Pendant key={at.join()} position={at} />)}
+      <NightSparkles />
+      <GlowDimmer />
 
-      {props.map(([id, content]) => <InteractiveObject key={id} def={objectDef('quem', id)}>{content}</InteractiveObject>)}
-      {naps.map(({ at, turn, coat }) => (
-        <group key={at.join()} position={at} rotation={[0, turn, 0]}><AssetSlot id="character.cat"><Cat coat={coat} sleep /></AssetSlot></group>
-      ))}
-      <WalkingCat route={routes.homeCat} coat={coats.charcoal} />
+      {props.map(([id, content]) => {
+        const def = objectDef('quem', id);
+        return <InteractiveObject key={id} def={def}><PopIn at={def.position}>{content}</PopIn></InteractiveObject>;
+      })}
     </>
   );
 }

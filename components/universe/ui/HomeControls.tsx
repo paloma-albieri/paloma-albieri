@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { Cat, Lamp, Moon, Music } from 'lucide-react';
+import { homeCopy } from '@/lib/universe/homeCopy';
 import { homeZones } from '@/lib/universe/homeZones';
 import { objectDef } from '@/lib/universe/objects';
 import { useUniverse, type Home } from '../state/store';
@@ -9,9 +10,9 @@ import { playTrack } from './homeMusic';
 import styles from './universe.module.css';
 
 const switches: { key: keyof Home; label: string; Icon: typeof Moon }[] = [
-  { key: 'night', label: 'Noite', Icon: Moon },
-  { key: 'lights', label: 'Luzes', Icon: Lamp },
-  { key: 'music', label: 'Vitrola', Icon: Music }
+  { key: 'night', label: homeCopy.switches.night, Icon: Moon },
+  { key: 'lights', label: homeCopy.switches.lights, Icon: Lamp },
+  { key: 'music', label: homeCopy.switches.music, Icon: Music }
 ];
 
 /** Cômodos e interruptores da casa da Paloma. */
@@ -43,7 +44,7 @@ export function HomeControls() {
             <Icon size={18} aria-hidden="true" /><span>{label}</span><i aria-hidden="true" />
           </button>
         ))}
-        <button type="button" onClick={callCats}><Cat size={18} aria-hidden="true" /><span>Chamar os gatos</span></button>
+        <button type="button" onClick={callCats}><Cat size={18} aria-hidden="true" /><span>{homeCopy.callCats}</span></button>
       </div>
       <nav className={styles.rooms} aria-label="Cômodos da casa">
         <button type="button" aria-pressed={zone === null} onClick={() => setZone(null)}>Casa toda</button>

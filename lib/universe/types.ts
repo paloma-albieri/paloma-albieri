@@ -44,7 +44,8 @@ export interface PageContent {
   speech: string;
   hero: { kicker: string; title: string; text: string };
   sections: ContentSection[];
-  cta: { kicker: string; title: string; text: string };
+  /** `links`: canais de contato da chamada final, quando a página oferece mais de um. */
+  cta: { kicker: string; title: string; text: string; links?: { label: string; href: string }[] };
   eggs: { label: string; text: string; fx: EggFx }[];
 }
 
@@ -56,6 +57,8 @@ export interface PanelContent {
   items: TitledText[];
   contact?: ContactTopic;
   link?: { label: string; href: string };
+  /** Mostra `kicker` como linha acima do título (pop-ups da casa da Paloma). */
+  eyebrow?: boolean;
   /** Fala do objeto, quando a interação também dispara um easter egg. */
   quote?: string;
 }

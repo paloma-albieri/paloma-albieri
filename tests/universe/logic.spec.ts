@@ -8,8 +8,12 @@ import { serviceHref, services } from '../../lib/content/services';
 import { locales } from '../../lib/i18n/config';
 import { contactTopics, pages, products } from '../../lib/universe/content';
 import { establishments } from '../../lib/universe/establishments';
+import { hairCopy, hairStyles } from '../../lib/universe/hair';
+import { directoryCopy, homeCopy } from '../../lib/universe/homeCopy';
+import { homeZones } from '../../lib/universe/homeZones';
 import { createWalker, obstacles, routeCollisions, routes, segmentHits, stepWalker } from '../../lib/universe/navigation';
 import { sceneObjects } from '../../lib/universe/objects';
+import { socials } from '../../lib/universe/socials';
 
 const prototype = readFileSync('docs/universo-3d/prototipo/prototipo-universo-paloma.html', 'utf8');
 /** Compara booleanos para uma falha não imprimir o HTML inteiro. */
@@ -133,9 +137,11 @@ test('produtos, easter eggs, status e mensagens do protótipo foram preservados'
   for (const { name, price, url } of products) {
     expect(tags.some((tag) => tag.includes(`data-name="${name}"`) && tag.includes(`data-price="${price}"`) && tag.includes(`data-url="${url}"`)), name).toBe(true);
   }
-  const eggs = Object.values(pages).flatMap((page) => page.eggs.map((entry) => entry.text));
-  // Única troca pedida pela Paloma: o café dela é quente.
-  const original = [...prototype.matchAll(/data-egg="([^"]+)"/g)].map((match) => match[1].replace('Tem café gelado, bolo e', 'Tem bolo, docinhos e'));
+  // A casa da Paloma segue o TEXTOS-CASA.md oficial (teste abaixo); os outros lugares, o protótipo.
+  const eggs = Object.entries(pages).filter(([key]) => key !== 'quem').flatMap(([, page]) => page.eggs.map((entry) => entry.text));
+  const fromHouse = ['Tem café gelado, bolo e o petisco dos gatos!', 'Girando! O processo também é diversão.', 'Miau! (ele aprovou a visita)'];
+  const original = [...prototype.matchAll(/data-egg="([^"]+)"/g)].map((match) => match[1]).filter((text) => !fromHouse.includes(text));
+  expect(original.length + fromHouse.length).toBe([...prototype.matchAll(/data-egg="/g)].length);
   expect(eggs.sort()).toEqual(original.sort());
   for (const { message } of contactTopics) inPrototype(message);
   // Kukki Paper e PokerCat foram redefinidos pela Paloma: não vêm do protótipo.
@@ -151,12 +157,45 @@ test('produtos, easter eggs, status e mensagens do protótipo foram preservados'
 test('todo parágrafo e título do protótipo existe no conteúdo extraído', () => {
   const plain = (value: string) => value.replace(/<[^>]+>/g, '').replace(/\[([^[\]]+)\]\([^)]+\)/g, '$1').replace(/\*/g, '').replace(/\s+/g, ' ').trim();
   const extracted = plain(JSON.stringify(pages).replace(/\\"/g, '"'));
-  const body = prototype.slice(prototype.indexOf('id="view-quem"'), prototype.indexOf('id="view-soon"')).replace(/<svg[\s\S]*?<\/svg>/g, '');
+  // A página da Paloma agora segue o TEXTOS-CASA.md oficial, conferido no teste seguinte.
+  const body = prototype.slice(prototype.indexOf('id="view-social"'), prototype.indexOf('id="view-soon"')).replace(/<svg[\s\S]*?<\/svg>/g, '');
   const missing = [...body.matchAll(/<(p|h1|h2|h3)(?: [^>]*)?>([\s\S]*?)<\/\1>/g)].map((match) => plain(match[2])).filter((text) => text && !text.startsWith('¥'))
     .filter((text) => !extracted.includes(text) && !products.some((product) => product.name === text));
-  // Trocas decididas pela Paloma: a Mãe de Pet virou Kukki Paper, o PokerCat ganhou texto próprio e o Social Media é direção de conteúdo, não gestão diária do perfil.
-  expect(missing.sort()).toEqual(['Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade.', 'Mãe de Pet · PokerCat', 'Os outros endereços da minha vida, em construção neste mapa.']);
+  // Troca decidida pela Paloma: o Social Media é direção de conteúdo, não gestão diária do perfil.
+  expect(missing.sort()).toEqual(['Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade.']);
 
+});
+
+test('cada texto do TEXTOS-CASA.md oficial está na casa e na página da Paloma', () => {
+  // O álbum, o porta-chaves e o celular do YouTube saíram da casa a pedido da Paloma (os textos do álbum vivem na página escrita).
+  const gone = ['Álbum', 'Porta-chaves', 'YouTube'];
+  const skip = ['Abre', 'Fases'];
+  const leaves: string[] = [];
+  const collect = (value: unknown): void => {
+    if (typeof value === 'string') leaves.push(value.replaceAll('*', ''));
+    else if (Array.isArray(value)) value.forEach(collect);
+    else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+  };
+  collect([pages.quem, sceneObjects.quem, homeCopy, directoryCopy, homeZones, hairCopy, socials]);
+  const found = (text: string) => leaves.some((leaf) => leaf.includes(text));
+  const entries: { section: string; label: string; text: string }[] = [];
+  let section = '';
+  for (const line of readFileSync('docs/universo-3d/TEXTOS-CASA.md', 'utf8').replace(/\r\n/g, '\n').split('\n')) {
+    const heading = /^#{2,3} (.+)$/.exec(line);
+    const entry = /^- \*\*(.+?):\*\* ?(.*)$/.exec(line);
+    if (heading) section = heading[1];
+    else if (entry) entries.push({ section, label: entry[1], text: entry[2] });
+    else if (line.startsWith('  ') && entries.length) {
+      const last = entries[entries.length - 1];
+      last.text += line.trim() ? line.trim() : '\n\n';
+    }
+  }
+  const missing = entries.filter(({ section, label }) => !gone.includes(section) && !skip.includes(label))
+    .map((entry) => ({ ...entry, text: entry.text.replace(/\n{3,}/g, '\n\n').trim() }))
+    .filter(({ text }) => !found(text)).map(({ section, label, text }) => `${section} / ${label}: ${text.slice(0, 60)}`);
+  expect(entries.length).toBeGreaterThan(150);
+  expect(missing).toEqual([]);
+  expect(hairStyles.map((style) => style.name).join(' · ')).toBe('Pontas vinho · Preto · Mechas rosa · Loiro · Mechas lilás · Mechas azuis · Acobreado');
 });
 
 test('os estados de animação produzem poses distintas', () => {

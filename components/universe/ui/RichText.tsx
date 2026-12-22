@@ -22,3 +22,8 @@ export function RichText({ text }: { text: string }) {
   parts.push(text.slice(cursor));
   return <>{parts.map((part, i) => <Fragment key={i}>{part}</Fragment>)}</>;
 }
+
+/** Texto com parágrafos separados por linha em branco: um <p> para cada um. */
+export function Paragraphs({ text }: { text: string }) {
+  return <>{text.split(/\n{2,}/).map((paragraph, i) => <p key={i}><RichText text={paragraph} /></p>)}</>;
+}

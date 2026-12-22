@@ -7,6 +7,7 @@ import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { ArrowLeft, Minus, Plus, RotateCcw } from 'lucide-react';
 import { pages } from '@/lib/universe/content';
 import { byKey, bySlug, hrefFor, UNIVERSE_PATH } from '@/lib/universe/establishments';
+import { homeCopy } from '@/lib/universe/homeCopy';
 import { homeZone } from '@/lib/universe/homeZones';
 import { sceneObjects } from '@/lib/universe/objects';
 import type { SceneId } from '@/lib/universe/types';
@@ -125,7 +126,7 @@ function Stage({ scene }: { scene: SceneId }) {
   }, [egg, clearEgg]);
 
   const city = scene === 'city';
-  const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: 'psst… clica nas coisinhas da casa', social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha', pokercat: 'O gato está no ar. Clique no estúdio!', ugc: 'Cada canto é uma área. Clique na sua!', kukki: 'A loja abre em breve. Pode mexer em tudo!' }[scene];
+  const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: homeCopy.hint, social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha', pokercat: 'O gato está no ar. Clique no estúdio!', ugc: 'Cada canto é uma área. Clique na sua!', kukki: 'A loja abre em breve. Pode mexer em tudo!' }[scene];
   const objects = sceneObjects[scene];
   const spot = scene === 'quem' ? homeZone(zone) : null;
 

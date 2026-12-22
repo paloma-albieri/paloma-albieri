@@ -10,11 +10,12 @@ import { trackContactClick } from '@/lib/tracking';
 import { contactTopics, product } from '@/lib/universe/content';
 import { establishments, hrefFor } from '@/lib/universe/establishments';
 import { hairCopy, hairStyles } from '@/lib/universe/hair';
+import { directoryCopy } from '@/lib/universe/homeCopy';
 import { useUniverse } from '../state/store';
 import { Concierge } from './Concierge';
 import { HairPreview } from './HairPreview';
 import { Photo } from './Photo';
-import { RichText } from './RichText';
+import { Paragraphs, RichText } from './RichText';
 import styles from './universe.module.css';
 
 /** <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao fechar. */
@@ -48,17 +49,21 @@ export function Dialogs() {
   return <><PanelDialog /><ContactDialog /></>;
 }
 
+/** Título sem marcação nem ponto final: para não repetir no item o título do pop-up. */
+const bare = (title: string) => title.replaceAll('*', '').replace(/[.]$/, '');
+
 function PanelDialog() {
   const panel = useUniverse((s) => s.panel);
   const closePanel = useUniverse((s) => s.closePanel);
   const openContact = useUniverse((s) => s.openContact);
-  const title = !panel ? '' : panel === 'directory' ? 'Placa dos endereços' : panel === 'concierge' ? receptionCopy.pt.name : panel === 'hair' ? hairCopy.title
+  const title = !panel ? '' : panel === 'directory' ? directoryCopy.title.replaceAll('*', '') : panel === 'concierge' ? receptionCopy.pt.name : panel === 'hair' ? hairCopy.title
     : 'service' in panel ? serviceSummary(panel.service, 'pt').title : 'product' in panel ? product(panel.product).name : panel.title.replaceAll('*', '');
   return (
     <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.sheet}>
       {panel === 'directory' ? (
         <>
-          <h2 className={styles.dialogTitle}>Escolha a sua <em>porta</em></h2>
+          <h2 className={styles.dialogTitle}><RichText text={directoryCopy.title} /></h2>
+          <p className={styles.lead}>{directoryCopy.text}</p>
           <ul className={styles.directory}>
             <li>
               <Link href={receptionHref('pt')} onClick={closePanel}>
@@ -83,12 +88,13 @@ function PanelDialog() {
         : panel && (
         <>
           {panel.quote && <p className={styles.quote}>{panel.quote}</p>}
+          {panel.eyebrow && <p className={styles.eyebrow}>{panel.kicker}</p>}
           <h2 className={styles.dialogTitle}><RichText text={panel.title} /></h2>
           {panel.items.map((item) => (
             <section key={item.title} className={styles.panelItem}>
               {item.photo && <Photo id={item.photo} />}
-              {(panel.items.length > 1 || item.title !== panel.title.replaceAll('*', '')) && <h3><RichText text={item.title} /></h3>}
-              <p><RichText text={item.text} /></p>
+              {(panel.items.length > 1 || bare(item.title) !== bare(panel.title)) && <h3><RichText text={item.title} /></h3>}
+              <Paragraphs text={item.text} />
             </section>
           ))}
           {panel.link && (panel.link.href.startsWith('http')
@@ -107,8 +113,9 @@ function HairPanel() {
   const setHair = useUniverse((s) => s.setHair);
   return (
     <>
+      <p className={styles.eyebrow}>{hairCopy.kicker}</p>
       <h2 className={styles.dialogTitle}>{hairCopy.title}</h2>
-      <p>{hairCopy.lead}</p>
+      <div className={styles.lead}><Paragraphs text={hairCopy.lead} /></div>
       <HairPreview />
       <div className={styles.hairs} role="group" aria-label="Fases do cabelo">
         {hairStyles.map(({ id, name, hair, streak, tips }) => (

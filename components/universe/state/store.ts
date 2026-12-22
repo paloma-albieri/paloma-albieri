@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { ServiceId } from '@/lib/content/services';
 import type { HairId } from '@/lib/universe/hair';
 import type { ContactTopic, EggFx, EstablishmentKey, InteractiveObjectDef, PanelContent, SceneId } from '@/lib/universe/types';
+import { homeCopy } from '@/lib/universe/homeCopy';
 
 export type Quality = 'low' | 'medium' | 'high';
 type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number };
@@ -74,7 +75,7 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   setZone: (zone) => set({ zone }),
   toggleHome: (key) => set({ home: { ...get().home, [key]: !get().home[key] } }),
   track: { index: 0, nonce: 0 },
-  callCats: () => set({ catCall: ++nonce, zone: 'gatos', egg: { objectId: 'paloma-casa', text: 'Kukki! Oruin! Maron! Petisco!', fx: 'glow', nonce: ++nonce } }),
+  callCats: () => set({ catCall: ++nonce, zone: 'gatos', egg: { objectId: 'paloma-casa', text: homeCopy.catCall, fx: 'glow', nonce: ++nonce } }),
   setReady: (readyScene) => set({ readyScene }),
   setHovered: (hovered) => { if (get().hovered !== hovered) set({ hovered }); },
   setHair: (hair) => set({ hair }),

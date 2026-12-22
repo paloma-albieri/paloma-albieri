@@ -3,13 +3,13 @@ export interface Social { id: 'instagram' | 'tiktok' | 'linkedin' | 'youtube'; n
 
 export const socials: readonly Social[] = [
   { id: 'youtube', name: 'YouTube', color: '#B49A5F', href: null,
-    text: 'Aqui ficam os vídeos mais longos, para ver com calma e café.' },
+    text: 'Para as histórias que não cabem em trinta segundos. Prepare um café, porque aqui podemos conversar com mais calma.' },
   { id: 'linkedin', name: 'LinkedIn', color: '#B49A5F', href: null,
-    text: 'O lado profissional: estratégia, projetos e o que eu aprendo pelo caminho.' },
+    text: 'Meu lado profissional, sem a necessidade de fingir que sou outra pessoa de segunda a sexta.' },
   { id: 'tiktok', name: 'TikTok', color: '#B49A5F', href: null,
-    text: 'Vídeos curtos, ideias rápidas e um pouco da vida real.' },
+    text: 'Ideias rápidas, momentos espontâneos e tudo aquilo que merece ser compartilhado antes que eu mude de assunto.' },
   { id: 'instagram', name: 'Instagram', color: '#B49A5F', href: 'https://www.instagram.com/paloma.albieri',
-    text: 'É lá que eu mostro os bastidores, os projetos e o dia a dia. Também é um bom lugar para me chamar.' }
+    text: 'Projetos, bastidores e um pouco da vida como ela realmente é. Se quiser me conhecer melhor ou iniciar uma conversa, este é um ótimo lugar.' }
 ];
 
 /** Na casa, por enquanto: só Instagram, TikTok e LinkedIn. */

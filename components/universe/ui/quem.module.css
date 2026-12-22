@@ -56,14 +56,12 @@
 .sides { padding: clamp(64px, 8vw, 112px) 0; background: var(--split); }
 .sides h2, .pair, .pair h3 { display: grid; grid-template-columns: 1fr 1fr; }
 .sides h2 { margin-bottom: 24px; }
-.sides h2 span, .pair h3 span, .pair p { padding: 0 20px; }
-.sides h2 span:first-child, .pair h3 span:first-child, .pair p:nth-of-type(1) { padding-left: var(--gutter); }
-.sides h2 span:last-child, .pair h3 span:last-child, .pair p:nth-of-type(2) { padding-right: var(--gutter); color: var(--cream); }
+.sides h2 span, .pair h3 span, .pair > div { padding: 0 20px; }
+.sides h2 span:first-child, .pair h3 span:first-child, .pair > div:nth-of-type(1) { padding-left: var(--gutter); }
+.sides h2 span:last-child, .pair h3 span:last-child, .pair > div:nth-of-type(2) { padding-right: var(--gutter); color: var(--cream); }
 .pair { padding-top: 40px; }
 .pair h3 { grid-column: 1 / -1; margin-bottom: 10px; font-size: clamp(30px, 3.6vw, 46px); }
 .pair h3 span:last-child { color: #cdb276; }
-.pair h3 span::first-letter { text-transform: uppercase; }
-.pair h3 .and { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
 
 /* ---------- jeito de trabalhar ---------- */
 .manner { display: grid; gap: 40px; padding: clamp(72px, 9vw, 128px) var(--gutter); background: var(--cream); }
@@ -80,15 +78,20 @@
 
 /* ---------- como eu penso e convite ---------- */
 .thinking { padding: clamp(72px, 9vw, 128px) var(--gutter); background: var(--cream); }
-.thinking > p { max-width: 68ch; margin: 28px 0 56px; }
+.thinking > .lead { max-width: 68ch; margin: 28px 0 56px; }
 .thinking ul { display: grid; gap: 32px 48px; }
 .cta { padding: clamp(64px, 8vw, 112px) var(--gutter); background: var(--ink); color: var(--cream); }
-.cta p { max-width: 52ch; margin: 20px 0 28px; }
+.ctaKicker { margin-bottom: 14px; color: #cdb276; font-size: 17px; font-weight: 600; }
+.ctaText { max-width: 56ch; margin: 20px 0 32px; }
+.channels { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta .secondary { border-color: rgba(245, 239, 230, 0.55); color: var(--cream); }
+.cta .secondary:hover { border-color: var(--cream); background: var(--cream); color: var(--ink); }
+.page p + p { margin-top: 0.8em; }
 .cta .primary:hover { border-color: var(--cream); background: var(--cream); color: var(--ink); }
 
 @media (max-width: 599px) {
   .sides p { font-size: 15.5px; line-height: 1.5; }
-  .sides h2 span, .pair h3 span, .pair p { padding-inline: 16px !important; }
+  .sides h2 span, .pair h3 span, .pair > div { padding-inline: 16px !important; }
 }
 @media (min-width: 760px) {
   .manner ul { grid-template-columns: 1fr 1fr; }

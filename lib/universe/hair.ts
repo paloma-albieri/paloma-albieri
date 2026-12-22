@@ -12,6 +12,7 @@ export const hairStyles = [
 export type HairId = (typeof hairStyles)[number]['id'];
 
 export const hairCopy = {
-  title: 'Meu cabelo sempre está mudando',
-  lead: 'Preto, rosa, loiro, azul. Escolha uma fase e veja a Paloma mudar também.'
+  title: 'Meu cabelo também tem personalidade própria.',
+  kicker: 'Minhas muitas versões',
+  lead: 'Preto, rosa, loiro, azul, acobreado... Já perdi a conta de quantas vezes decidi experimentar uma nova versão de mim.\n\nEscolha uma das minhas fases e veja a transformação.\n\nA personalidade continua. A cor do cabelo é negociável.'
 };

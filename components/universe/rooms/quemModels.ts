@@ -202,25 +202,61 @@ export function drawMirror(b: PartBuilder) {
 
 /** Parede de fotos: centro (x, y) e largura de cada quadro. */
 export const photoWall = [
-  { image: 'quadroGatos', x: 0, y: 3.9, w: 1.05 },
-  { image: 'quadroPrada', x: -0.96, y: 2.95, w: 0.5 },
-  { image: 'quadroNaruto', x: -0.32, y: 2.95, w: 0.5 },
-  { image: 'quadroBts', x: 0.32, y: 2.95, w: 0.5 },
-  { image: 'quadroPirata', x: 0.96, y: 2.95, w: 0.5 }
+  { image: 'quadroPrada', x: -0.96, y: 3.55, w: 0.5 },
+  { image: 'quadroNaruto', x: -0.32, y: 3.55, w: 0.5 },
+  { image: 'quadroBts', x: 0.32, y: 3.55, w: 0.5 },
+  { image: 'quadroPirata', x: 0.96, y: 3.55, w: 0.5 }
 ] as const;
 
-/** Retrato da Paloma na parede: abre o "Sobre mim". */
-export function drawPortraitFrame(b: PartBuilder) {
-  const w = 0.95;
-  const h = w / photos.sobreMim.ratio;
-  b.box([w + 0.2, h + 0.2, 0.08], { at: [0, 3.95 - h - 0.1, 0], color: GOLD, r: 0.03 });
-  b.box([w + 0.08, h + 0.08, 0.09], { at: [0, 3.95 - h - 0.04, 0], color: CREAM, r: 0.01 });
+/** Quadros de galeria: moldura laqueada em vinho, filete dourado, passe-partout creme e cantoneiras. */
+export const portraitFrame = { w: 1.3, top: 4, image: 'sobreMim' } as const;
+export const catsFrame = { w: 0.95, top: 3.7, image: 'quadroGatos' } as const;
+
+function galleryFrame(b: PartBuilder, w: number, h: number, top: number, extras: boolean) {
+  const cy = top - h / 2;
+  const mat = 0.13;
+  const rail = 0.12;
+  const outerW = w + mat * 2 + rail * 2;
+  const outerH = h + mat * 2 + rail * 2;
+  // Passe-partout e filete dourado colado na foto
+  b.box([w + mat * 2, h + mat * 2, 0.05], { at: [0, cy - (h + mat * 2) / 2, 0], color: '#FBF5EC' });
+  b.box([w + 0.05, h + 0.05, 0.07], { at: [0, cy - (h + 0.05) / 2, 0], color: '#C9A15B', mat: 'satin' });
+  // Moldura: quatro réguas em vinho laqueado com friso dourado por dentro
+  for (const side of [-1, 1]) {
+    b.box([outerW, rail, 0.13], { at: [0, cy + side * (outerH - rail) / 2 - rail / 2, 0.01], color: '#37060E', r: 0.025, mat: 'satin' });
+    b.box([rail, outerH, 0.13], { at: [side * (outerW - rail) / 2, cy - outerH / 2, 0.01], color: '#37060E', r: 0.025, mat: 'satin' });
+    b.box([w + mat * 2 + 0.03, 0.025, 0.15], { at: [0, cy + side * (h / 2 + mat) - 0.0125, 0.01], color: '#C9A15B', mat: 'satin' });
+    b.box([0.025, h + mat * 2 + 0.03, 0.15], { at: [side * (w / 2 + mat), cy - (h + mat * 2 + 0.03) / 2, 0.01], color: '#C9A15B', mat: 'satin' });
+  }
+  // Cantoneiras douradas
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) b.ball(0.05, { at: [sx * (outerW / 2 - rail / 2), cy + sy * (outerH / 2 - rail / 2), 0.09], color: '#D9B468', scale: [1, 1, 0.55], seg: 14, mat: 'satin' });
+  if (!extras) return;
+  // Luminária de galeria em latão e plaquinha com nome
+  b.cyl(0.025, 0.025, 0.26, { at: [0, top + mat + rail, 0.05], color: '#C9A15B', mat: 'satin' });
+  b.cyl(0.02, 0.02, 0.24, { at: [0, top + mat + rail + 0.24, 0.17], color: '#C9A15B', rot: [Math.PI / 2, 0, 0], mat: 'satin' });
+  b.cyl(0.06, 0.06, 0.7, { at: [0, top + mat + rail + 0.24, 0.3], color: '#C9A15B', rot: [0, 0, Math.PI / 2], seg: 18, mat: 'satin' });
+  b.box([0.62, 0.02, 0.05], { at: [0, top + mat + rail + 0.17, 0.3], color: '#FFE9C2', mat: 'glow' });
+  b.box([0.5, 0.11, 0.03], { at: [0, cy - outerH / 2 - 0.2, 0.02], color: '#C9A15B', r: 0.01, mat: 'satin' });
+  b.box([0.36, 0.025, 0.01], { at: [0, cy - outerH / 2 - 0.165, 0.04], color: '#37060E' });
 }
+
+/** Retrato da Paloma na parede da cama: abre o "Sobre mim". */
+export function drawPortraitFrame(b: PartBuilder) {
+  const { w, top, image } = portraitFrame;
+  galleryFrame(b, w, w / photos[image].ratio, top, true);
+}
+
+/** Os três gatos, ao lado do retrato. */
+export function drawCatsFrame(b: PartBuilder) {
+  const { w, top, image } = catsFrame;
+  galleryFrame(b, w, w / photos[image].ratio, top, false);
+}
+
 
 export function drawPhotos(b: PartBuilder) {
   photoWall.forEach(({ image, x, y, w }, i) => {
     const h = w / photos[image].ratio;
-    b.box([w + 0.12, h + 0.12, 0.06], { at: [x, y - h - 0.06, 0], color: i === 0 ? PINK : i % 2 ? GOLD : TEAL, r: 0.015 });
+    b.box([w + 0.12, h + 0.12, 0.06], { at: [x, y - h - 0.06, 0], color: i % 2 ? GOLD : TEAL, r: 0.015 });
   });
 }
 

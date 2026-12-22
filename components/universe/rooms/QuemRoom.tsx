@@ -14,7 +14,7 @@ import { Steam } from '../world/Steam';
 import { drawHomeTower } from './inzaggiModels';
 import {
   drawAddresses, drawBed, drawBoard, drawBookshelf, drawBowls, drawCatCave, drawCoffeeMaker, drawCoffeeTable, drawDeskScreen, drawMirror, drawPhotos, drawPole,
-  drawPortraitFrame, drawQuemDecor, drawQuemShell, drawRecordPlayer, drawSuitcase, drawSunset, drawSweets, drawWorkDesk, photoWall
+  catsFrame, drawCatsFrame, drawPortraitFrame, drawQuemDecor, portraitFrame, drawQuemShell, drawRecordPlayer, drawSuitcase, drawSunset, drawSweets, drawWorkDesk, photoWall
 } from './quemModels';
 import { drawEasel, drawGlobe, drawPuzzle, drawTelescope, drawToolbox } from './essenceModels';
 import { phoneFrames, phoneScreens } from './socialPhones';
@@ -30,7 +30,8 @@ const props: [id: string, content: ReactNode][] = [
   ['espelho', <Blockout key="m" draw={drawMirror} />],
   ['estante-livros', <Blockout key="m" draw={drawBookshelf} seed={18} />],
   ['fotos', <><Blockout draw={drawPhotos} />{photoWall.map(({ image, x, y, w }) => <ImagePlane key={image} image={image} width={w} position={[x, y - w / brandImages[image].ratio / 2, 0.04]} />)}</>],
-  ['retrato-sobre-mim', <><Blockout draw={drawPortraitFrame} /><ImagePlane image="sobreMim" width={0.95} position={[0, 3.95 - 0.95 / brandImages.sobreMim.ratio / 2, 0.06]} /></>],
+  ['retrato-sobre-mim', <><Blockout draw={drawPortraitFrame} /><ImagePlane image={portraitFrame.image} width={portraitFrame.w} position={[0, portraitFrame.top - portraitFrame.w / brandImages[portraitFrame.image].ratio / 2, 0.08]} /></>],
+  ['quadro-gatos', <><Blockout draw={drawCatsFrame} /><ImagePlane image={catsFrame.image} width={catsFrame.w} position={[0, catsFrame.top - catsFrame.w / brandImages[catsFrame.image].ratio / 2, 0.08]} /></>],
   ['mala', <Blockout key="m" draw={drawSuitcase} />],
   ['gato-oruin', <><Blockout draw={drawCatCave} /><group position={[0, 0.3, 0.42]}>
     <HomeCat coat={coats.oruin} sleep origin={[5.5, 0, 5]} turn={0.6} home={[5.74, 0.3, 5.35]} path={[[4.4, 0, 3.6], [2.3, 0, 3.15]]} />

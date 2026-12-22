@@ -12,6 +12,7 @@ import { establishments, hrefFor } from '@/lib/universe/establishments';
 import { hairCopy, hairStyles } from '@/lib/universe/hair';
 import { useUniverse } from '../state/store';
 import { Concierge } from './Concierge';
+import { HairPreview } from './HairPreview';
 import { Photo } from './Photo';
 import { RichText } from './RichText';
 import styles from './universe.module.css';
@@ -108,6 +109,7 @@ function HairPanel() {
     <>
       <h2 className={styles.dialogTitle}>{hairCopy.title}</h2>
       <p>{hairCopy.lead}</p>
+      <HairPreview />
       <div className={styles.hairs} role="group" aria-label="Fases do cabelo">
         {hairStyles.map(({ id, name, hair, streak, tips }) => (
           <button key={id} type="button" aria-pressed={current === id} onClick={() => setHair(id)}>

@@ -113,7 +113,7 @@ test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', as
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
   }
-  const wall = await locate(page, 'fotos');
+  const wall = await locate(page, 'quadro-gatos');
   await page.mouse.click(wall.x, wall.y);
   const photo = page.getByRole('dialog').getByRole('img', { name: /Kukki, Oruin e Maron sentados/ });
   await expect(photo).toBeVisible();

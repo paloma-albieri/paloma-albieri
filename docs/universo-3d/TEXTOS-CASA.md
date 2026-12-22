@@ -15,7 +15,7 @@ Escreva por cima do que quiser mudar. O que não mudar, deixe como está.
 - **Sala:** Vitrola, fotos e a mesa do café.
 - **Gatos:** Kukki, Oruin e Maron moram aqui.
 - **Pole:** O canto de treinar força e calma.
-- **Quarto:** Cama, telescópio e um Maron dormindo.
+- **Quarto:** Cama, espelho, retrato e um Maron dormindo.
 
 ## Interruptores
 
@@ -31,6 +31,14 @@ Escreva por cima do que quiser mudar. O que não mudar, deixe como está.
 - **Pop-up — linha acima do título:** eu sou a Paloma
 - **Pop-up — Sobre mim:** Sou brasileira e moro no Japão. Tenho formação em Marketing e um lado tech que vem de família. Gosto de gente e de silêncio, de criar e de planejar. Aqui você conhece os dois lados.
 - **Pop-up — botão:** Ler a minha história
+
+### Quadro dos gatos
+
+- **Etiqueta ao passar o mouse:** Os donos da casa
+- **Balão de fala:** Kukki, Oruin e Maron: os donos da casa 🐾
+- **Pop-up — título:** Kukki, Oruin e Maron
+- **Pop-up — linha acima do título:** Meus gatos
+- **Pop-up — Kukki, Oruin e Maron:** Os donos da casa.
 
 ### Mala
 
@@ -112,7 +120,6 @@ E gosto muito de batata.
 - **Pop-up — título:** Vida real faz parte
 - **Pop-up — linha acima do título:** Como eu penso
 - **Pop-up — Vida real faz parte:** Os gatos, a loja, o canal de poker, o processo. A rotina não é bastidor escondido: é o que faz as pessoas quererem fazer parte do universo.
-- **Pop-up — Kukki, Oruin e Maron:** Os donos da casa.
 - **Pop-up — O Diabo Veste Prada:** Um dos quadros da parede.
 - **Pop-up — Naruto:** Um dos quadros da parede.
 - **Pop-up — BTS:** Um dos quadros da parede.

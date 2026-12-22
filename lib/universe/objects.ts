@@ -221,7 +221,6 @@ function essencePanel(title: string) {
 }
 
 const wallPhotos = [
-  ['quadroGatos', 'Kukki, Oruin e Maron', 'Os donos da casa.'],
   ['quadroPrada', 'O Diabo Veste Prada', 'Um dos quadros da parede.'],
   ['quadroNaruto', 'Naruto', 'Um dos quadros da parede.'],
   ['quadroBts', 'BTS', 'Um dos quadros da parede.'],
@@ -231,8 +230,13 @@ const wallPhotos = [
 const quemObjects: InteractiveObjectDef[] = [
   {
     id: 'retrato-sobre-mim', name: 'Retrato', hint: 'Sobre mim', type: 'furniture', model: 'prop.wall-photos',
-    position: [-7.12, 0, 4.4], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.25, 1.5, 0.4], offset: [0, 3.2, 0] }, markerY: 4.25, animation: 'none',
+    position: [-7.12, 0, 4.4], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.8, 2.3, 0.4], offset: [0, 3.1, 0] }, markerY: 4.55, animation: 'none',
     action: { panel: { kicker: pages.quem.hero.kicker, title: 'Sobre *mim*', items: [{ title: 'Sobre mim', photo: 'sobreMim', text: pages.quem.hero.text }], link: { label: 'Ler a minha história', href: '#conteudo-principal' } } }
+  },
+  {
+    id: 'quadro-gatos', name: 'Quadro dos gatos', hint: 'Os donos da casa', type: 'furniture', model: 'prop.wall-photos',
+    position: [-7.12, 0, 2.3], rotation: [0, Math.PI / 2, 0], hitArea: { size: [1.35, 1.15, 0.4], offset: [0, 3.3, 0] }, markerY: 4.1, animation: 'none',
+    action: { egg: { text: 'Kukki, Oruin e Maron: os donos da casa 🐾', fx: 'glow' }, panel: { kicker: 'Meus gatos', title: 'Kukki, Oruin e *Maron*', items: [{ title: 'Kukki, Oruin e Maron', photo: 'quadroGatos', text: 'Os donos da casa.' }] } }
   },
   {
     id: 'mala', name: 'Mala', hint: 'Estrada e descanso', type: 'furniture', model: 'prop.suitcase',
@@ -276,7 +280,7 @@ const quemObjects: InteractiveObjectDef[] = [
   },
   {
     id: 'espelho', name: 'Espelho', hint: 'Mudar o meu cabelo', type: 'furniture', model: 'prop.mirror',
-    position: [4.15, 0, -5.3], hitArea: { size: [0.95, 2, 0.5], offset: [0, 1, 0] }, markerY: 2.2, animation: 'none',
+    position: [-3, 0, 4.7], rotation: [0, 0.45, 0], hitArea: { size: [0.95, 2, 0.5], offset: [0, 1, 0] }, markerY: 2.2, animation: 'none',
     action: { hair: true }
   },
   {
@@ -286,7 +290,7 @@ const quemObjects: InteractiveObjectDef[] = [
   },
   {
     id: 'fotos', name: 'Parede de fotos', hint: 'Vida real faz parte', type: 'furniture', model: 'prop.wall-photos',
-    position: [-7.12, 0, -2.75], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.5, 1.9, 0.4], offset: [0, 2.75, 0] }, markerY: 3.95, animation: 'none',
+    position: [-7.12, 0, -2.75], rotation: [0, Math.PI / 2, 0], hitArea: { size: [2.5, 1.1, 0.4], offset: [0, 3.05, 0] }, markerY: 3.85, animation: 'none',
     action: {
       panel: {
         ...essencePanel('Vida real faz parte'),
@@ -346,7 +350,7 @@ const quemObjects: InteractiveObjectDef[] = [
   },
   {
     id: 'telescopio', name: 'Telescópio', hint: 'Curiosa', type: 'furniture', model: 'prop.telescope',
-    position: [-3, 0, 4.7], rotation: [0, -0.5, 0], hitArea: { size: [1.5, 2, 1], offset: [-0.2, 1, 0] }, markerY: 2.3, animation: 'lift',
+    position: [-2.6, 0, -2.5], rotation: [0, -0.5, 0], hitArea: { size: [1.5, 2, 1], offset: [-0.2, 1, 0] }, markerY: 2.3, animation: 'lift',
     action: { panel: textPanel(manner, 'Curiosa') }
   },
   {

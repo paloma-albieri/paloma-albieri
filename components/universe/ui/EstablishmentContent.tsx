@@ -46,7 +46,7 @@ export function MapContent() {
 
 export function EstablishmentContent({ establishment }: { establishment: Establishment }) {
   const { key } = establishment;
-  if (key === 'quem') return <QuemPage contact={establishment.contact} />;
+  if (key === 'quem') return <QuemPage />;
   const page = pages[key];
   const cta = key === 'ugc' ? 'Trabalhar comigo' : key === 'kukki' ? 'Falar comigo' : 'Pedir orçamento';
   // Loja e canal têm destino próprio; os serviços levam ao contato.

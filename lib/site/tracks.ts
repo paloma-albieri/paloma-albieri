@@ -57,7 +57,7 @@ export const tracks: Record<Locale, Record<TrackKey, TrackContent>> = {
         { title: 'Traduzir tecnologia', text: 'Explico o que cada parte faz para a pessoa decidir com clareza, nao por susto.' }
       ],
       proof:
-        'No Japao, sai da linha de producao para TI e construi sozinha um sistema interno em React, TypeScript, Postgres e Docker usado por 14 setores.',
+        'No Japao, passei da linha de producao para a area de tecnologia e me tornei desenvolvedora de sistemas.',
       cta: 'Quero automatizar minha operação'
     }
   },
@@ -97,7 +97,7 @@ export const tracks: Record<Locale, Record<TrackKey, TrackContent>> = {
         { title: '技術を翻訳する', text: '何を作るのか、なぜ必要なのかを分かる言葉で説明します。' }
       ],
       proof:
-        '日本の製造現場でライン作業から社内IT担当になり、React、TypeScript、Postgres、Dockerで14部門が使う社内システムを一人で作りました。',
+        '日本ではライン作業からIT分野に移り、システム開発者になりました。',
       cta: '仕組みを相談する'
     }
   }

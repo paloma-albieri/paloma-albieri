@@ -55,3 +55,11 @@ test('copy publica nao menciona Charcutaria', () => {
 test('copy publica nao identifica clientes removidos do portfolio', () => {
   assert.equal(/miaucaf[eé]|construtora\s+connect/i.test(text), false);
 });
+
+test('copy publica nao detalha o projeto interno de antigo empregador', () => {
+  const tracks = readFileSync(new URL('../lib/site/tracks.ts', import.meta.url), 'utf8');
+  const universe = readFileSync(new URL('../lib/universe/content.json', import.meta.url), 'utf8');
+  for (const source of [text, tracks, universe]) {
+    assert.equal(/\d+\s*setores|\d+\s*部門|sistema interno em|社内システムを一人で/i.test(source), false);
+  }
+});

@@ -1,0 +1,124 @@
+import { hrefFor, UNIVERSE_PATH } from './establishments';
+import type { PhotoId } from './photos';
+
+/**
+ * Página escrita "Quem é a Paloma?", abaixo da casa.
+ * Fonte oficial: docs/universo-3d/GUIA-QUEM-E-A-PALOMA.md.
+ * A casa 3D usa outra copy (pages.quem em content.json, conferida pelo TEXTOS-CASA.md): não misturar.
+ * Parágrafos separados por linha em branco.
+ */
+
+export interface EditorialLink { label: string; href: string }
+export interface EditorialItem { title: string; text: string }
+export interface SidePair { left: EditorialItem; right: EditorialItem; photo?: PhotoId }
+
+export const quemEditorial = {
+  seo: {
+    title: 'Quem é Paloma Albieri | Estratégia, criatividade e tecnologia',
+    description: 'Brasileira no Japão, estrategista digital, desenvolvedora e empreendedora. Conheça a história, os valores e a visão por trás do Universo Paloma.'
+  },
+
+  hero: {
+    kicker: 'Prazer, eu sou a Paloma.',
+    title: 'Eu nunca coube em uma única definição.',
+    text: 'Brasileira, vivendo no Japão, com a cabeça sempre em algum projeto.\n\nSou formada em Marketing, desenvolvedora web e empreendedora. Gosto de compreender pessoas, conectar ideias e construir aquilo que antes só existia na minha imaginação.\n\nNunca acreditei que precisasse escolher entre ser criativa e analítica, entre estratégia e tecnologia, entre gostar de gente e amar o silêncio.\n\nSou todas essas coisas. E é justamente dessa mistura que nasce o meu trabalho.',
+    links: [
+      { label: 'Conheça minha história', href: '#minha-historia' },
+      { label: 'Conheça o que eu faço', href: '#o-que-eu-faco' }
+    ] as EditorialLink[]
+  },
+
+  story: {
+    id: 'minha-historia',
+    kicker: 'Minha trajetória',
+    title: 'Nem sempre segui o roteiro. Ainda bem.',
+    items: [
+      { title: 'Minhas raízes têm vários endereços.', text: 'Morei em diferentes cidades do Brasil, conheci pessoas, lugares e formas distintas de viver. Mas, entre tantos endereços, Piracicaba continua sendo o lugar que carrego no coração.' },
+      { title: 'Antes de escrever códigos, eu sonhava com os palcos.', text: 'Desde pequena, me apaixonei por fotografia, maquiagem e produção. Fiz teatro e, na adolescência, queria ser atriz. Ao mesmo tempo, criava grupos, organizava encontros e planejava cada detalhe.\n\nHoje percebo que já existiam ali duas versões de mim: aquela que criava e aquela que queria entender como organizar a criação. Aparentemente, eu gostava dos bastidores tanto quanto do palco.' },
+      { title: 'Aprendi a entender pessoas. Depois, me aproximei das máquinas.', text: 'Me formei em Marketing e comecei Engenharia da Computação, curso que tranquei quando vim para o Japão. A formação em Marketing me ensinou a compreender pessoas, e o estudo da tecnologia abriu outras possibilidades para colocar minhas ideias em prática.\n\nNunca achei que precisaria abandonar uma área para trabalhar com a outra.' },
+      { title: 'O Japão mudou o roteiro.', text: 'Vim em busca de uma vida melhor. Comecei na linha de produção e, com o tempo, passei para a área de tecnologia e me tornei desenvolvedora de sistemas.\n\nRecomeçar em outro país me ensinou a observar, adaptar e aprender. Nem tudo seguiu o plano, mas muita coisa que aprendi no caminho faz parte da profissional que sou hoje.' },
+      { title: 'No fim, tudo fez sentido.', text: 'Social media, edição de vídeo, identidade visual, desenvolvimento web, empreendedorismo e inteligência artificial foram encontrando espaço na minha vida.\n\nO que antes parecia uma coleção de interesses se tornou meu maior diferencial: conseguir conectar áreas que muitas vezes são tratadas de forma isolada.\n\nE pensar que eu poderia ter escolhido só uma.' }
+    ] as EditorialItem[]
+  },
+
+  work: {
+    id: 'o-que-eu-faco',
+    kicker: 'O que eu faço',
+    title: 'Estratégia na cabeça, mão na execução.',
+    text: 'Gosto de pensar no digital como parte de um negócio, e não como um conjunto de tarefas soltas. Comunicação, identidade, experiência do cliente e tecnologia precisam conversar entre si.\n\nÉ nesse encontro que eu trabalho. Minha formação me ajuda a enxergar a estratégia; meu lado criativo dá forma às ideias; e a tecnologia me permite construir soluções de verdade.\n\nTambém desenvolvo meus próprios empreendimentos. É uma maneira de continuar criando, aprendendo e colocando minhas convicções em prática.',
+    directions: [
+      { title: 'Estratégia e comunicação', text: 'Ajudo a organizar o posicionamento e a presença digital de marcas, para que as pessoas entendam melhor o que elas fazem, por que isso importa e como se relacionar com elas.', link: { label: 'Conheça Social Media', href: hrefFor('social') } },
+      { title: 'Desenvolvimento e tecnologia', text: 'Construo sites, sistemas, automações e soluções com inteligência artificial, sempre a partir do problema que precisa ser resolvido.', link: { label: 'Conheça Sites e Sistemas', href: hrefFor('sites') } },
+      { title: 'Criação de conteúdo para marcas', text: 'Combino olhar criativo, produção e sensibilidade para desenvolver conteúdos que comuniquem com autenticidade e proximidade.', link: { label: 'Conheça UGC Creator', href: hrefFor('ugc') } }
+    ]
+  },
+
+  values: {
+    id: 'como-trabalho',
+    kicker: 'Como penso e trabalho',
+    title: 'Eu não quero apenas entregar um projeto. Quero que ele faça sentido para você.',
+    text: 'Cada negócio tem uma realidade diferente. Antes de escolher ferramentas, definir um serviço ou propor qualquer coisa, gosto de entender quem está do outro lado, quais são os seus objetivos e o que realmente precisa melhorar.\n\nVocê não precisa dominar tecnologia ou chegar sabendo exatamente o que contratar. Essa parte nós descobrimos juntos.',
+    items: [
+      { title: 'Clareza antes de qualquer decisão.', text: 'Entender o cenário ajuda a evitar investir tempo e dinheiro no lugar errado. Quero que você compreenda por que estamos construindo algo, e não apenas o que vamos construir.' },
+      { title: 'Identidade que não se perde no processo.', text: 'Seu negócio não precisa parecer com todos os outros para parecer profissional. Quero preservar aquilo que torna sua marca reconhecível e comunicar isso de forma clara.' },
+      { title: 'Uma experiência mais simples para seus clientes.', text: 'Trabalho para que as pessoas encontrem as informações de que precisam, entendam sua proposta e saibam qual é o próximo passo, seja entrar em contato, marcar um horário ou navegar pelo seu site.' },
+      { title: 'Tecnologia a favor da sua rotina.', text: 'Quando o cenário pede, podemos organizar processos, reduzir tarefas repetitivas e pensar em maneiras mais eficientes de trabalhar. A tecnologia deve facilitar a vida, não criar uma lista nova de problemas.' },
+      { title: 'Estratégia e execução no mesmo caminho.', text: 'Gosto de conectar planejamento, criação e desenvolvimento. Assim, as decisões de comunicação e as decisões técnicas podem trabalhar juntas, em vez de disputar espaço.' },
+      { title: 'Uma conversa de verdade.', text: 'Faço perguntas, escuto opiniões e prefiro explicar o porquê das decisões. Trabalho remotamente, conectando pessoas e negócios de lugares diferentes. O fuso horário a gente combina. As ideias não precisam de passaporte.' }
+    ] as EditorialItem[]
+  },
+
+  sides: {
+    id: 'alem-das-telas',
+    kicker: 'A mulher por trás dos projetos',
+    title: 'Sou feita de contrastes, não de contradições.',
+    text: 'Não sou feita apenas de estratégias, códigos, reuniões e projetos. Algumas das coisas que mais gosto de fazer nem sequer envolvem uma tela. E, sinceramente, acho muito mais interessante conhecer pessoas por inteiro.',
+    pairs: [
+      { left: { title: 'Força.', text: 'O pole dance me desafiou a confiar mais em mim mesma, a explorar o movimento e a desenvolver a minha força.' },
+        right: { title: 'Delicadeza.', text: 'Também é onde minha mente desacelera, encontro a minha feminilidade e vivo o momento. Pelo menos ali, o que gira é meu corpo, não os meus projetos.' } },
+      { left: { title: 'Rua.', text: 'Adoro sair para comer, conhecer restaurantes e descobrir lugares novos.' },
+        right: { title: 'Casa.', text: 'Estar em casa com os meus gatos é uma das minhas maneiras favoritas de aproveitar a vida. Sair é bom. Voltar também.' } },
+      { left: { title: 'Estrada.', text: 'Amo viajar, natureza, paisagens bonitas e dormir ao ar livre.' },
+        right: { title: 'Descanso.', text: 'Tenho espírito aventureiro, só não tenho necessariamente as pernas de uma aventureira. Se houver uma vista bonita e um lugar confortável, pode contar comigo.' } },
+      { left: { title: 'Papel.', text: 'Gosto de ler, amo papelaria e atualmente estou na minha fase de desenhos e pinturas.' },
+        right: { title: 'Tinta.', text: 'Meus hobbies mudam com o humor, com a estação do ano e, aparentemente, com a quantidade de materiais novos que encontro na papelaria.' } },
+      { left: { title: 'Doce.', text: "Chocolate, mocha com chantilly, sorvete com M&M's e Nutella estão na minha lista de pequenas felicidades." },
+        right: { title: 'Salgado.', text: 'Batatas, em praticamente qualquer formato. Não me peça para escolher. A vida já exige decisões difíceis demais.' }, photo: 'cafe' },
+      { left: { title: 'Barulho.', text: 'Sou de conversa, de criação e de muitas ideias ao mesmo tempo.' },
+        right: { title: 'Silêncio.', text: 'Também amo dormir, descansar e simplesmente existir. Minha produtividade tem modo avião, e o Maron concorda plenamente.' } }
+    ] as SidePair[]
+  },
+
+  cats: {
+    id: 'meus-gatos',
+    kicker: 'Meus gatos',
+    title: 'Três gatos, três personalidades. Um orçamento comprometido.',
+    text: 'Eles são parte da minha família, da minha rotina e, frequentemente, das minhas reuniões. Cada um tem um pouco da minha personalidade, embora nenhum deles pareça muito interessado nas despesas da casa.',
+    items: [
+      { title: 'Kukki, o departamento de relações públicas.', text: 'Laranja, carinhoso e amigo de praticamente todo mundo. Recebe visitas, distribui carinho e considera qualquer horário um excelente horário para comer. Um sachê na presença dele tem uma expectativa de vida preocupantemente curta.' },
+      { title: 'Oruin, o departamento de segurança.', text: 'Seu nome vem de All-in, do poker. A pronúncia japonesa deu origem a Oruin. Reservado, seletivo e muito consciente dos seus limites. Carinho é um privilégio, não um direito. Eu tenho acesso VIP. Você ainda está na lista de espera.' },
+      { title: 'Maron, o diplomata da família.', text: 'Calmo, delicado, come devagar e adora dormir grudadinho em mim. É o equilíbrio da casa, pelo menos até o Kukki convencê-lo a participar de alguma bagunça.' }
+    ] as EditorialItem[],
+    closing: 'Eu, aparentemente, sou responsável pelo financeiro.'
+  },
+
+  universe: {
+    id: 'meu-universo',
+    kicker: 'Meu Universo',
+    title: 'Por que criar um site, quando eu poderia criar um mundo?',
+    text: 'Durante muito tempo, tentei encontrar uma forma de apresentar tudo que gosto de fazer sem precisar escolher uma única versão de mim.\n\nUm portfólio convencional mostraria meus projetos. Uma página profissional explicaria meus serviços. Uma rede social revelaria fragmentos da minha rotina. Mas nenhuma dessas coisas, sozinha, parecia contar a história inteira.\n\nEntão decidi reuni-las em um lugar que tivesse a minha cara.\n\nCada estabelecimento deste Universo representa uma parte do que faço, do que acredito ou do que estou construindo. Eles possuem identidades e propósitos diferentes, mas compartilham a mesma origem: a minha curiosidade e a vontade de dar vida às ideias.\n\nAcredito que autenticidade não é enfeite. É estratégia. E não quero que você confie apenas no que digo. Quero que conheça o meu trabalho, no seu próprio ritmo.',
+    link: { label: 'Voltar à praça e explorar o Universo', href: UNIVERSE_PATH } as EditorialLink
+  },
+
+  contact: {
+    id: 'contato',
+    kicker: 'Agora quero conhecer você',
+    title: 'Você já conhece um pouco da minha história. Quero conhecer a sua.',
+    text: 'Talvez você tenha um negócio, uma ideia que ainda não saiu do papel ou um problema que não sabe exatamente como resolver.\n\nNão precisa ter todas as respostas, nem escolher um serviço antes de falar comigo. Pode me contar o que está acontecendo e o que deseja construir.\n\nPodemos começar com uma boa conversa. Escolha o canal em que se sentir mais à vontade.',
+    links: [
+      { channel: 'whatsapp', label: 'Conversar pelo WhatsApp', href: 'https://wa.me/817020122563' },
+      { channel: 'instagram', label: 'Conversar pelo Instagram', href: 'https://www.instagram.com/paloma.albieri/' },
+      { channel: 'email', label: 'Enviar um e-mail', href: 'mailto:contato@palomaalbieri.com' }
+    ] as (EditorialLink & { channel: 'whatsapp' | 'instagram' | 'email' })[]
+  }
+};

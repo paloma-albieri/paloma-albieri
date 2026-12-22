@@ -1,128 +1,161 @@
+import { Fragment } from 'react';
+import type React from 'react';
 import Link from 'next/link';
-import { pages } from '@/lib/universe/content';
+import { AtSign, Mail, MessageCircle } from 'lucide-react';
 import { UNIVERSE_PATH } from '@/lib/universe/establishments';
-import type { ContactTopic, ContentSection, TitledText } from '@/lib/universe/types';
-import { ContactButton } from './ContactButton';
+import { quemEditorial as copy, type EditorialItem } from '@/lib/universe/quemEditorial';
 import { MotionPhoto } from './MotionPhoto';
-import { Paragraphs, RichText } from './RichText';
+import { Photo } from './Photo';
+import { QuemEffects } from './QuemEffects';
+import { Paragraphs } from './RichText';
 import styles from './quem.module.css';
 
-const page = pages.quem;
-const section = (kicker: string): ContentSection => {
-  const found = page.sections.find((item) => item.kicker === kicker);
-  if (!found) throw new Error(`Seção ausente em content.json: ${kicker}`);
-  return found;
-};
-const plain = (text: string) => text.replace(/\*/g, '');
-/** Quebra o título no trecho marcado com asteriscos: um pedaço para cada lado da moeda. */
-const halves = (title: string) => title.split('*').map((part) => part.trim()).filter(Boolean);
-/** Divide um título sem marcação em duas metades: na primeira pausa (ponto ou vírgula) ou no meio das palavras. */
-function split(title: string): [string, string] {
-  const pause = title.search(/[.,] /);
-  if (pause > 0) return [title.slice(0, pause + 1), title.slice(pause + 2)];
-  const words = title.split(' ');
-  const middle = Math.ceil(words.length / 2);
-  return [words.slice(0, middle).join(' '), words.slice(middle).join(' ')];
+const icons = { whatsapp: MessageCircle, instagram: AtSign, email: Mail };
+
+/** Marca um bloco para aparecer ao entrar na tela (QuemEffects); `i` escalona os vizinhos. */
+const reveal = (i = 0, kind: 'up' | 'left' | 'flip' | 'zoom' = 'up') => ({ 'data-reveal': kind, style: { '--i': i } as React.CSSProperties });
+
+/** Título da abertura com cada palavra numa caixinha, para subirem uma a uma. */
+function Words({ text }: { text: string }) {
+  return <>{text.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className={styles.word} style={{ '--i': i } as React.CSSProperties}><span>{word}</span></span></Fragment>)}</>;
 }
-const paragraphsOf = (text: string) => text.split(/\n{2,}/);
 
-/** Página da Paloma: tudo gira em torno dos dois lados da mesma moeda. */
-export function QuemPage({ contact }: { contact: ContactTopic }) {
-  const story = section('Minha história');
-  const cats = section('Meus gatos');
-  const sides = section('Os dois lados');
-  const manner = section('Meu jeito');
-  const work = section('O que eu faço');
-  const fronts = section('Meu universo profissional');
-  const thinking = section('Como eu penso');
-  const [left, right] = halves(page.hero.title);
-  const [sidesLeft, sidesRight] = halves(sides.title);
-
+/**
+ * Página escrita "Quem é a Paloma?": apresentação pessoal, não portfólio.
+ * Texto em lib/universe/quemEditorial.ts; a casa 3D tem copy própria.
+ */
+export function QuemPage() {
+  const { hero, story, work, values, sides, cats, universe, contact } = copy;
   return (
     <article data-place="quem" className={styles.page}>
+      <QuemEffects />
       <header className={styles.hero}>
-        <p className={styles.hello}>{page.hero.kicker}</p>
-        <h1><span>{left}</span>{' '}<span>{right}</span></h1>
-        <div className={styles.portrait}>
-          <MotionPhoto id="retrato" start="retratoSemMoeda" startOnTop clip="/assets/universo/paloma/moeda-caindo.webp" duration={3160} priority />
+        <div className={styles.heroHead}>
+          <p className={styles.kicker}>{hero.kicker}</p>
+          <h1><Words text={hero.title} /></h1>
         </div>
-        <div className={styles.intro}><Paragraphs text={page.hero.text} /></div>
-        <div className={styles.actions}>
-          <ContactButton topic={contact} className={styles.primary}>Falar comigo</ContactButton>
-          <Link href={UNIVERSE_PATH} className={styles.secondary}>Voltar ao mapa</Link>
+        <div className={styles.heroPhoto}>
+          <div className={styles.portrait}>
+            <MotionPhoto id="retrato" start="retratoSemMoeda" startOnTop clip="/assets/universo/paloma/moeda-caindo.webp" duration={3160} priority />
+          </div>
+        </div>
+        <div className={styles.heroBody} {...reveal(4)}>
+          <div className={styles.text}><Paragraphs text={hero.text} /></div>
+          <div className={styles.actions}>
+            {hero.links.map(({ label, href }, i) => (
+              <a key={href} href={href} className={i === 0 ? styles.primary : styles.secondary}>{label}</a>
+            ))}
+          </div>
+          <Link href={UNIVERSE_PATH} className={styles.back}>Voltar ao mapa</Link>
         </div>
       </header>
 
-      <section className={styles.story} id="minha-historia">
-        <h2>{plain(story.title)}</h2>
-        <ol>{story.principles?.map((item) => <Entry key={item.title} item={item} />)}</ol>
+      <section id={story.id} className={styles.story} aria-labelledby={`${story.id}-titulo`}>
+        <div className={styles.storyHead} {...reveal()}>
+          <p className={styles.kicker}>{story.kicker}</p>
+          <h2 id={`${story.id}-titulo`}>{story.title}</h2>
+          <Photo id="sobreMim" className={styles.picture} />
+        </div>
+        <ol className={styles.timeline} data-timeline>{story.items.map((item) => <Entry key={item.title} item={item} {...reveal(0, 'left')} />)}</ol>
       </section>
 
-      <section className={styles.cats}>
-        <MotionPhoto id="gatos" start="gatosInicio" clip="/assets/universo/paloma/gatos-entrada.webp" duration={2880} />
-        <div>
-          <h2>{plain(cats.title)}</h2>
-          <ul>{cats.principles?.map((item) => <Entry key={item.title} item={item} />)}</ul>
+      <section id={work.id} className={styles.work} aria-labelledby={`${work.id}-titulo`}>
+        <div className={styles.workIntro} {...reveal()}>
+          <div>
+            <p className={styles.kicker}>{work.kicker}</p>
+            <h2 id={`${work.id}-titulo`}>{work.title}</h2>
+            <div className={styles.text}><Paragraphs text={work.text} /></div>
+          </div>
+          <Photo id="codigo" className={styles.picture} />
+        </div>
+        <ul className={styles.directions}>
+          {work.directions.map(({ title, text, link }, i) => (
+            <li key={title} {...reveal(i)}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Link href={link.href}>{link.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id={values.id} className={styles.values} aria-labelledby={`${values.id}-titulo`}>
+        <div {...reveal()}>
+          <p className={styles.kicker}>{values.kicker}</p>
+          <h2 id={`${values.id}-titulo`}>{values.title}</h2>
+          <div className={styles.text}><Paragraphs text={values.text} /></div>
+        </div>
+        <ul className={styles.benefits}>{values.items.map((item, i) => <Entry key={item.title} item={item} {...reveal(i % 2)} />)}</ul>
+      </section>
+
+      <section id={sides.id} className={styles.sides} aria-labelledby={`${sides.id}-titulo`}>
+        <div className={styles.sidesIntro} {...reveal()}>
+          <div>
+            <p className={styles.kicker}>{sides.kicker}</p>
+            <h2 id={`${sides.id}-titulo`}>{sides.title}</h2>
+            <div className={styles.text}><Paragraphs text={sides.text} /></div>
+          </div>
+          <Photo id="oculos" className={styles.picture} />
+        </div>
+        <ul className={styles.pairs}>
+          {sides.pairs.map(({ left, right, photo }) => (
+            <li key={left.title} className={styles.pair}>
+              <div className={styles.sideA} {...reveal(0, 'left')}>
+                {photo && <Photo id={photo} className={styles.detail} />}
+                <h3>{left.title}</h3>
+                <p>{left.text}</p>
+              </div>
+              <div className={styles.sideB} {...reveal(1, 'flip')}>
+                <h3>{right.title}</h3>
+                <p>{right.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id={cats.id} className={styles.cats} aria-labelledby={`${cats.id}-titulo`}>
+        <div className={styles.catsPhoto} {...reveal(0, 'zoom')}>
+          <MotionPhoto id="gatos" start="gatosInicio" clip="/assets/universo/paloma/gatos-entrada.webp" duration={2880} />
+        </div>
+        <div className={styles.catsText} {...reveal(1)}>
+          <p className={styles.kicker}>{cats.kicker}</p>
+          <h2 id={`${cats.id}-titulo`}>{cats.title}</h2>
+          <p>{cats.text}</p>
+          <ul>{cats.items.map((item, i) => <Entry key={item.title} item={item} {...reveal(i)} />)}</ul>
+          <p className={styles.closing} {...reveal(1)}>{cats.closing}</p>
         </div>
       </section>
 
-      <section className={styles.sides}>
-        <h2><span>{sidesLeft}</span>{' '}<span>{sidesRight}</span></h2>
-        {sides.principles?.map(({ title, text }) => {
-          const [one, other] = split(title);
-          const paragraphs = paragraphsOf(text);
-          const middle = Math.ceil(paragraphs.length / 2);
-          return (
-            <div key={title} className={styles.pair}>
-              <h3><span>{one}</span>{' '}<span>{other}</span></h3>
-              <div>{paragraphs.slice(0, middle).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-              <div>{paragraphs.slice(middle).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            </div>
-          );
-        })}
+      <section id={universe.id} className={styles.universe} aria-labelledby={`${universe.id}-titulo`}>
+        <p className={styles.kicker}>{universe.kicker}</p>
+        <h2 id={`${universe.id}-titulo`} {...reveal()}>{universe.title}</h2>
+        <div className={styles.text} {...reveal(1)}><Paragraphs text={universe.text} /></div>
+        <Link href={universe.link.href} className={styles.secondary}>{universe.link.label}</Link>
       </section>
 
-      <section className={styles.manner}>
-        <h2>{plain(manner.title)}</h2>
-        <ul>{manner.principles?.map((item) => <Entry key={item.title} item={item} />)}</ul>
-      </section>
-
-      <section className={styles.work}>
-        <div>
-          <h2>{plain(work.title)}</h2>
-          <Paragraphs text={work.lead ?? ''} />
-        </div>
-        <div>
-          <h3>{plain(fronts.title)}</h3>
-          <ul>{fronts.services?.map(({ title, text }) => <li key={title}><strong>{title}</strong><p><RichText text={text} /></p></li>)}</ul>
-        </div>
-      </section>
-
-      <section className={styles.thinking}>
-        <h2>{plain(thinking.title)}</h2>
-        <div className={styles.lead}><Paragraphs text={thinking.lead ?? ''} /></div>
-        <ul>{thinking.principles?.map((item) => <Entry key={item.title} item={item} />)}</ul>
-      </section>
-
-      <section className={styles.cta}>
-        <p className={styles.ctaKicker}>{page.cta.kicker}</p>
-        <h2>{page.cta.title}</h2>
-        <div className={styles.ctaText}><Paragraphs text={page.cta.text} /></div>
-        {page.cta.links ? (
-          <ul className={styles.channels}>
-            {page.cta.links.map(({ label, href }, i) => (
-              <li key={href}>
+      <section id={contact.id} className={styles.contact} aria-labelledby={`${contact.id}-titulo`}>
+        <p className={styles.kicker}>{contact.kicker}</p>
+        <h2 id={`${contact.id}-titulo`} {...reveal()}>{contact.title}</h2>
+        <div className={styles.text}><Paragraphs text={contact.text} /></div>
+        <ul className={styles.channels}>
+          {contact.links.map(({ channel, label, href }, i) => {
+            const Icon = icons[channel];
+            return (
+              <li key={href} {...reveal(i)}>
                 <a className={i === 0 ? styles.primary : styles.secondary} href={href}
-                  {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>{label}</a>
+                  {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
+                  <Icon size={18} aria-hidden="true" />{label}
+                </a>
               </li>
-            ))}
-          </ul>
-        ) : <ContactButton topic={contact} className={styles.primary}>Pedir orçamento</ContactButton>}
+            );
+          })}
+        </ul>
       </section>
     </article>
   );
 }
 
-function Entry({ item }: { item: TitledText }) {
-  return <li><h3>{item.title}</h3><Paragraphs text={item.text} /></li>;
+function Entry({ item, ...rest }: { item: EditorialItem } & React.HTMLAttributes<HTMLLIElement>) {
+  return <li {...rest}><h3>{item.title}</h3><Paragraphs text={item.text} /></li>;
 }

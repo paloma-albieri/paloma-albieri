@@ -146,8 +146,21 @@ test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', as
 
 test('página da Paloma: os dois lados, com as fotos sem fundo', async ({ page }) => {
   await open(page, `${CITY}/quem-e-a-paloma`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Muitas versões. Uma só Paloma.' })).toBeAttached();
-  await expect(page.getByRole('heading', { level: 3, name: 'Delicadeza também exige força' })).toBeAttached();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1, name: 'Eu nunca coube em uma única definição.' })).toBeAttached();
+  await expect(page.getByRole('heading', { level: 3, name: 'Delicadeza.' })).toBeAttached();
+  // Seções com âncora estável (o retrato da casa leva a #minha-historia).
+  for (const id of ['minha-historia', 'o-que-eu-faco', 'como-trabalho', 'alem-das-telas', 'meus-gatos', 'meu-universo', 'contato']) {
+    await expect(page.locator(`section#${id} h2`)).toHaveCount(1);
+  }
+  await expect(page.getByRole('link', { name: 'Conheça minha história' })).toHaveAttribute('href', '#minha-historia');
+  await expect(page.getByRole('link', { name: 'Conheça o que eu faço' })).toHaveAttribute('href', '#o-que-eu-faco');
+  for (const [name, href] of [['Conheça Social Media', '/pt/universo/social-media'], ['Conheça Sites e Sistemas', '/pt/universo/sites-e-sistemas'], ['Conheça UGC Creator', '/pt/universo/ugc-creator'], ['Voltar à praça e explorar o Universo', '/pt/universo']]) {
+    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
+  // A página é apresentação pessoal: sem catálogo de empreendimentos nem detalhes do antigo empregador.
+  const article = page.locator('article[data-place="quem"]');
+  await expect(article).not.toContainText(/Kukki Paper|PokerCat|INZAGGI|setores/);
   // Chamada final: os três canais, cada um com o seu destino.
   for (const [name, href] of [['Conversar pelo Instagram', 'https://www.instagram.com/paloma.albieri/'], ['Conversar pelo WhatsApp', 'https://wa.me/817020122563'], ['Enviar um e-mail', 'mailto:contato@palomaalbieri.com']]) {
     await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
@@ -446,7 +459,9 @@ test('cada endereço tem URL, título, canonical e conteúdo no HTML do servidor
     const response = await request.get(`${CITY}/${slug}`);
     expect(response.status(), slug).toBe(200);
     const html = await response.text();
-    expect(html.includes(`<title>${name} | Universo Paloma</title>`), slug).toBe(true);
+    // A página da Paloma tem título próprio, definido no guia editorial.
+    const title = slug === 'quem-e-a-paloma' ? 'Quem é Paloma Albieri | Estratégia, criatividade e tecnologia' : `${name} | Universo Paloma`;
+    expect(html.includes(`<title>${title}</title>`), slug).toBe(true);
     expect(html.includes(`rel="canonical" href="https://palomaalbieri.com${CITY}/${slug}"`), slug).toBe(true);
     expect((html.match(/<h1/g) ?? []).length, slug).toBe(1);
   }

@@ -1,20 +1,52 @@
-/* Quem é a Paloma: dourado e neutros da paleta oficial. A ideia da página são os dois lados da moeda. */
+/*
+ * Quem é a Paloma: página editorial. Acento único: dourado da paleta oficial, com os neutros de apoio.
+ * Guia: docs/universo-3d/GUIA-QUEM-E-A-PALOMA.md.
+ */
 .page {
-  --gold: #b49a5f; --gold-deep: #86602b; --gold-light: #efe3cc; --cream: #f5efe6; --sand: #d8c7b2; --coffee: #4a3428; --ink: #14100e;
-  --gutter: max(24px, calc((100vw - 1160px) / 2));
-  --split: linear-gradient(90deg, var(--gold-light) 50%, var(--coffee) 50%);
-  color: var(--coffee);
-  font-size: 17px;
-  line-height: 1.6;
+  --quem-gold: #b49a5f;
+  --quem-gold-deep: #86602b;
+  --quem-gold-light: #efe3cc;
+  --quem-cream: #f5efe6;
+  --quem-sand: #d8c7b2;
+  --quem-coffee: #4a3428;
+  --quem-ink: #14100e;
+  --quem-muted: #8a7f76;
+  --gutter: max(24px, calc((100vw - 1200px) / 2));
+  --space: clamp(56px, 9vw, 128px);
+  background: var(--quem-cream);
+  color: var(--quem-ink);
+  font-size: 18px;
+  line-height: 1.65;
   overflow: clip;
 }
-.page h1, .page h2 { font-weight: 600; line-height: 0.98; letter-spacing: -0.015em; text-wrap: balance; }
-.page h2 { font-size: clamp(40px, 5.4vw, 72px); }
-.page h3 { font-size: 28px; line-height: 1.1; }
+.page h1, .page h2, .page h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.page h1 { font-size: clamp(40px, 5.2vw, 80px); line-height: 1; }
+.page h2 { font-size: clamp(34px, 4.2vw, 62px); line-height: 1.04; }
+.page h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; }
 .page ul, .page ol { margin: 0; padding: 0; list-style: none; }
-.cutout { display: block; width: 100%; height: auto; }
+.page p + p { margin-top: 0.85em; }
+.page section[id] { scroll-margin-top: var(--header, 96px); }
+.page :focus-visible { outline: 3px solid var(--quem-ink); outline-offset: 3px; }
+.cats :focus-visible, .contact :focus-visible, .sideB :focus-visible { outline-color: var(--quem-cream); }
+
+.kicker { margin-bottom: 14px; color: var(--quem-gold-deep); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.text { max-width: 62ch; }
+.picture { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+/* Botões: dourado com texto preto; contorno no secundário. Mínimo de 48px. */
+.primary, .secondary {
+  display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px;
+  padding: 0 26px; border: 2px solid var(--quem-gold); border-radius: 25px; font-size: 16px; font-weight: 600; line-height: 1.2;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 200ms ease;
+}
+.primary { background: var(--quem-gold); color: var(--quem-ink); }
+.primary:hover { border-color: var(--quem-ink); background: var(--quem-ink); color: var(--quem-cream); }
+.secondary { border-color: var(--quem-ink); color: var(--quem-ink); }
+.secondary:hover { background: var(--quem-ink); color: var(--quem-cream); }
+.primary:active, .secondary:active { transform: translateY(1px); }
 
 /* Foto que toca uma animação curta: as camadas ocupam exatamente o lugar da foto final. */
+.cutout { display: block; width: 100%; height: auto; }
 .motion { position: relative; }
 .motion[data-phase="waiting"] > .cutout, .motion[data-phase="playing"] > .cutout { opacity: 0; }
 .motion[data-phase="leaving"] .layers { opacity: 0; transition: opacity 450ms ease; }
@@ -22,101 +54,175 @@
 .layers[data-on-top="true"] .clip { z-index: -1; }
 .layers[data-on-top="true"] { isolation: isolate; mask-image: linear-gradient(transparent, #000 9%); }
 
-/* ---------- abertura ---------- */
-.hero { display: grid; grid-template-columns: 1fr 1fr; background: var(--split); }
-.hero h1 { display: contents; font-size: clamp(34px, 5.6vw, 84px); }
-.hero h1 span { position: relative; z-index: 1; padding: 8px 12px 0 20px; }
-.hero h1 span:last-child { color: var(--cream); }
-.hello { grid-column: 1; padding: 40px 20px 0; font-family: var(--font-display); font-size: 24px; font-weight: 600; }
-.hello + h1 span { grid-row: 2; }
-.portrait { grid-column: 1 / -1; width: min(100%, 480px); margin: -44px auto 0; padding: 0 20px; }
-.intro, .actions { grid-column: 1 / -1; padding: 28px 24px 0; background: var(--cream); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 8px; }
-.primary, .secondary { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 0 26px; border: 2px solid var(--gold); border-radius: 25px; font-weight: 600; }
-.primary { background: var(--gold); color: var(--ink); }
-.primary:hover { border-color: var(--ink); background: var(--ink); color: var(--cream); }
-.secondary { border-color: currentcolor; }
-.secondary:hover { background: var(--coffee); color: var(--cream); }
+/* ---------- abertura: creme à esquerda, retrato com a moeda sobre o café à direita ---------- */
+.hero { display: grid; grid-template-areas: "head" "photo" "body"; }
+.heroHead { grid-area: head; padding: 48px var(--gutter) 28px; }
+.heroPhoto { grid-area: photo; display: flex; align-items: flex-end; justify-content: center; padding: 32px 20px 0; background: var(--quem-coffee); }
+.portrait { width: min(100%, 440px); }
+.heroBody { grid-area: body; padding: 32px var(--gutter) 64px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.back { display: inline-flex; min-height: 48px; align-items: center; margin-top: 12px; color: var(--quem-coffee); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.back:hover { color: var(--quem-ink); }
 
-/* ---------- caminho: uma linha dourada, uma moedinha por parada ---------- */
-.story { display: grid; gap: 40px; padding: clamp(72px, 9vw, 128px) var(--gutter); background: var(--cream); }
-.story ol { position: relative; display: grid; gap: 40px; padding-left: 44px; }
-.story ol::before { content: ''; position: absolute; top: 14px; bottom: 0; left: 10px; width: 2px; background: var(--gold); }
-.story li { position: relative; max-width: 60ch; }
-.story li::before { content: ''; position: absolute; top: 4px; left: -44px; width: 22px; height: 22px; border: 5px solid var(--gold); border-radius: 50%; background: var(--gold-light); }
-.story h3 { margin-bottom: 8px; }
+/* ---------- trajetória ---------- */
+.story { display: grid; gap: 48px; padding: var(--space) var(--gutter); }
+.storyHead .picture { max-width: 360px; margin-top: 36px; }
+.story .timeline { position: relative; display: grid; gap: 44px; padding-left: 40px; }
+.timeline::before { content: ''; position: absolute; top: 12px; bottom: 12px; left: 7px; width: 1px; background: var(--quem-gold); }
+.timeline li { position: relative; max-width: 62ch; }
+.timeline li::before { content: ''; position: absolute; top: 11px; left: -38px; width: 13px; height: 13px; border: 2px solid var(--quem-gold); border-radius: 50%; background: var(--quem-cream); }
+.timeline h3 { margin-bottom: 10px; }
 
-/* ---------- gatos: a cena de um lado, as personalidades do outro ---------- */
-.cats { display: grid; background: var(--coffee); color: var(--cream); }
-.cats > div:last-child { display: grid; align-content: center; gap: 36px; padding: 48px 24px 64px; }
-.cats ul { display: grid; gap: 28px; }
-.cats h3 { margin-bottom: 8px; color: #cdb276; }
+/* ---------- o que eu faço ---------- */
+.work { padding: var(--space) var(--gutter); border-top: 1px solid var(--quem-sand); }
+.workIntro { display: grid; gap: 40px; align-items: center; }
+.workIntro .picture { max-width: 420px; }
+.directions { display: grid; margin-top: 64px; border-top: 1px solid var(--quem-sand); }
+.directions li { display: grid; align-content: start; gap: 12px; padding: 28px 0; border-bottom: 1px solid var(--quem-sand); }
+.directions a { justify-self: start; display: inline-flex; min-height: 48px; align-items: center; color: var(--quem-gold-deep); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.directions a:hover { color: var(--quem-ink); }
 
-/* ---------- dois lados ---------- */
-.sides { padding: clamp(64px, 8vw, 112px) 0; background: var(--split); }
-.sides h2, .pair, .pair h3 { display: grid; grid-template-columns: 1fr 1fr; }
-.sides h2 { margin-bottom: 24px; }
-.sides h2 span, .pair h3 span, .pair > div { padding: 0 20px; }
-.sides h2 span:first-child, .pair h3 span:first-child, .pair > div:nth-of-type(1) { padding-left: var(--gutter); }
-.sides h2 span:last-child, .pair h3 span:last-child, .pair > div:nth-of-type(2) { padding-right: var(--gutter); color: var(--cream); }
-.pair { padding-top: 40px; }
-.pair h3 { grid-column: 1 / -1; margin-bottom: 10px; font-size: clamp(30px, 3.6vw, 46px); }
-.pair h3 span:last-child { color: #cdb276; }
+/* ---------- valores e benefícios ---------- */
+.values { display: grid; gap: 48px; padding: var(--space) var(--gutter); background: var(--quem-gold-light); }
+.values h2 { margin-bottom: 24px; }
+.benefits { border-top: 1px solid var(--quem-sand); }
+.benefits li { padding: 24px 0; border-bottom: 1px solid var(--quem-sand); }
+.benefits h3 { margin-bottom: 8px; }
+.benefits p { color: var(--quem-coffee); }
 
-/* ---------- jeito de trabalhar ---------- */
-.manner { display: grid; gap: 40px; padding: clamp(72px, 9vw, 128px) var(--gutter); background: var(--cream); }
-.manner ul { display: grid; gap: 32px 56px; }
-.manner h3, .thinking h3 { margin-bottom: 8px; }
+/* ---------- contrastes: cada par lado a lado (no celular, um depois do outro) ---------- */
+.sides { padding-top: var(--space); }
+.sidesIntro { display: grid; gap: 40px; align-items: end; padding: 0 var(--gutter) 64px; }
+.sidesIntro .picture { max-width: 320px; }
+.pair { display: grid; }
+.sideA, .sideB { padding: 36px var(--gutter); }
+.sideA { background: var(--quem-gold-light); }
+.sideB { background: var(--quem-coffee); color: var(--quem-cream); }
+.pair + .pair .sideA { border-top: 1px solid var(--quem-sand); }
+.pair + .pair .sideB { border-top: 1px solid rgba(245, 239, 230, 0.16); }
+.sideA h3, .sideB h3 { margin-bottom: 8px; }
+.sideB h3 { color: var(--quem-gold-light); }
+.detail { display: block; width: 120px; height: auto; margin-bottom: 18px; border-radius: 4px; }
 
-/* ---------- frentes ---------- */
-.work { display: grid; gap: 48px; padding: clamp(64px, 8vw, 112px) var(--gutter); background: var(--gold-light); }
-.work h2 { margin-bottom: 20px; }
-.work h3 { margin-bottom: 12px; }
-.work li { padding: 16px 0; border-top: 2px solid var(--gold); }
-.work strong { font-family: var(--font-display); font-size: 25px; line-height: 1.2; }
-.work a, .cta p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* ---------- gatos ---------- */
+.cats { display: grid; background: var(--quem-coffee); color: var(--quem-cream); }
+.catsPhoto { padding: 40px 20px 0; }
+.catsPhoto > * { width: min(100%, 560px); margin: 0 auto; }
+.catsText { padding: 40px var(--gutter) var(--space); }
+.cats .kicker { color: var(--quem-gold-light); }
+.cats h2 { margin-bottom: 20px; }
+.catsText > p { max-width: 58ch; }
+.catsText ul { display: grid; gap: 28px; margin-top: 40px; }
+.catsText h3 { margin-bottom: 6px; color: var(--quem-gold-light); }
+.closing { margin-top: 36px; font-family: var(--font-display); font-size: 24px; font-style: italic; }
 
-/* ---------- como eu penso e convite ---------- */
-.thinking { padding: clamp(72px, 9vw, 128px) var(--gutter); background: var(--cream); }
-.thinking > .lead { max-width: 68ch; margin: 28px 0 56px; }
-.thinking ul { display: grid; gap: 32px 48px; }
-.cta { padding: clamp(64px, 8vw, 112px) var(--gutter); background: var(--ink); color: var(--cream); }
-.ctaKicker { margin-bottom: 14px; color: #cdb276; font-size: 17px; font-weight: 600; }
-.ctaText { max-width: 56ch; margin: 20px 0 32px; }
-.channels { display: flex; flex-wrap: wrap; gap: 12px; }
-.cta .secondary { border-color: rgba(245, 239, 230, 0.55); color: var(--cream); }
-.cta .secondary:hover { border-color: var(--cream); background: var(--cream); color: var(--ink); }
-.page p + p { margin-top: 0.8em; }
-.cta .primary:hover { border-color: var(--cream); background: var(--cream); color: var(--ink); }
+/* ---------- por que um Universo ---------- */
+.universe { padding: var(--space) var(--gutter); }
+.universe h2 { max-width: 18ch; margin-bottom: 32px; font-size: clamp(38px, 5.4vw, 76px); }
+.universe .text { margin-bottom: 40px; }
+
+/* ---------- contato ---------- */
+.contact { padding: var(--space) var(--gutter); background: var(--quem-ink); color: var(--quem-cream); }
+.contact .kicker { color: var(--quem-gold); }
+.contact h2 { max-width: 20ch; }
+.contact .text { margin: 24px 0 36px; }
+.channels { display: flex; flex-direction: column; gap: 12px; }
+.contact .secondary { border-color: rgba(245, 239, 230, 0.7); color: var(--quem-cream); }
+.contact .secondary:hover, .contact .primary:hover { border-color: var(--quem-cream); background: var(--quem-cream); color: var(--quem-ink); }
 
 @media (max-width: 599px) {
-  .sides p { font-size: 15.5px; line-height: 1.5; }
-  .sides h2 span, .pair h3 span, .pair > div { padding-inline: 16px !important; }
+  .page { --gutter: 16px; font-size: 16.5px; }
+  .page h1 { font-size: clamp(34px, 11vw, 50px); }
+  .channels a, .actions a { width: 100%; }
 }
-@media (min-width: 760px) {
-  .manner ul { grid-template-columns: 1fr 1fr; }
-  .manner li:first-child { grid-column: 1 / -1; }
-  .thinking ul { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 600px) {
+  .page { --gutter: max(20px, calc((100vw - 1200px) / 2)); }
+  .channels { flex-direction: row; flex-wrap: wrap; }
+  .directions { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .workIntro { grid-template-columns: 1fr minmax(200px, 0.6fr); }
+  .sidesIntro { grid-template-columns: 1fr minmax(180px, 0.45fr); }
 }
 @media (min-width: 1000px) {
-  .hero { grid-template-columns: 1fr clamp(400px, 41vw, 620px) 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 0; }
-  .hello { grid-row: 1; align-self: end; padding: 48px 0 8px var(--gutter); }
-  .hero h1 span { padding: 0; }
-  .hero h1 span:first-child { grid-column: 1; padding-left: var(--gutter); }
-  .hero h1 span:last-child { grid-column: 3; padding: 0 var(--gutter) 0 28px; }
-  .layers[data-on-top="true"] { mask-image: none; }
-  .portrait { grid-row: 1 / -1; grid-column: 2; align-self: end; width: 100%; margin: 0; padding: 0; }
-  .intro, .actions { background: none; }
-  .intro { grid-row: 3; grid-column: 1; padding: 24px 24px 64px var(--gutter); }
-  .actions { grid-row: 3; grid-column: 3; align-content: start; padding: 28px var(--gutter) 64px 28px; color: var(--cream); }
-  .secondary:hover { border-color: var(--cream); background: var(--cream); color: var(--coffee); }
+  .page { --gutter: max(24px, calc((100vw - 1200px) / 2)); }
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: auto 1fr; grid-template-areas: "head photo" "body photo"; }
+  .heroHead { align-self: end; padding: 72px 48px 0 var(--gutter); }
+  .heroBody { padding: 28px 48px 72px var(--gutter); }
+  .heroPhoto { padding: 56px var(--gutter) 0 40px; }
+  .portrait { width: min(100%, 520px); }
+  .story { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: start; }
+  .storyHead { position: sticky; top: 110px; }
+  .directions { grid-template-columns: repeat(3, 1fr); }
+  .directions li { padding-right: 8px; }
+  .values { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: start; }
+  .pair { grid-template-columns: 1fr 1fr; }
+  .sideA { padding: 40px 48px 40px var(--gutter); }
+  .sideB { padding: 40px var(--gutter) 40px 48px; }
   .cats { grid-template-columns: 1fr 1fr; align-items: center; }
-  .cats .motion { align-self: stretch; }
-  .cats .motion img { height: 100%; object-fit: cover; }
-  .cats > div:last-child { padding: 56px var(--gutter) 56px 56px; }
-  .story { grid-template-columns: 5fr 7fr; gap: 64px; }
-  .story h2 { position: sticky; top: calc(var(--header) + 48px); align-self: start; }
-  .manner { grid-template-columns: 5fr 7fr; gap: 64px; }
-  .work { grid-template-columns: 1fr 1fr; gap: 80px; }
-  .thinking h2 { max-width: 15ch; }
+  .catsPhoto { padding: 64px 32px 64px var(--gutter); }
+  .catsText { padding: 64px var(--gutter) 64px 32px; }
+}
+/* ================= efeitos (só com QuemEffects ativo: sem JS ou com movimento reduzido, nada se esconde) ================= */
+.page { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Fio dourado antes de cada linha de cima: aparece junto com o bloco. */
+.kicker { display: flex; align-items: center; gap: 12px; }
+.kicker::before { content: ''; flex: none; width: 28px; height: 1px; background: currentcolor; transition: width 700ms var(--ease) 200ms; }
+.page[data-effects="on"] [data-reveal]:not([data-shown]) .kicker::before { width: 0; }
+
+/* Entrada de cada bloco, uma vez, escalonada pelos vizinhos. */
+.page[data-effects="on"] [data-reveal] {
+  transition: opacity 800ms var(--ease), transform 800ms var(--ease), clip-path 800ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.page[data-effects="on"] [data-reveal="up"]:not([data-shown]) { opacity: 0; transform: translateY(28px); }
+.page[data-effects="on"] [data-reveal="left"]:not([data-shown]) { opacity: 0; transform: translateX(-28px); }
+.page[data-effects="on"] [data-reveal="zoom"]:not([data-shown]) { opacity: 0; transform: scale(0.94); }
+/* O outro lado da moeda: o lado B vira depois do lado A. */
+.page[data-effects="on"] [data-reveal="flip"] { transform-origin: left center; transition-duration: 950ms; transition-delay: 260ms; }
+.page[data-effects="on"] [data-reveal="flip"]:not([data-shown]) { opacity: 0; transform: perspective(1100px) rotateY(-78deg); }
+.pair { perspective: 1100px; }
+
+/* Abertura: as palavras do título sobem uma a uma. */
+.word { display: inline-block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; vertical-align: top; }
+.word > span { display: inline-block; }
+.page[data-effects="on"] .word > span { animation: rise 900ms var(--ease) both; animation-delay: calc(150ms + var(--i) * 70ms); }
+.page[data-effects="on"] .heroHead .kicker { animation: fade 700ms var(--ease) both; }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Trajetória: a linha dourada se desenha com a rolagem e cada marcador acende ao chegar. */
+.page[data-effects="on"] .timeline::after {
+  content: ''; position: absolute; top: 12px; bottom: 12px; left: 6px; width: 3px; border-radius: 2px;
+  background: var(--quem-gold-deep); transform: scaleY(var(--progress, 0)); transform-origin: top;
+}
+.timeline li::before { transition: background-color 400ms ease 300ms, transform 400ms var(--ease) 300ms; z-index: 1; }
+.page[data-effects="on"] .timeline li[data-shown]::before { background: var(--quem-gold); transform: scale(1.15); }
+
+/* O que eu faço: o sublinhado do link cresce ao passar o mouse. */
+.directions a { text-decoration: none; background: linear-gradient(currentcolor, currentcolor) 0 calc(100% - 10px) / 100% 1px no-repeat; transition: background-size 300ms var(--ease), color 200ms ease; }
+.directions a:hover, .directions a:focus-visible { background-size: 100% 2px; }
+.directions li { transition: transform 300ms var(--ease); }
+.directions li:hover { transform: translateY(-4px); }
+
+/* Benefícios: uma barra dourada entra ao lado do item em foco. */
+.benefits li { position: relative; transition: padding-left 350ms var(--ease); }
+.benefits li::after { content: ''; position: absolute; top: 24px; bottom: 24px; left: 0; width: 3px; background: var(--quem-gold); transform: scaleY(0); transform-origin: top; transition: transform 350ms var(--ease); }
+.benefits li:hover, .benefits li:focus-within { padding-left: 20px; }
+.benefits li:hover::after, .benefits li:focus-within::after { transform: scaleY(1); }
+
+/* Gatos: o nome de cada um ganha um fio ao passar o mouse. */
+.catsText li h3 { display: inline; background: linear-gradient(var(--quem-gold), var(--quem-gold)) 0 100% / 0 1px no-repeat; transition: background-size 400ms var(--ease); }
+.catsText li:hover h3 { background-size: 100% 1px; }
+.catsText li h3 + p { margin-top: 6px; }
+
+/* Meu Universo: um traço dourado se desenha embaixo do título. */
+.universe h2::after { content: ''; display: block; width: 140px; height: 2px; margin-top: 28px; background: var(--quem-gold); transform-origin: left; transition: transform 900ms var(--ease) 500ms; }
+.page[data-effects="on"] .universe h2:not([data-shown])::after { transform: scaleX(0); }
+
+/* Botões: sobem um pouco ao passar o mouse. */
+.primary:hover, .secondary:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary, .directions li, .directions a, .benefits li, .benefits li::after, .catsText li h3, .kicker::before, .universe h2::after { transition: none; }
+  .primary:hover, .secondary:hover, .directions li:hover { transform: none; }
 }

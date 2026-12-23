@@ -45,7 +45,7 @@ export function UniverseStage() {
   return (
     <>
       {scene && <Stage scene={scene} />}
-      <Dialogs />
+      <Dialogs scene={scene} />
     </>
   );
 }
@@ -121,9 +121,10 @@ function Stage({ scene }: { scene: SceneId }) {
 
   useEffect(() => {
     if (!egg) return;
-    const timer = window.setTimeout(() => clearEgg(egg.nonce), EGG_MS);
+    // Na casa da Paloma o balão é escrito letra a letra: fica mais tempo para dar tempo de ler.
+    const timer = window.setTimeout(() => clearEgg(egg.nonce), EGG_MS + (scene === 'quem' ? egg.text.length * 14 : 0));
     return () => window.clearTimeout(timer);
-  }, [egg, clearEgg]);
+  }, [egg, clearEgg, scene]);
 
   const city = scene === 'city';
   const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: homeCopy.hint, social: 'Cada objeto responde a uma dúvida. Clique!', sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha', pokercat: 'O gato está no ar. Clique no estúdio!', ugc: 'Cada canto é uma área. Clique na sua!', kukki: 'A loja abre em breve. Pode mexer em tudo!' }[scene];

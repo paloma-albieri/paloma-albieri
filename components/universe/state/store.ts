@@ -31,6 +31,8 @@ interface UniverseState {
   home: Home;
   /** Muda a cada chamado: os gatos vêm correndo. */
   catCall: number;
+  /** Objetos já usados (para o placar de descobertas da casa da Paloma). */
+  found: string[];
   /** Faixa da vitrola: uma por frase. `nonce` recomeça a faixa a cada clique. */
   track: { index: number; nonce: number };
   setZone: (zone: string | null) => void;
@@ -72,6 +74,7 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   zone: null,
   home: { night: false, lights: true, music: false },
   catCall: 0,
+  found: [],
   setZone: (zone) => set({ zone }),
   toggleHome: (key) => set({ home: { ...get().home, [key]: !get().home[key] } }),
   track: { index: 0, nonce: 0 },
@@ -96,6 +99,7 @@ export const useUniverse = create<UniverseState>((set, get) => ({
     turns.set(id, turn + 1);
     const line = lines[turn % (lines.length || 1)];
     set({
+      ...(get().found.includes(id) ? {} : { found: [...get().found, id] }),
       ...(action.egg ? { egg: { text: line, fx: action.egg.fx, objectId: id, nonce: ++nonce } } : {}),
       ...(action.music ? { home: { ...get().home, music: true }, track: { index: turn % (lines.length || 1), nonce: ++nonce } } : {}),
       ...(action.panel ? { panel: { ...action.panel, quote: line } } : {}),

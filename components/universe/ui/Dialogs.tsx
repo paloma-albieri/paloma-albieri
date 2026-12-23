@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { receptionCopy, receptionHref, type Answers } from '@/lib/content/concierge';
@@ -10,7 +10,9 @@ import { trackContactClick } from '@/lib/tracking';
 import { contactTopics, product } from '@/lib/universe/content';
 import { establishments, hrefFor } from '@/lib/universe/establishments';
 import { hairCopy, hairStyles } from '@/lib/universe/hair';
-import { directoryCopy } from '@/lib/universe/homeCopy';
+import { directoryCopy, homeCopy } from '@/lib/universe/homeCopy';
+import { sceneObjects } from '@/lib/universe/objects';
+import type { SceneId } from '@/lib/universe/types';
 import { useUniverse } from '../state/store';
 import { Concierge } from './Concierge';
 import { HairPreview } from './HairPreview';
@@ -19,8 +21,8 @@ import { Paragraphs, RichText } from './RichText';
 import styles from './universe.module.css';
 
 /** <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao fechar. */
-function Dialog({ open, onClose, label, className, children }: {
-  open: boolean; onClose: () => void; label: string; className: string; children: ReactNode;
+function Dialog({ open, onClose, label, className, game = false, children }: {
+  open: boolean; onClose: () => void; label: string; className: string; game?: boolean; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -30,7 +32,7 @@ function Dialog({ open, onClose, label, className, children }: {
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog ref={ref} className={className} aria-label={label}
+    <dialog ref={ref} className={className} aria-label={label} data-theme={game ? 'jogo' : undefined}
       // `cancel` (Esc) é síncrono; `close` pode chegar depois de o painel seguinte já ter aberto.
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClose={() => { if (!ref.current?.open) onClose(); }}
@@ -45,21 +47,40 @@ function Dialog({ open, onClose, label, className, children }: {
   );
 }
 
-export function Dialogs() {
-  return <><PanelDialog /><ContactDialog /></>;
+/** Na casa da Paloma (scene "quem"), os pop-ups usam a moldura de jogo e mostram o placar de descobertas. */
+export function Dialogs({ scene = null }: { scene?: SceneId | null }) {
+  const game = scene === 'quem';
+  return <><PanelDialog game={game} /><ContactDialog game={game} /></>;
+}
+
+/** Placar da casa: quantos objetos já foram descobertos. */
+function Discoveries() {
+  const found = useUniverse((s) => s.found);
+  const ids = sceneObjects.quem.map((item) => item.id);
+  const count = ids.filter((id) => found.includes(id)).length;
+  return (
+    <div className={styles.discoveries}>
+      <span>{homeCopy.found}</span>
+      <span className={styles.foundBar} role="meter" aria-label={homeCopy.found} aria-valuemin={0} aria-valuemax={ids.length} aria-valuenow={count}
+        style={{ '--n': ids.length } as CSSProperties}>
+        <span style={{ width: `${(count / ids.length) * 100}%` }} />
+      </span>
+      <strong>{count}/{ids.length}</strong>
+    </div>
+  );
 }
 
 /** Título sem marcação nem ponto final: para não repetir no item o título do pop-up. */
 const bare = (title: string) => title.replaceAll('*', '').replace(/[.]$/, '');
 
-function PanelDialog() {
+function PanelDialog({ game }: { game: boolean }) {
   const panel = useUniverse((s) => s.panel);
   const closePanel = useUniverse((s) => s.closePanel);
   const openContact = useUniverse((s) => s.openContact);
   const title = !panel ? '' : panel === 'directory' ? directoryCopy.title.replaceAll('*', '') : panel === 'concierge' ? receptionCopy.pt.name : panel === 'hair' ? hairCopy.title
     : 'service' in panel ? serviceSummary(panel.service, 'pt').title : 'product' in panel ? product(panel.product).name : panel.title.replaceAll('*', '');
   return (
-    <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.sheet}>
+    <Dialog open={panel !== null} onClose={closePanel} label={title} className={styles.sheet} game={game}>
       {panel === 'directory' ? (
         <>
           <h2 className={styles.dialogTitle}><RichText text={directoryCopy.title} /></h2>
@@ -103,6 +124,7 @@ function PanelDialog() {
           {panel.contact && <button type="button" className={styles.button} onClick={() => openContact(panel.contact ?? 'geral')}>Pedir orçamento</button>}
         </>
       )}
+      {game && panel !== null && <Discoveries />}
     </Dialog>
   );
 }
@@ -180,7 +202,7 @@ function ServicePanel({ id, quote }: { id: ServiceId; quote?: string }) {
   );
 }
 
-function ContactDialog() {
+function ContactDialog({ game }: { game: boolean }) {
   const contact = useUniverse((s) => s.contact);
   const openContact = useUniverse((s) => s.openContact);
   const closeContact = useUniverse((s) => s.closeContact);
@@ -201,7 +223,7 @@ function ContactDialog() {
   }
 
   return (
-    <Dialog open={contact !== null} onClose={closeContact} label="Pedir orçamento" className={styles.sheet}>
+    <Dialog open={contact !== null} onClose={closeContact} label="Pedir orçamento" className={styles.sheet} game={game}>
       <h2 className={styles.dialogTitle}>Pedir orçamento</h2>
       <p>Escolha a frente, copie a mensagem e me envie no Instagram <strong>@paloma.albieri</strong>. Eu respondo com os próximos passos.</p>
       <div className={styles.topics} role="group" aria-label="Assunto">

@@ -4,6 +4,8 @@
  */
 export const homeCopy = {
   hint: 'Psiu... cada objeto guarda um pedacinho de mim.',
+  /** Placar dos pop-ups da casa (moldura de jogo). */
+  found: 'Descobertas na casa',
   switches: { night: 'Modo noturno', lights: 'Acender as luzes', music: 'Colocar uma trilha sonora' },
   callCats: 'Convocar a diretoria',
   catCall: 'Kukki! Oruin! Maron! Reunião extraordinária. Temos petiscos!'

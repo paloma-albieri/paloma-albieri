@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { MathUtils, type Group, type Mesh } from 'three';
@@ -74,10 +74,38 @@ export function InteractiveObject({ def, children }: { def: InteractiveObjectDef
       {(hovered || egg) && (
         <Html position={[0, def.markerY + 0.35, 0]} center zIndexRange={[4, 0]} style={{ pointerEvents: 'none' }}>
           {egg
-            ? <div className={styles.speech}>{egg.text}</div>
+            ? <Speech key={egg.nonce} name={def.name} text={egg.text} />
             : <div className={styles.label}><strong>{def.name}</strong><span>{def.hint}</span></div>}
         </Html>
       )}
     </group>
+  );
+}
+
+/**
+ * Balão de fala. Na casa da Paloma vira caixa de diálogo de jogo: nome na plaquinha,
+ * texto que aparece letra a letra e a setinha de continuar. Com movimento reduzido, o texto vem inteiro.
+ */
+function Speech({ name, text }: { name: string; text: string }) {
+  const game = useUniverse((s) => s.readyScene === 'quem');
+  const reduced = useUniverse((s) => s.reducedMotion);
+  const typing = game && !reduced;
+  const [shown, setShown] = useState(typing ? 0 : text.length);
+  useEffect(() => {
+    if (!typing) return;
+    const timer = window.setInterval(() => setShown((count) => {
+      if (count >= text.length) { window.clearInterval(timer); return count; }
+      return count + 1;
+    }), 14);
+    return () => window.clearInterval(timer);
+  }, [typing, text]);
+  if (!game) return <div className={styles.speech}>{text}</div>;
+  const done = shown >= text.length;
+  return (
+    <div className={`${styles.speech} ${styles.dialogue}`} data-done={done || undefined}>
+      <span className={styles.speaker}>{name}</span>
+      <span className={styles.srOnly}>{text}</span>
+      <span aria-hidden="true">{text.slice(0, shown)}<span className={styles.ghost}>{text.slice(shown)}</span></span>
+    </div>
   );
 }

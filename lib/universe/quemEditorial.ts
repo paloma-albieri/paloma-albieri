@@ -41,7 +41,7 @@ export const quemEditorial = {
     /** Reação de cada gato a cada carinho. O Oruin precisa de três: carinho é privilégio. */
     reactions: {
       Kukki: ['Kukki ronronou alto.'],
-      Oruin: ['Oruin te observou de longe.', 'Oruin está pensando no assunto.', 'Oruin aceitou o carinho. Você entrou na lista VIP.'],
+      Oruin: ['Oruin te observou de longe.', 'Oruin está pensando no assunto.', 'Oruin aceitou o carinho. Você subiu algumas posições na lista de espera.'],
       Maron: ['Maron ronronou baixinho e voltou a cochilar.']
     } as Record<string, string[]>
   },

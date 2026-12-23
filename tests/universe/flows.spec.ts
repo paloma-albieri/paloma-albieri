@@ -230,7 +230,7 @@ test('página da Paloma: cada seção tem uma missão; as seis conquistas zeram 
   for (const [name, times] of [['Kukki', 1], ['Oruin', 3], ['Maron', 1]] as const) {
     for (let i = 0; i < times; i++) await page.getByRole('button', { name: `Fazer carinho no ${name}` }).click();
   }
-  await expect(page.getByText('Oruin aceitou o carinho. Você entrou na lista VIP.')).toBeVisible();
+  await expect(page.getByText('Oruin aceitou o carinho. Você subiu algumas posições na lista de espera.')).toBeVisible();
   // A trajetória conta quando a leitura passa do fim dela.
   await page.locator('#contato').scrollIntoViewIfNeeded();
   await expect(page.getByRole('status').filter({ hasText: 'Página zerada' })).toBeVisible();
@@ -290,6 +290,11 @@ test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async (
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   }
+  // Na casa, os pop-ups têm moldura de jogo e contam as descobertas.
+  await page.mouse.click((await locate(page, 'globo')).x, (await locate(page, 'globo')).y);
+  await expect(page.locator('dialog[open]')).toHaveAttribute('data-theme', 'jogo');
+  await expect(page.getByRole('meter', { name: 'Descobertas na casa' })).toHaveAttribute('aria-valuenow', '5');
+  await page.keyboard.press('Escape');
   const phone = await locate(page, 'celular-instagram');
   await page.mouse.click(phone.x, phone.y);
   // Só confere o destino: o teste não abre o Instagram.

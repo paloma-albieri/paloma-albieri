@@ -20,7 +20,7 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 - **PokerCat** passou de canal de comentários a canal no YouTube, com aulas, reviews, podcast e produtos digitais em preparação. O apresentador é o **All-in**, o gato tigrado da Paloma.
 - **Paleta oficial:** um acento por endereço, nunca todos juntos. Esmeralda em Sites e Sistemas, rubi em Social Media, dourado em Quem é a Paloma e INZAGGI, ametista em UGC Creator. A casa da Paloma já segue; os outros interiores são recoloridos conforme cada um é aprofundado. Exceção decidida pela Paloma em 23/12/2026: a página escrita "Quem é a Paloma?" usa também ametista, violeta (ametista claro) e rubi, num visual de revista de moda; as três direções de "O que eu faço" levam a cor do seu endereço.
 - **Quem é a Paloma** ganhou história, gatos e "dois lados", escritos a partir das respostas dela. O texto do protótipo continua na seção "O que eu faço". Os três gatos da cidade são os reais.
-- Faltam os endereços do TikTok, do LinkedIn, do YouTube da Paloma e do canal do PokerCat.
+- Faltam os endereços do YouTube da Paloma e do canal do PokerCat. TikTok (`tiktok.com/@palomaalbieri`) e LinkedIn (`linkedin.com/in/paloma-albieri`) informados em 23/12/2026.
 
 ## Diferenças de tom
 

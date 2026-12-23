@@ -318,6 +318,7 @@ test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async (
     const dialog = page.getByRole('dialog', { name: `Me acompanhe no ${name}` });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('link')).toHaveCount(href ? 1 : 0);
+    if (href) await expect(dialog.getByRole('link')).toHaveAttribute('href', href);
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   }

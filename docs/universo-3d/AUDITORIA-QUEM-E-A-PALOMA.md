@@ -156,8 +156,8 @@ Legenda: **Balão** = fala no clique; **Saiba mais →** = pop-up oferecido no b
 | 25 | Cavalete (Criatividade além das telas.) | Escritório | Título | Saiba mais → "Bonito, sim. Sem propósito, não." mais "Quando estou longe do computador..." |
 | 26 | Globo (Sem fronteiras para criar.) | Pole | "E aí, de onde vem nosso próximo projeto?" | Saiba mais → "Estou no Japão. Você não precisa estar." |
 | 27 | Celular Instagram | Escritório | Título | Saiba mais → "Me acompanhe no Instagram" com link para o perfil |
-| 28 | Celular TikTok (Em breve) | Escritório | Título | Saiba mais → pop-up sem link (endereço pendente) |
-| 29 | Celular LinkedIn (Em breve) | Escritório | Título | Saiba mais → pop-up sem link (endereço pendente) |
+| 28 | Celular TikTok | Escritório | Título | Saiba mais → "Me acompanhe no TikTok" com link para `tiktok.com/@palomaalbieri` |
+| 29 | Celular LinkedIn | Escritório | Título | Saiba mais → "Me acompanhe no LinkedIn" com link para `linkedin.com/in/paloma-albieri` |
 
 A coluna "Cômodo" é aproximada, pela posição na sala.
 
@@ -271,6 +271,7 @@ Seis cartas: Força/Delicadeza, Rua/Casa, Estrada/Descanso, Papel/Tinta, Doce/Sa
 | 23/12/2026 | Balões e pop-ups da casa com cara de jogo | Unificar a linguagem da casa com a da página |
 | 23/12/2026 | Fala final do Oruin: "subiu algumas posições na lista de espera" | Não contradizer "Você ainda está na lista de espera" |
 | 23/12/2026 | Balão primeiro, pop-up no "Saiba mais" | O clique fica mais leve; o contexto vem só se a pessoa quiser |
+| 23/12/2026 | História sem objeto na casa; TikTok e LinkedIn ganham endereço | Decisão e dados da Paloma |
 | 23/12/2026 | Pela lista "O que tem aqui", pop-up direto | A cena 3D fica fora da árvore de acessibilidade; o teclado precisa de um caminho completo |
 
 ---
@@ -304,7 +305,7 @@ Seis cartas: Força/Delicadeza, Rua/Casa, Estrada/Descanso, Papel/Tinta, Doce/Sa
 - **Casa, parte 3:** qualidades em objetos.
   - O clique mostra o balão sem abrir o pop-up.
   - O pop-up tem moldura de jogo e a barra conta 5 descobertas.
-  - Celulares das redes: Instagram com link, os outros sem.
+  - Celulares das redes: Instagram, TikTok e LinkedIn, cada um com o seu link.
 - **Página:** o café sobe a energia; as cartas viram e liberam a conquista; as seis conquistas zeram a página; com movimento reduzido aparecem só as fotos.
 - **Bateria completa:** 46 testes passando em 23/12/2026, além de lint, tipos, build e teste de copy.
 
@@ -325,9 +326,8 @@ O brief diz: "Não considere o projeto finalizado enquanto os assets forem provi
 
 1. **Assets provisórios:** a casa inteira ainda é blockout, incluindo a Paloma chibi e os gatos. Falta produzir os GLB (veja `ASSETS.md`) e ligar as animações de personagem.
 2. **Versão em japonês:** não existe; `/jp` redireciona. É preciso traduzir as duas copys (casa e página) e o jogo.
-3. **Redes:** faltam os endereços do TikTok e do LinkedIn. Os celulares mostram "Em breve".
-4. **Zoom de 200%:** ainda não testado.
-5. **Leitor de tela real** (NVDA/VoiceOver): os atributos estão certos, mas não houve um teste com o leitor de verdade.
+3. **Zoom de 200%:** ainda não testado.
+4. **Leitor de tela real** (NVDA/VoiceOver): os atributos estão certos, mas não houve um teste com o leitor de verdade.
 
 ### Textos da casa que não aparecem em lugar nenhum
 
@@ -337,7 +337,7 @@ O `content.json` tem estas seções de `pages.quem` que **nenhum objeto da casa 
 - **"Meu universo profissional"** (descrição dos seis endereços; o mural usa outros textos).
 - **A chamada final** da casa ("Já exploramos o meu universo. Vamos construir o seu?").
 
-A trajetória aparece só na versão da página escrita, e a casa só leva até ela pelo link do retrato. **Decisão pendente:** dar um objeto para a história na casa (um álbum, um mapa do Brasil com Piracicaba marcada, um passaporte) ou aposentar essas seções.
+A trajetória aparece só na versão da página escrita, e a casa só leva até ela pelo link do retrato. **Decidido pela Paloma (23/12/2026):** a casa não precisa de um objeto para a história. Ela fica na página escrita, e o retrato leva até lá. As seções continuam guardadas no `content.json`, sem uso.
 
 ### Diferenças pequenas entre casa e página (decisão da Paloma)
 

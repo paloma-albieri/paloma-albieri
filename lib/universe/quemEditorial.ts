@@ -25,6 +25,24 @@ export const quemEditorial = {
     kicker: 'Prazer, eu sou a Paloma.',
     title: 'Eu nunca coube em uma única definição.',
     text: 'Brasileira, vivendo no Japão, com a cabeça sempre em algum projeto.\n\nSou formada em Marketing, desenvolvedora web e empreendedora. Gosto de compreender pessoas, conectar ideias e construir aquilo que antes só existia na minha imaginação.\n\nNunca acreditei que precisasse escolher entre ser criativa e analítica, entre estratégia e tecnologia, entre gostar de gente e amar o silêncio.\n\nSou todas essas coisas. E é justamente dessa mistura que nasce o meu trabalho.',
+    /** Ficha de jogadora ao lado do retrato: conversa com o Universo 3D. Só detalhes já contados na página. */
+    hud: {
+      label: 'Ficha da jogadora',
+      name: 'Paloma',
+      life: { label: 'Vida', full: 'Vida cheia' },
+      energy: { label: 'Energia', note: 'Recarrega com mocha com chantilly.', start: 7, max: 10, full: 'Energia cheia' },
+      mode: { label: 'Modo', value: 'Criativa e analítica' },
+      inventory: {
+        label: 'Inventário',
+        coffee: { label: 'Café', action: 'Tomar um café e recarregar a energia' },
+        items: [
+          { icon: 'cat', label: 'Três gatos' },
+          { icon: 'laptop', label: 'Notebook' },
+          { icon: 'palette', label: 'Papelaria e tintas' },
+          { icon: 'glasses', label: 'Óculos escuros' }
+        ] as { icon: 'cat' | 'laptop' | 'palette' | 'glasses'; label: string }[]
+      }
+    },
     links: [
       { label: 'Conheça minha história', href: '#minha-historia' },
       { label: 'Conheça o que eu faço', href: '#o-que-eu-faco' }

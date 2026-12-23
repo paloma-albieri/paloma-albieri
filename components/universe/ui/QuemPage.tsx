@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { AtSign, Mail, MessageCircle } from 'lucide-react';
 import { UNIVERSE_PATH } from '@/lib/universe/establishments';
 import { quemEditorial as copy, type EditorialItem } from '@/lib/universe/quemEditorial';
-import { HeroCoin } from './HeroCoin';
 import { MotionPhoto } from './MotionPhoto';
 import { Photo } from './Photo';
 import { QuemEffects } from './QuemEffects';
+import { QuemHud } from './QuemHud';
 import { Paragraphs } from './RichText';
 import styles from './quem.module.css';
 
@@ -37,8 +37,8 @@ export function QuemPage() {
           <h1><Words text={hero.title} /></h1>
         </div>
         <div className={styles.heroPhoto}>
+          <QuemHud />
           <div className={styles.portrait} data-tilt>
-            <HeroCoin className={styles.coin} />
             <Photo id="retratoPrincipal" className={styles.cutout} priority />
           </div>
         </div>

@@ -187,6 +187,22 @@ test('página da Paloma: as fotos ganham vida uma vez e terminam na foto final',
   }
 });
 
+test('página da Paloma: o café do inventário enche a energia, um gomo por vez, até ficar cheia', async ({ page }) => {
+  await open(page, `${CITY}/quem-e-a-paloma`);
+  const meter = page.getByRole('meter', { name: 'Energia' });
+  const coffee = page.getByRole('button', { name: 'Tomar um café e recarregar a energia' });
+  await expect(meter).toHaveAttribute('aria-valuenow', '7');
+  await expect(page.getByText('Jogadora 1')).toHaveCount(0);
+  await coffee.click();
+  await expect(meter).toHaveAttribute('aria-valuenow', '8');
+  await coffee.click();
+  await coffee.click();
+  await expect(meter).toHaveAttribute('aria-valuetext', 'Energia cheia');
+  // Cheia: o café fica desativado e a barra não passa do máximo.
+  await coffee.click({ force: true });
+  await expect(meter).toHaveAttribute('aria-valuenow', '10');
+});
+
 test('página da Paloma: com movimento reduzido, só as fotos', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const clips: string[] = [];

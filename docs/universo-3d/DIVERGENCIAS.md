@@ -6,7 +6,7 @@ Nenhuma oferta foi alterada. Enquanto não houver decisão, os objetos 3D, a rec
 
 | # | Tema | Site oficial | Protótipo | Recomendação |
 | --- | --- | --- | --- | --- |
-| 1 | **Social media** | Declara que não faz gestão diária de perfil nem conteúdo contínuo isolado | Vende "Gestão do perfil com calendário, roteiros e legendas" em um prédio próprio | **Decidido pela Paloma (dez/2026):** o prédio fica, como direção de conteúdo dentro de Direção Digital, explicada em palavras simples para quem não é da área |
+| 1 | **Social media** | Declara que não faz gestão diária de perfil nem conteúdo contínuo isolado | Vende "Gestão do perfil com calendário, roteiros e legendas" em um prédio próprio | **Decidido pela Paloma (24/12/2026):** seguir o catálogo oficial, com três serviços: Consultoria (pontual), Assessoria (mensal) e Gestão (mensal, com produção e publicação). Substitui a decisão anterior, que tratava o prédio só como direção de conteúdo. Sem preços no site enquanto não forem validados |
 | 2 | **UGC Creator** | Não aparece | Oferta aberta, com portfólio em formação | **Decidido pela Paloma (dez/2026):** vira serviço para empresas. Objetos da casinha representam as áreas (beleza, skincare, tech…) e abririam vídeos. Por enquanto a sala tem só frases, a pedido dela; os vídeos reais entram depois |
 | 3 | **Entrada comercial** | Sempre pela triagem gratuita | "Pedir orçamento" por mensagem no Instagram | Triagem como caminho principal e Instagram como alternativa |
 | 4 | **Diagnóstico** | Etapa paga, com proposta | "Diagnóstico de perfil" listado como serviço e "Diagnóstico" como primeiro passo, sem dizer que é pago | Usar "diagnóstico" só para o serviço pago |

@@ -358,14 +358,14 @@ Escreva por cima do que quiser mudar. O que não mudar, deixe como está.
 
 ### LinkedIn
 
-- **Etiqueta ao passar o mouse:** Em breve
+- **Etiqueta ao passar o mouse:** Abrir o meu LinkedIn
 - **Pop-up — título:** Me acompanhe no LinkedIn
 - **Pop-up — linha acima do título:** LinkedIn
 - **Pop-up — Me acompanhe no LinkedIn:** Meu lado profissional, sem a necessidade de fingir que sou outra pessoa de segunda a sexta.
 
 ### TikTok
 
-- **Etiqueta ao passar o mouse:** Em breve
+- **Etiqueta ao passar o mouse:** Abrir o meu TikTok
 - **Pop-up — título:** Me acompanhe no TikTok
 - **Pop-up — linha acima do título:** TikTok
 - **Pop-up — Me acompanhe no TikTok:** Ideias rápidas, momentos espontâneos e tudo aquilo que merece ser compartilhado antes que eu mude de assunto.

@@ -13,6 +13,7 @@ import { directoryCopy, homeCopy } from '../../lib/universe/homeCopy';
 import { homeZones } from '../../lib/universe/homeZones';
 import { createWalker, obstacles, routeCollisions, routes, segmentHits, stepWalker } from '../../lib/universe/navigation';
 import { sceneObjects } from '../../lib/universe/objects';
+import { socialPage, socialRoom } from '../../lib/universe/socialCopy';
 import { socials } from '../../lib/universe/socials';
 
 const prototype = readFileSync('docs/universo-3d/prototipo/prototipo-universo-paloma.html', 'utf8');
@@ -161,7 +162,7 @@ test('todo parágrafo e título do protótipo existe no conteúdo extraído', ()
   const body = prototype.slice(prototype.indexOf('id="view-social"'), prototype.indexOf('id="view-soon"')).replace(/<svg[\s\S]*?<\/svg>/g, '');
   const missing = [...body.matchAll(/<(p|h1|h2|h3)(?: [^>]*)?>([\s\S]*?)<\/\1>/g)].map((match) => plain(match[2])).filter((text) => text && !text.startsWith('¥'))
     .filter((text) => !extracted.includes(text) && !products.some((product) => product.name === text));
-  // Troca decidida pela Paloma: o Social Media é direção de conteúdo, não gestão diária do perfil.
+  // Parágrafo retirado do protótipo; a página de Social Media usa socialCopy.ts, com os três serviços do catálogo.
   expect(missing.sort()).toEqual(['Gestão do perfil com calendário, roteiros e legendas pensados para busca e para venda — não para preencher grade.']);
 
 });
@@ -196,6 +197,26 @@ test('cada texto do TEXTOS-CASA.md oficial está na casa e na página da Paloma'
   expect(entries.length).toBeGreaterThan(150);
   expect(missing).toEqual([]);
   expect(hairStyles.map((style) => style.name).join(' · ')).toBe('Pontas vinho · Preto · Mechas rosa · Loiro · Mechas lilás · Mechas azuis · Acobreado');
+});
+
+test('cada texto do TEXTOS-SOCIAL-MEDIA.md está no estúdio e na página', () => {
+  const leaves: string[] = [];
+  const collect = (value: unknown): void => {
+    if (typeof value === 'string') leaves.push(value.toLowerCase());
+    else if (Array.isArray(value)) value.forEach(collect);
+    else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+  };
+  collect([Object.values(socialPage.game.final).join(' '), socialRoom, socialPage, sceneObjects.social, pages.social.roomSign]);
+  const everything = leaves.join('\n');
+  const source = readFileSync('docs/universo-3d/TEXTOS-SOCIAL-MEDIA.md', 'utf8').replace(/\r\n/g, '\n');
+  const lines = [...source.matchAll(/^(?:- |\s*\d\. )\*\*(.+?)\*\* ?(.*)$/gm)];
+  const missing = lines.filter(([, label, text]) => {
+    // Origem do texto ([Notion], [site]) é anotação; o que sobra é a copy.
+    const parts = text.split(/\*\*\[[^\]]*\]\*\*/).map((part) => part.trim().toLowerCase()).filter(Boolean);
+    return label !== 'Conquistas da página:' && !parts.every((part) => everything.includes(part) || (/^\d/.test(part) ? false : /chegou|escolheu|percorreu|abriu/.test(part)));
+  }).map(([line]) => line);
+  expect(lines.length).toBeGreaterThan(80);
+  expect(missing).toEqual([]);
 });
 
 test('os estados de animação produzem poses distintas', () => {

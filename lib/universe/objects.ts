@@ -1,8 +1,9 @@
 import { receptionCopy } from '@/lib/content/concierge';
 import { serviceSummary } from '@/lib/content/services';
 import { egg, pages, POKERCAT_INSTAGRAM, products } from './content';
+import { socialRoom } from './socialCopy';
 import { homeSocials, type Social } from './socials';
-import type { ContentSection, InteractiveObjectDef, PanelContent, SceneId } from './types';
+import type { ContentSection, InteractionAction, InteractiveObjectDef, PanelContent, SceneId } from './types';
 
 const proofs = pages.sites.sections.find((section) => section.kicker === 'Trabalhos e provas');
 
@@ -181,7 +182,6 @@ const myCats = sectionOf(pages.quem.sections, 'Meus gatos');
 const sides = sectionOf(pages.quem.sections, 'Os dois lados');
 const work = sectionOf(pages.quem.sections, 'O que eu faço');
 const essence = sectionOf(pages.quem.sections, 'Como eu penso');
-const clarity = sectionOf(pages.social.sections, 'Comece por aqui');
 const ugcFormats = sectionOf(pages.ugc.sections, 'Serviços · formatos');
 const ugcAreas = sectionOf(pages.ugc.sections, 'Áreas · frases');
 const ugcPortfolio = sectionOf(pages.ugc.sections, 'Trabalhos feitos · portfólio inicial');
@@ -377,56 +377,62 @@ const quemObjects: InteractiveObjectDef[] = [
   ...homeSocials.map(socialPhone)
 ];
 
+/** Balão com a fala do objeto; o "Saiba mais" abre a resposta. */
+function studioAction(id: keyof typeof socialRoom.objects): InteractionAction {
+  const { line, kicker, title, text } = socialRoom.objects[id];
+  return { egg: { text: line, fx: 'wiggle' }, panel: { kicker, title, eyebrow: true, items: [{ title, text }], contact: 'social' } };
+}
+
 const socialObjects: InteractiveObjectDef[] = [
   {
-    id: 'cesto-posts', name: 'Cesto de posts', hint: 'O que custa postar por postar', type: 'furniture', model: 'prop.post-basket',
+    id: 'cesto-posts', name: 'Cesto de posts', hint: socialRoom.objects['cesto-posts'].hint, type: 'furniture', model: 'prop.post-basket',
     position: [-4.3, 0, 3.2], rotation: [0, 0.5, 0], hitArea: { size: [1.7, 1.6, 1.8], offset: [0, 0.8, 0.2] }, markerY: 1.95, animation: 'lift',
-    action: { panel: { kicker: clarity.kicker, title: clarity.title, items: [{ title: clarity.title, text: clarity.lead ?? '' }], contact: 'social' } }
+    action: studioAction('cesto-posts')
   },
   {
-    id: 'espelho-perfil', name: 'Espelho do perfil', hint: 'O que as pessoas entendem?', type: 'furniture', model: 'prop.profile-mirror',
+    id: 'espelho-perfil', name: 'Espelho do perfil', hint: socialRoom.objects['espelho-perfil'].hint, type: 'furniture', model: 'prop.profile-mirror',
     position: [-3.9, 0, -4.1], hitArea: { size: [1.5, 2.7, 0.7], offset: [0, 1.35, 0] }, markerY: 3, animation: 'none',
-    action: { panel: { ...textPanel(clarity, 'O que as pessoas entendem quando veem o seu perfil?'), contact: 'social' } }
+    action: studioAction('espelho-perfil')
   },
   {
-    id: 'bussola', name: 'Bússola', hint: 'Sobre o que falar?', type: 'furniture', model: 'prop.compass',
+    id: 'bussola', name: 'Bússola', hint: socialRoom.objects['bussola'].hint, type: 'furniture', model: 'prop.compass',
     position: [-3.6, 0, -1.2], hitArea: { size: [1.4, 1.4, 1.4], offset: [0, 0.7, 0] }, markerY: 1.75, animation: 'lift',
-    action: { panel: { ...textPanel(clarity, 'Sobre o que a sua empresa deve falar?'), contact: 'social' } }
+    action: studioAction('bussola')
   },
   {
-    id: 'calendario', name: 'Calendário', hint: 'O que postar, e quando?', type: 'furniture', model: 'prop.content-calendar',
+    id: 'calendario', name: 'Calendário', hint: socialRoom.objects['calendario'].hint, type: 'furniture', model: 'prop.content-calendar',
     position: [-0.8, 0, -4.7], hitArea: { size: [2.9, 2.2, 0.4], offset: [0, 2.6, 0] }, markerY: 3.95, animation: 'none',
-    action: { panel: { ...textPanel(clarity, 'O que postar, e quando?'), contact: 'social' } }
+    action: studioAction('calendario')
   },
   {
-    id: 'claquete', name: 'Claquete', hint: 'Como virar conteúdo?', type: 'device', model: 'prop.clapperboard',
+    id: 'claquete', name: 'Claquete', hint: socialRoom.objects['claquete'].hint, type: 'device', model: 'prop.clapperboard',
     position: [3.6, 0, 0.4], rotation: [0, 0.35, 0], hitArea: { size: [2.3, 1.8, 1.4], offset: [0, 0.9, 0] }, markerY: 2.1, animation: 'lift',
-    action: { panel: { ...textPanel(clarity, 'Como transformar isso em conteúdo?'), contact: 'social' } }
+    action: studioAction('claquete')
   },
   {
-    id: 'grafico', name: 'Painel de resultados', hint: 'Está funcionando?', type: 'device', model: 'prop.results-screen',
+    id: 'grafico', name: 'Painel de resultados', hint: socialRoom.objects['grafico'].hint, type: 'device', model: 'prop.results-screen',
     position: [3.4, 0, -4.55], hitArea: { size: [2.7, 3.5, 1], offset: [0, 1.75, 0.2] }, markerY: 3.75, animation: 'none',
-    action: { panel: { ...textPanel(clarity, 'Está funcionando?'), contact: 'social' } }
+    action: studioAction('grafico')
   },
   {
-    id: 'ring-light', name: 'Ring light', hint: 'Acender a ring light', type: 'device', model: 'prop.ring-light',
+    id: 'ring-light', name: 'Ring light', hint: socialRoom.ringLight.hint, type: 'device', model: 'prop.ring-light',
     position: [5.5, 0, -1.7], rotation: [0, 0.3, 0], hitArea: { size: [1.1, 2.6, 0.8], offset: [0, 1.3, 0] }, markerY: 2.85, animation: 'none',
-    action: { egg: egg('social', 'Acender a ring light') }
+    action: { egg: { text: socialRoom.ringLight.line, fx: 'glow' } }
   },
   {
-    id: 'mesa-social', name: 'Mesa de conversa', hint: 'Falar sobre a minha empresa', type: 'furniture', model: 'prop.talk-table',
+    id: 'mesa-social', name: 'Mesa de conversa', hint: socialRoom.table.hint, type: 'furniture', model: 'prop.talk-table',
     position: [-0.5, 0, 1.5], hitArea: { size: [1.5, 1, 1.5], offset: [0, 0.5, 0] }, markerY: 1.6, animation: 'none',
-    action: { contact: 'social' }
+    action: { egg: { text: socialRoom.table.line, fx: 'glow' }, panel: { kicker: socialRoom.table.kicker, title: socialRoom.table.title, eyebrow: true, items: socialRoom.table.items, contact: 'social' } }
   },
   {
     id: 'paloma-social', name: 'Paloma', hint: 'Dizer oi', type: 'character', model: 'character.paloma',
     position: [0.6, 0, -2.3], rotation: [0, 0.6, 0], hitArea: { size: [0.95, 1.9, 0.95], offset: [0, 0.95, 0] }, markerY: 2.3, animation: 'none',
-    action: { egg: { text: pages.social.speech, fx: 'wave' } }
+    action: { egg: { text: socialRoom.welcome, fx: 'wave', more: [socialRoom.opinion] } }
   },
   {
-    id: 'gato-social', name: 'Diretor de conteúdo', hint: 'Fazer carinho', type: 'cat', model: 'character.cat',
+    id: 'gato-social', name: socialRoom.cat.name, hint: socialRoom.cat.hint, type: 'cat', model: 'character.cat',
     position: [1.7, 0, 3.5], rotation: [0, 0.4, 0], hitArea: { size: [0.9, 1, 1.1], offset: [0, 0.45, 0] }, markerY: 1.15, animation: 'none',
-    action: { egg: egg('social', 'Fazer carinho no gato') }
+    action: { egg: { text: socialRoom.cat.line, fx: 'hop' } }
   }
 ];
 

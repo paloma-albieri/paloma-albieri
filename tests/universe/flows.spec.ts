@@ -333,9 +333,12 @@ test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento'
   await page.mouse.click(studio.x, studio.y);
   await expect(page).toHaveURL(/social-media/);
   await waitScene(page, 'social');
-  for (const [id, text] of [['cesto-posts', 'É perda de clientes e de dinheiro.'], ['espelho-perfil', 'afastando o cliente certo'], ['bussola', 'Quem fala de tudo'], ['calendario', 'um motivo para existir'], ['claquete', 'roteiros e legendas prontos'], ['grafico', 'Curtida não paga conta']]) {
+  for (const [id, text] of [['cesto-posts', 'Atrair gente nova?'], ['espelho-perfil', 'vai embora sem avisar'], ['bussola', 'um objetivo principal'], ['calendario', 'com um motivo'], ['claquete', 'eu oriento e reviso'], ['grafico', 'depois do clique']]) {
     const spot = await locate(page, id);
     await page.mouse.click(spot.x, spot.y);
+    // O clique mostra só o balão; a resposta abre no "Saiba mais".
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await more(page);
     await expect(page.locator('dialog[open]')).toContainText(text);
     await expect(page.locator('dialog[open]')).not.toContainText('*');
     await page.keyboard.press('Escape');
@@ -343,8 +346,29 @@ test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento'
   }
   const table = await locate(page, 'mesa-social');
   await page.mouse.click(table.x, table.y);
+  await more(page);
+  for (const service of ['Consultoria', 'Assessoria', 'Gestão']) await expect(page.locator('dialog[open]')).toContainText(service);
+  await expect(page.getByRole('meter', { name: 'Descobertas no estúdio' })).toHaveAttribute('aria-valuenow', '7');
+  await page.locator('dialog[open]').getByRole('button', { name: 'Pedir orçamento' }).click();
   await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('social media e assessoria estratégica');
   expect(errors).toEqual([]);
+});
+
+test('página de Social Media: escolher o que mudar, abrir os serviços e completar as cinco conquistas', async ({ page }) => {
+  await open(page, `${CITY}/social-media`);
+  const article = page.locator('[data-place="social"]');
+  await expect(article.getByRole('heading', { level: 1 })).toHaveText('Publicar é apenas uma parte do trabalho.');
+  await article.locator('summary', { hasText: 'Chamam, mas não fecham.' }).click();
+  await expect(article.getByText('Mais posts podem não resolver isso.')).toBeVisible();
+  await article.locator('summary', { hasText: 'Quem compra não volta.' }).click();
+  await expect(article.getByText('Mais posts podem não resolver isso.')).toBeHidden();
+  for (const summary of await article.locator('#servicos summary').all()) await summary.click();
+  await expect(article.getByText('Você envia os materiais e aprova o calendário.')).toBeVisible();
+  await expect(article).not.toContainText(/R\$|¥|US\$/);
+  await article.locator('#contato').scrollIntoViewIfNeeded();
+  await expect(article.getByText('Estratégia completa.')).toBeVisible();
+  await article.locator('#contato').getByRole('button', { name: 'Pedir orçamento' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('AGENDA');
 });
 
 test('PokerCat: entrar no estúdio e abrir aulas, podcast e produtos sem venda', async ({ page }) => {

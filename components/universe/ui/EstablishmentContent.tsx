@@ -7,6 +7,7 @@ import type { ContentSection, Establishment, TitledText } from '@/lib/universe/t
 import { ContactButton } from './ContactButton';
 import { QuemPage } from './QuemPage';
 import { RichText } from './RichText';
+import { SocialPage } from './SocialPage';
 import styles from './universe.module.css';
 
 /** Conteúdo em HTML, renderizado no servidor: funciona sem 3D e é o que os buscadores leem. */
@@ -47,6 +48,7 @@ export function MapContent() {
 export function EstablishmentContent({ establishment }: { establishment: Establishment }) {
   const { key } = establishment;
   if (key === 'quem') return <QuemPage />;
+  if (key === 'social') return <SocialPage />;
   const page = pages[key];
   const cta = key === 'ugc' ? 'Trabalhar comigo' : key === 'kukki' ? 'Falar comigo' : 'Pedir orçamento';
   // Loja e canal têm destino próprio; os serviços levam ao contato.

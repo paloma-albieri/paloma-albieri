@@ -2,10 +2,11 @@ import { create } from 'zustand';
 import type { ServiceId } from '@/lib/content/services';
 import type { HairId } from '@/lib/universe/hair';
 import type { ContactTopic, EggFx, EstablishmentKey, InteractiveObjectDef, PanelContent, SceneId } from '@/lib/universe/types';
+import { gameScene } from '@/lib/universe/gameScenes';
 import { homeCopy } from '@/lib/universe/homeCopy';
 
 export type Quality = 'low' | 'medium' | 'high';
-/** `next`: pop-up que o balão oferece em "Saiba mais" (casa da Paloma). */
+/** `next`: pop-up que o balão oferece em "Saiba mais" (salas com jogo). */
 type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number; next?: PanelContent };
 type CameraCommand = 'reset' | 'in' | 'out';
 /** Interruptores da casa da Paloma. */
@@ -32,7 +33,7 @@ interface UniverseState {
   home: Home;
   /** Muda a cada chamado: os gatos vêm correndo. */
   catCall: number;
-  /** Objetos já usados (para o placar de descobertas da casa da Paloma). */
+  /** Objetos já usados (para o placar de descobertas de cada sala). */
   found: string[];
   /** Faixa da vitrola: uma por frase. `nonce` recomeça a faixa a cada clique. */
   track: { index: number; nonce: number };
@@ -100,9 +101,9 @@ export const useUniverse = create<UniverseState>((set, get) => ({
     const turn = turns.get(id) ?? 0;
     turns.set(id, turn + 1);
     const line = lines[turn % (lines.length || 1)];
-    // Na casa da Paloma, clicar na cena primeiro mostra o balão; o pop-up fica no "Saiba mais".
+    // Nas salas com jogo (gameScenes), clicar na cena primeiro mostra o balão; o pop-up fica no "Saiba mais".
     // A lista "O que tem aqui" (teclado) continua abrindo o pop-up direto.
-    if (!direct && action.panel && get().readyScene === 'quem') {
+    if (!direct && action.panel && gameScene(get().readyScene)) {
       set({
         ...(get().found.includes(id) ? {} : { found: [...get().found, id] }),
         egg: { text: line ?? action.panel.title.replaceAll('*', ''), fx: action.egg?.fx ?? 'glow', objectId: id, nonce: ++nonce, next: { ...action.panel, quote: line } }

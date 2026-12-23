@@ -143,8 +143,8 @@
 .formCard { margin-top: 24px; padding: clamp(18px, 4vw, 40px); border-radius: 18px; background: #fff; }
 .section[id] { scroll-margin-top: var(--header); }
 
-/* ---------- Quem é a Paloma: a página tem folha própria (quem.module.css) e ocupa a largura toda ---------- */
-.content:has([data-place="quem"]) { max-width: none; padding: 0; }
+/* ---------- Páginas editoriais (Quem é a Paloma, Social Media): têm folha própria e ocupam a largura toda ---------- */
+.content:has([data-place]) { max-width: none; padding: 0; }
 .photo { display: block; width: 100%; height: auto; max-height: min(52dvh, 460px); margin-bottom: 14px; border-radius: 14px; object-fit: contain; object-position: left center; }
 .hairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 16px; }
 .hairPreview { height: 240px; margin-top: 16px; border-radius: 20px; background: radial-gradient(circle at 50% 40%, #fff 0, #f0dee2 55%, #e6dcec 100%); }
@@ -193,25 +193,26 @@
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open], .sheet[open]::backdrop { animation: none; } }
 
-/* ================= casa da Paloma: balões e pop-ups com cara de jogo (ametista, dourado, rubi) ================= */
-.stage[data-scene="quem"] {
-  --jogo-amethyst: #3c2446; --jogo-amethyst-deep: #260a30; --jogo-gold: #b49a5f; --jogo-gold-light: #efe3cc; --jogo-violet: #e6dcec; --jogo-ruby: #5b0618; --jogo-cream: #f5efe6;
+/* ================= salas com jogo: balões e pop-ups; cada endereço define o seu tom ================= */
+.stage[data-tone], .sheet[data-theme="jogo"] {
+  --jogo-main: #3c2446; --jogo-deep: #260a30; --jogo-gold: #b49a5f; --jogo-gold-light: #efe3cc; --jogo-soft: #e6dcec; --jogo-ruby: #5b0618; --jogo-cream: #f5efe6;
   --jogo-foil: linear-gradient(110deg, #b49a5f 0%, #e6d2a0 30%, #c3a86c 48%, #f2e6c8 64%, #b49a5f 100%);
 }
+.stage[data-tone="social"], .sheet[data-tone="social"] { --jogo-main: #5b0618; --jogo-deep: #37060e; --jogo-soft: #f0dee2; }
 /* Etiqueta ao passar o mouse: plaquinha de jogo com seta. */
-.stage[data-scene="quem"] .label, .stage[data-scene="quem"] .speech {
+.stage[data-tone] .label, .stage[data-tone] .speech {
   position: relative; border: 1px solid var(--jogo-gold); border-radius: 4px; color: var(--jogo-cream);
-  background: linear-gradient(160deg, var(--jogo-amethyst), var(--jogo-amethyst-deep)); box-shadow: 0 14px 30px -12px rgba(20, 6, 26, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, var(--jogo-main), var(--jogo-deep)); box-shadow: 0 14px 30px -12px rgba(20, 6, 26, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-.stage[data-scene="quem"] .label::after, .stage[data-scene="quem"] .speech::after {
+.stage[data-tone] .label::after, .stage[data-tone] .speech::after {
   content: ''; position: absolute; bottom: -7px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border: solid var(--jogo-gold); border-width: 0 1px 1px 0;
-  background: var(--jogo-amethyst-deep); transform: rotate(45deg);
+  background: var(--jogo-deep); transform: rotate(45deg);
 }
-.stage[data-scene="quem"] .label::before, .stage[data-scene="quem"] .speech::before {
+.stage[data-tone] .label::before, .stage[data-tone] .speech::before {
   content: ''; position: absolute; top: -4px; left: -4px; width: 9px; height: 9px; border: solid var(--jogo-gold); border-width: 2px 0 0 2px;
 }
-.stage[data-scene="quem"] .label strong { color: var(--jogo-gold-light); font-family: var(--font-display); font-size: 19px; font-style: italic; font-weight: 600; line-height: 1.1; }
-.stage[data-scene="quem"] .label span { color: var(--jogo-violet); font-size: 12.5px; }
+.stage[data-tone] .label strong { color: var(--jogo-gold-light); font-family: var(--font-display); font-size: 19px; font-style: italic; font-weight: 600; line-height: 1.1; }
+.stage[data-tone] .label span { color: var(--jogo-soft); font-size: 12.5px; }
 
 /* Balão de fala: caixa de diálogo, nome na plaquinha dourada, texto letra a letra e setinha de continuar. */
 .dialogue { max-width: 290px; padding: 20px 18px 14px; text-align: left; font-size: 15px; font-weight: 500; line-height: 1.45; }
@@ -231,32 +232,33 @@
 
 
 /* Pop-up: janela de jogo. Moldura ametista, papel creme por dentro, filete e cantoneiras douradas. */
-.sheet[data-theme="jogo"] { padding: 7px; border: 1px solid #b49a5f; border-radius: 10px; background: linear-gradient(160deg, #3c2446, #260a30); color: #14100e; box-shadow: 0 40px 80px -30px rgba(20, 6, 26, 0.8); }
+.sheet[data-theme="jogo"] { padding: 7px; border: 1px solid #b49a5f; border-radius: 10px; background: linear-gradient(160deg, var(--jogo-main), var(--jogo-deep)); color: #14100e; box-shadow: 0 40px 80px -30px rgba(20, 6, 26, 0.8); }
 .sheet[data-theme="jogo"]::backdrop { background: rgba(38, 10, 48, 0.5); backdrop-filter: blur(2px); }
+.sheet[data-tone="social"][data-theme="jogo"]::backdrop { background: rgba(55, 6, 14, 0.5); }
 .sheet[data-theme="jogo"] .dialogBody { border: 1px solid #b49a5f; border-radius: 5px; background: #f5efe6; }
 .sheet[data-theme="jogo"] .dialogBody::before, .sheet[data-theme="jogo"] .dialogBody::after { content: ''; position: absolute; width: 16px; height: 16px; border: solid #b49a5f; pointer-events: none; }
 .sheet[data-theme="jogo"] .dialogBody::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
 .sheet[data-theme="jogo"] .dialogBody::after { right: 8px; bottom: 8px; border-width: 0 2px 2px 0; }
-.sheet[data-theme="jogo"] :focus-visible { outline-color: #3c2446; }
-.sheet[data-theme="jogo"] .close { border: 1px solid #b49a5f; border-radius: 4px; background: linear-gradient(160deg, #3c2446, #260a30); color: #efe3cc; transition: transform 250ms ease; }
+.sheet[data-theme="jogo"] :focus-visible { outline-color: var(--jogo-main); }
+.sheet[data-theme="jogo"] .close { border: 1px solid #b49a5f; border-radius: 4px; background: linear-gradient(160deg, var(--jogo-main), var(--jogo-deep)); color: #efe3cc; transition: transform 250ms ease; }
 .sheet[data-theme="jogo"] .close:hover { transform: rotate(90deg); }
-.sheet[data-theme="jogo"] .dialogTitle { color: #260a30; }
+.sheet[data-theme="jogo"] .dialogTitle { color: var(--jogo-deep); }
 .sheet[data-theme="jogo"] .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #5b0618; }
 .sheet[data-theme="jogo"] .eyebrow::before { content: ''; width: 8px; height: 8px; border: 1px solid #b49a5f; background: linear-gradient(110deg, #b49a5f, #f2e6c8); transform: rotate(45deg); }
 /* A fala do objeto vira caixa de diálogo dentro do pop-up. */
-.sheet[data-theme="jogo"] .quote { position: relative; padding: 14px 18px; border: 1px solid #b49a5f; border-radius: 4px; background: linear-gradient(160deg, #3c2446, #260a30); color: #f5efe6; font-weight: 500; }
-.sheet[data-theme="jogo"] .quote::after { content: ''; position: absolute; bottom: -7px; left: 28px; width: 12px; height: 12px; border: solid #b49a5f; border-width: 0 1px 1px 0; background: #260a30; transform: rotate(45deg); }
+.sheet[data-theme="jogo"] .quote { position: relative; padding: 14px 18px; border: 1px solid #b49a5f; border-radius: 4px; background: linear-gradient(160deg, var(--jogo-main), var(--jogo-deep)); color: #f5efe6; font-weight: 500; }
+.sheet[data-theme="jogo"] .quote::after { content: ''; position: absolute; bottom: -7px; left: 28px; width: 12px; height: 12px; border: solid #b49a5f; border-width: 0 1px 1px 0; background: var(--jogo-deep); transform: rotate(45deg); }
 .sheet[data-theme="jogo"] .panelItem { border-top-color: rgba(180, 154, 95, 0.45); }
 .sheet[data-theme="jogo"] .panelItem h3 { color: #5b0618; }
-.sheet[data-theme="jogo"] .panelItem a, .sheet[data-theme="jogo"] .alternatives a { color: #3c2446; }
+.sheet[data-theme="jogo"] .panelItem a, .sheet[data-theme="jogo"] .alternatives a { color: var(--jogo-main); }
 .sheet[data-theme="jogo"] .button { border-color: transparent; background: linear-gradient(110deg, #b49a5f 0%, #e6d2a0 30%, #c3a86c 48%, #f2e6c8 64%, #b49a5f 100%); background-size: 240% 100%; background-position: 100% 0; color: #14100e;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 22px -14px rgba(134, 96, 43, 0.9); transition: background-position 800ms ease, transform 200ms ease; }
 .sheet[data-theme="jogo"] .button:hover { background-position: 0 0; transform: translateY(-2px); }
-.sheet[data-theme="jogo"] .buttonGhost { border-color: #3c2446; background: none; color: #3c2446; }
-.sheet[data-theme="jogo"] .buttonGhost:hover { background: #e6dcec; }
-.sheet[data-theme="jogo"] .topics button[aria-pressed="true"] { border-color: #3c2446; background: #3c2446; color: #efe3cc; }
+.sheet[data-theme="jogo"] .buttonGhost { border-color: var(--jogo-main); background: none; color: var(--jogo-main); }
+.sheet[data-theme="jogo"] .buttonGhost:hover { background: var(--jogo-soft); }
+.sheet[data-theme="jogo"] .topics button[aria-pressed="true"] { border-color: var(--jogo-main); background: var(--jogo-main); color: #efe3cc; }
 .sheet[data-theme="jogo"] .message { border: 1px solid rgba(180, 154, 95, 0.5); background: #efe3cc; }
-.sheet[data-theme="jogo"] .note { color: #3c2446; }
+.sheet[data-theme="jogo"] .note { color: var(--jogo-main); }
 .sheet[data-theme="jogo"] .hairs button[aria-pressed="true"] { border-color: #b49a5f; box-shadow: 0 0 0 1px #b49a5f; }
 
 /* Placar de descobertas no pé do pop-up. */

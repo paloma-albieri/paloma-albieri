@@ -6,6 +6,7 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { MathUtils, type Group, type Mesh } from 'three';
 import { ChevronRight } from 'lucide-react';
 import type { InteractiveObjectDef, PanelContent } from '@/lib/universe/types';
+import { gameScene } from '@/lib/universe/gameScenes';
 import { AssetSlot } from '../assets/AssetSlot';
 import { useUniverse } from '../state/store';
 import styles from '../ui/universe.module.css';
@@ -85,12 +86,12 @@ export function InteractiveObject({ def, children }: { def: InteractiveObjectDef
 }
 
 /**
- * Balão de fala. Na casa da Paloma vira caixa de diálogo de jogo: nome na plaquinha,
+ * Balão de fala. Nas salas com jogo vira caixa de diálogo de jogo: nome na plaquinha,
  * texto que aparece letra a letra e a setinha de continuar. Com movimento reduzido, o texto vem inteiro.
  */
 function Speech({ name, text, next }: { name: string; text: string; next?: PanelContent }) {
   const openPanel = useUniverse((s) => s.openPanel);
-  const game = useUniverse((s) => s.readyScene === 'quem');
+  const game = useUniverse((s) => gameScene(s.readyScene) !== undefined);
   const reduced = useUniverse((s) => s.reducedMotion);
   const typing = game && !reduced;
   const [shown, setShown] = useState(typing ? 0 : text.length);

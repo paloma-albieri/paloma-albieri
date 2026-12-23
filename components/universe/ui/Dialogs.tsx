@@ -10,7 +10,8 @@ import { trackContactClick } from '@/lib/tracking';
 import { contactTopics, product } from '@/lib/universe/content';
 import { establishments, hrefFor } from '@/lib/universe/establishments';
 import { hairCopy, hairStyles } from '@/lib/universe/hair';
-import { directoryCopy, homeCopy } from '@/lib/universe/homeCopy';
+import { gameScene } from '@/lib/universe/gameScenes';
+import { directoryCopy } from '@/lib/universe/homeCopy';
 import { sceneObjects } from '@/lib/universe/objects';
 import type { SceneId } from '@/lib/universe/types';
 import { useUniverse } from '../state/store';
@@ -21,8 +22,8 @@ import { Paragraphs, RichText } from './RichText';
 import styles from './universe.module.css';
 
 /** <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao fechar. */
-function Dialog({ open, onClose, label, className, game = false, children }: {
-  open: boolean; onClose: () => void; label: string; className: string; game?: boolean; children: ReactNode;
+function Dialog({ open, onClose, label, className, game = null, children }: {
+  open: boolean; onClose: () => void; label: string; className: string; game?: SceneId | null; children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -32,7 +33,7 @@ function Dialog({ open, onClose, label, className, game = false, children }: {
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog ref={ref} className={className} aria-label={label} data-theme={game ? 'jogo' : undefined}
+    <dialog ref={ref} className={className} aria-label={label} data-theme={game ? 'jogo' : undefined} data-tone={game ?? undefined}
       // `cancel` (Esc) é síncrono; `close` pode chegar depois de o painel seguinte já ter aberto.
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClose={() => { if (!ref.current?.open) onClose(); }}
@@ -47,21 +48,22 @@ function Dialog({ open, onClose, label, className, game = false, children }: {
   );
 }
 
-/** Na casa da Paloma (scene "quem"), os pop-ups usam a moldura de jogo e mostram o placar de descobertas. */
+/** Nas salas com jogo (gameScenes), os pop-ups usam a moldura de jogo e mostram o placar de descobertas. */
 export function Dialogs({ scene = null }: { scene?: SceneId | null }) {
-  const game = scene === 'quem';
+  const game = gameScene(scene) ? scene : null;
   return <><PanelDialog game={game} /><ContactDialog game={game} /></>;
 }
 
-/** Placar da casa: quantos objetos já foram descobertos. */
-function Discoveries() {
+/** Placar da sala: quantos objetos já foram descobertos. */
+function Discoveries({ scene }: { scene: SceneId }) {
   const found = useUniverse((s) => s.found);
-  const ids = sceneObjects.quem.map((item) => item.id);
+  const ids = sceneObjects[scene].map((item) => item.id);
+  const label = gameScene(scene)?.found;
   const count = ids.filter((id) => found.includes(id)).length;
   return (
     <div className={styles.discoveries}>
-      <span>{homeCopy.found}</span>
-      <span className={styles.foundBar} role="meter" aria-label={homeCopy.found} aria-valuemin={0} aria-valuemax={ids.length} aria-valuenow={count}
+      <span>{label}</span>
+      <span className={styles.foundBar} role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={ids.length} aria-valuenow={count}
         style={{ '--n': ids.length } as CSSProperties}>
         <span style={{ width: `${(count / ids.length) * 100}%` }} />
       </span>
@@ -73,7 +75,7 @@ function Discoveries() {
 /** Título sem marcação nem ponto final: para não repetir no item o título do pop-up. */
 const bare = (title: string) => title.replaceAll('*', '').replace(/[.]$/, '');
 
-function PanelDialog({ game }: { game: boolean }) {
+function PanelDialog({ game }: { game: SceneId | null }) {
   const panel = useUniverse((s) => s.panel);
   const closePanel = useUniverse((s) => s.closePanel);
   const openContact = useUniverse((s) => s.openContact);
@@ -124,7 +126,7 @@ function PanelDialog({ game }: { game: boolean }) {
           {panel.contact && <button type="button" className={styles.button} onClick={() => openContact(panel.contact ?? 'geral')}>Pedir orçamento</button>}
         </>
       )}
-      {game && panel !== null && <Discoveries />}
+      {game && panel !== null && <Discoveries scene={game} />}
     </Dialog>
   );
 }
@@ -202,7 +204,7 @@ function ServicePanel({ id, quote }: { id: ServiceId; quote?: string }) {
   );
 }
 
-function ContactDialog({ game }: { game: boolean }) {
+function ContactDialog({ game }: { game: SceneId | null }) {
   const contact = useUniverse((s) => s.contact);
   const openContact = useUniverse((s) => s.openContact);
   const closeContact = useUniverse((s) => s.closeContact);

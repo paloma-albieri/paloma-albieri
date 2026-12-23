@@ -2,24 +2,28 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Lock, Trophy, X } from 'lucide-react';
-import { quemEditorial, type AchievementId } from '@/lib/universe/quemEditorial';
+import { quemEditorial } from '@/lib/universe/quemEditorial';
 import styles from './quem.module.css';
 
-const game = quemEditorial.game;
-const TOTAL = game.achievements.length;
+/** Textos e missões de uma página com jogo. */
+export interface PageGame {
+  label: string; open: string; close: string; unlocked: string; locked: string;
+  achievements: { id: string; title: string; clue: string }[];
+  final: { title: string; text: string };
+}
 
-type Game = { unlocked: Set<AchievementId>; unlock: (id: AchievementId) => void; gems: Set<string>; takeGem: (tone: string) => void };
-const GameContext = createContext<Game>({ unlocked: new Set(), unlock: () => undefined, gems: new Set(), takeGem: () => undefined });
+type Game = { game: PageGame; unlocked: Set<string>; unlock: (id: string) => void; gems: Set<string>; takeGem: (tone: string) => void };
+const GameContext = createContext<Game>({ game: quemEditorial.game, unlocked: new Set(), unlock: () => undefined, gems: new Set(), takeGem: () => undefined });
 export const useQuemGame = () => useContext(GameContext);
 
 /**
- * Jogo da página "Quem é a Paloma?": cada seção tem uma missão, e cada missão cumprida
+ * Jogo das páginas editoriais ("Quem é a Paloma?" por padrão; outras passam o seu `game`): cada seção tem uma missão, e cada missão cumprida
  * desbloqueia uma conquista, avisada num toast e somada ao placar flutuante.
  */
-export function QuemGame({ children }: { children: ReactNode }) {
-  const [unlocked, setUnlocked] = useState<Set<AchievementId>>(() => new Set());
-  const [toast, setToast] = useState<{ id: AchievementId; key: number } | null>(null);
-  const unlock = useCallback((id: AchievementId) => {
+export function QuemGame({ game = quemEditorial.game, children }: { game?: PageGame; children: ReactNode }) {
+  const [unlocked, setUnlocked] = useState<Set<string>>(() => new Set());
+  const [toast, setToast] = useState<{ id: string; key: number } | null>(null);
+  const unlock = useCallback((id: string) => {
     setUnlocked((current) => {
       if (current.has(id)) return current;
       setToast({ id, key: Date.now() });
@@ -38,7 +42,7 @@ export function QuemGame({ children }: { children: ReactNode }) {
 
   const shown = toast && game.achievements.find((a) => a.id === toast.id);
   return (
-    <GameContext.Provider value={{ unlocked, unlock, gems, takeGem }}>
+    <GameContext.Provider value={{ game, unlocked, unlock, gems, takeGem }}>
       {children}
       <Tracker />
       <div className={styles.toastArea} aria-live="polite">
@@ -46,7 +50,7 @@ export function QuemGame({ children }: { children: ReactNode }) {
           <div key={toast.key} className={styles.toast}>
             <span className={styles.trophy} aria-hidden="true"><Trophy size={22} strokeWidth={1.5} /></span>
             <p><span>{game.unlocked}</span><strong>{shown.title}</strong></p>
-            <span className={styles.toastCount} aria-hidden="true">{unlocked.size}/{TOTAL}</span>
+            <span className={styles.toastCount} aria-hidden="true">{unlocked.size}/{game.achievements.length}</span>
           </div>
         )}
       </div>
@@ -56,14 +60,15 @@ export function QuemGame({ children }: { children: ReactNode }) {
 
 /** Placar flutuante: aparece enquanto a página escrita está na tela; abre a lista de conquistas e dicas. */
 function Tracker() {
-  const { unlocked } = useQuemGame();
+  const { game, unlocked } = useQuemGame();
+  const TOTAL = game.achievements.length;
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     // Aparece depois da abertura (lá a ficha já mostra as conquistas) e some quando a página sai da tela.
-    const page = anchor.current?.closest('[data-place="quem"]');
+    const page = anchor.current?.closest('[data-place]');
     const hero = page?.querySelector('header');
     if (!page || !hero || !('IntersectionObserver' in window)) { setVisible(true); return; }
     let inPage = false;
@@ -110,7 +115,7 @@ function Tracker() {
 }
 
 /** Desbloqueia uma conquista quando a leitura chega a este ponto (fim da trajetória), mesmo num salto. */
-export function ReachAchievement({ id }: { id: AchievementId }) {
+export function ReachAchievement({ id }: { id: string }) {
   const { unlock } = useQuemGame();
   const spot = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -132,8 +137,8 @@ export function ReachAchievement({ id }: { id: AchievementId }) {
 
 /** Recompensa final na chamada de contato, quando todas as conquistas foram desbloqueadas. */
 export function FinalReward() {
-  const { unlocked } = useQuemGame();
-  if (unlocked.size < TOTAL) return null;
+  const { game, unlocked } = useQuemGame();
+  if (unlocked.size < game.achievements.length) return null;
   return (
     <div className={`${styles.reward} ${styles.finalReward}`} role="status">
       <span className={styles.trophy} aria-hidden="true"><Trophy size={26} strokeWidth={1.5} /></span>

@@ -3,13 +3,13 @@
 import { useEffect } from 'react';
 
 /**
- * Efeitos da página "Quem é a Paloma?": cada bloco aparece uma vez ao entrar na tela
+ * Efeitos das páginas editoriais ("Quem é a Paloma?" e Social Media): cada bloco aparece uma vez ao entrar na tela
  * a linha da trajetória se desenha e a faixa de palavras desliza com a rolagem. Sem JavaScript, sem IntersectionObserver
  * ou com movimento reduzido, nada fica escondido: a página aparece pronta.
  */
 export function QuemEffects() {
   useEffect(() => {
-    const page = document.querySelector<HTMLElement>('[data-place="quem"]');
+    const page = document.querySelector<HTMLElement>('[data-place]');
     if (!page || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     page.dataset.effects = 'on';
 

@@ -122,7 +122,8 @@ function Stage({ scene }: { scene: SceneId }) {
   useEffect(() => {
     if (!egg) return;
     // Na casa da Paloma o balão é escrito letra a letra: fica mais tempo para dar tempo de ler.
-    const timer = window.setTimeout(() => clearEgg(egg.nonce), EGG_MS + (scene === 'quem' ? egg.text.length * 14 : 0));
+    // Na casa o balão é escrito letra a letra; com "Saiba mais", fica mais tempo para dar tempo de clicar.
+    const timer = window.setTimeout(() => clearEgg(egg.nonce), EGG_MS + (scene === 'quem' ? egg.text.length * 14 : 0) + (egg.next ? 6000 : 0));
     return () => window.clearTimeout(timer);
   }, [egg, clearEgg, scene]);
 
@@ -179,7 +180,7 @@ function Stage({ scene }: { scene: SceneId }) {
                           // O item some junto com a lista: devolve o foco ao botão para o diálogo restaurá-lo ao fechar.
                           listToggle.current?.focus();
                           setListOpen(false);
-                          interact(object);
+                          interact(object, true);
                         }}
                         onFocus={() => setHovered(object.id)} onBlur={() => setHovered(null)}
                         onMouseEnter={() => setHovered(object.id)} onMouseLeave={() => setHovered(null)}>

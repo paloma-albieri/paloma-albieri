@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { establishments } from '../../lib/universe/establishments';
 import { homeSocials } from '../../lib/universe/socials';
-import { locate, open, position, waitScene } from './helpers';
+import { locate, more, open, position, waitScene } from './helpers';
 
 const CITY = '/pt/universo';
 const LAB = `${CITY}/sites-e-sistemas`;
@@ -86,6 +86,7 @@ test('Quem é a Paloma: entrar na casinha, mexer nos objetos e conhecer a Paloma
   }
   const shelf = await locate(page, 'estante-livros');
   await page.mouse.click(shelf.x, shelf.y);
+  await more(page);
   const panel = page.getByRole('dialog', { name: 'Autenticidade não é enfeite. É estratégia.' });
   await expect(panel).toContainText('A primeira marca em que aplico aquilo que acredito é a minha.');
   await expect(panel.getByText('Como eu penso', { exact: true })).toBeVisible();
@@ -109,6 +110,7 @@ test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', as
   ]) {
     const spot = await locate(page, id);
     await page.mouse.click(spot.x, spot.y);
+    await more(page);
     const panel = page.getByRole('dialog', { name: title });
     await expect(panel).toContainText(text);
     await page.keyboard.press('Escape');
@@ -116,12 +118,14 @@ test('casa da Paloma: história, gatos, fotos e o espelho que muda o cabelo', as
   }
   const wall = await locate(page, 'quadro-gatos');
   await page.mouse.click(wall.x, wall.y);
+  await more(page);
   const photo = page.getByRole('dialog').getByRole('img', { name: /Kukki, Oruin e Maron sentados/ });
   await expect(photo).toBeVisible();
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
   const portrait = await locate(page, 'retrato-sobre-mim');
   await page.mouse.click(portrait.x, portrait.y);
+  await more(page);
   const about = page.getByRole('dialog', { name: 'Muitas versões. Uma só Paloma.' });
   await expect(about).toContainText('Brasileira no Japão. Formada em Marketing');
   await expect(about.getByText('Por trás de tudo isso', { exact: true })).toBeVisible();
@@ -286,17 +290,23 @@ test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async (
   for (const [id, title] of [['quebra-cabeca', 'Antes de montar, eu observo as peças.'], ['ferramentas', 'Não sou apenas a pessoa das ideias.'], ['telescopio', 'Minha pergunta favorita é: por quê?'], ['atelie', 'Bonito, sim. Sem propósito, não.'], ['globo', 'Estou no Japão. Você não precisa estar.']]) {
     const spot = await locate(page, id);
     await page.mouse.click(spot.x, spot.y);
+    await more(page);
     await expect(page.getByRole('dialog', { name: title })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   }
   // Na casa, os pop-ups têm moldura de jogo e contam as descobertas.
+  // O clique mostra primeiro o balão; o pop-up só abre no "Saiba mais".
   await page.mouse.click((await locate(page, 'globo')).x, (await locate(page, 'globo')).y);
+  await expect(page.getByText('E aí, de onde vem nosso próximo projeto?').first()).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await more(page);
   await expect(page.locator('dialog[open]')).toHaveAttribute('data-theme', 'jogo');
   await expect(page.getByRole('meter', { name: 'Descobertas na casa' })).toHaveAttribute('aria-valuenow', '5');
   await page.keyboard.press('Escape');
   const phone = await locate(page, 'celular-instagram');
   await page.mouse.click(phone.x, phone.y);
+  await more(page);
   // Só confere o destino: o teste não abre o Instagram.
   await expect(page.getByRole('dialog').getByRole('link', { name: /Abrir o meu Instagram/ })).toHaveAttribute('href', 'https://www.instagram.com/paloma.albieri');
   await page.keyboard.press('Escape');
@@ -304,6 +314,7 @@ test('casa da Paloma: qualidades em objetos e caminho para o Instagram', async (
   for (const { id, name, href } of homeSocials.filter((item) => item.id !== 'instagram')) {
     const spot = await locate(page, `celular-${id}`);
     await page.mouse.click(spot.x, spot.y);
+    await more(page);
     const dialog = page.getByRole('dialog', { name: `Me acompanhe no ${name}` });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('link')).toHaveCount(href ? 1 : 0);

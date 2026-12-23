@@ -5,7 +5,8 @@ import type { ContactTopic, EggFx, EstablishmentKey, InteractiveObjectDef, Panel
 import { homeCopy } from '@/lib/universe/homeCopy';
 
 export type Quality = 'low' | 'medium' | 'high';
-type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number };
+/** `next`: pop-up que o balão oferece em "Saiba mais" (casa da Paloma). */
+type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number; next?: PanelContent };
 type CameraCommand = 'reset' | 'in' | 'out';
 /** Interruptores da casa da Paloma. */
 export interface Home { night: boolean; lights: boolean; music: boolean }
@@ -52,7 +53,8 @@ interface UniverseState {
   cancelEntering: () => void;
   camera: (type: CameraCommand) => void;
   /** Ponto único por onde passa toda interação, venha do 3D ou da lista HTML. */
-  interact: (object: InteractiveObjectDef) => void;
+  /** `direct`: pela lista acessível, abre o pop-up sem passar pelo balão. */
+  interact: (object: InteractiveObjectDef, direct?: boolean) => void;
 }
 
 let nonce = 0;
@@ -85,19 +87,28 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   setQuality: (quality) => set({ quality }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setFailed: (failed) => set({ failed }),
-  openPanel: (panel) => set({ panel, contact: null }),
+  openPanel: (panel) => set({ panel, contact: null, egg: null }),
   closePanel: () => set({ panel: null }),
   openContact: (contact) => set({ contact, panel: null }),
   closeContact: () => set({ contact: null }),
   clearEgg: (id) => { if (get().egg?.nonce === id) set({ egg: null }); },
   cancelEntering: () => set({ entering: null, hovered: null, zone: null, home: { night: false, lights: true, music: false } }),
   camera: (type) => set({ cameraCommand: { type, nonce: ++nonce }, ...(type === 'reset' ? { zone: null } : {}) }),
-  interact: ({ id, action }) => {
+  interact: ({ id, action }, direct = false) => {
     if (get().entering) return;
     const lines = action.egg ? [action.egg.text, ...(action.egg.more ?? [])] : [];
     const turn = turns.get(id) ?? 0;
     turns.set(id, turn + 1);
     const line = lines[turn % (lines.length || 1)];
+    // Na casa da Paloma, clicar na cena primeiro mostra o balão; o pop-up fica no "Saiba mais".
+    // A lista "O que tem aqui" (teclado) continua abrindo o pop-up direto.
+    if (!direct && action.panel && get().readyScene === 'quem') {
+      set({
+        ...(get().found.includes(id) ? {} : { found: [...get().found, id] }),
+        egg: { text: line ?? action.panel.title.replaceAll('*', ''), fx: action.egg?.fx ?? 'glow', objectId: id, nonce: ++nonce, next: { ...action.panel, quote: line } }
+      });
+      return;
+    }
     set({
       ...(get().found.includes(id) ? {} : { found: [...get().found, id] }),
       ...(action.egg ? { egg: { text: line, fx: action.egg.fx, objectId: id, nonce: ++nonce } } : {}),

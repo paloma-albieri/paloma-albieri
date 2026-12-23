@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Html } from '@react-three/drei';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import { MathUtils, type Group, type Mesh } from 'three';
-import type { InteractiveObjectDef } from '@/lib/universe/types';
+import { ChevronRight } from 'lucide-react';
+import type { InteractiveObjectDef, PanelContent } from '@/lib/universe/types';
 import { AssetSlot } from '../assets/AssetSlot';
 import { useUniverse } from '../state/store';
 import styles from '../ui/universe.module.css';
@@ -72,9 +73,10 @@ export function InteractiveObject({ def, children }: { def: InteractiveObjectDef
         <meshBasicMaterial color={hovered ? '#F2C230' : '#FFF6E0'} toneMapped={false} />
       </mesh>
       {(hovered || egg) && (
-        <Html position={[0, def.markerY + 0.35, 0]} center zIndexRange={[4, 0]} style={{ pointerEvents: 'none' }}>
+        // Balão de fala fica à frente dos controles da sala (z-index 5): o "Saiba mais" não pode ficar escondido.
+        <Html position={[0, def.markerY + 0.35, 0]} center zIndexRange={egg ? [6, 6] : [4, 0]} style={{ pointerEvents: 'none' }}>
           {egg
-            ? <Speech key={egg.nonce} name={def.name} text={egg.text} />
+            ? <Speech key={egg.nonce} name={def.name} text={egg.text} next={egg.next} />
             : <div className={styles.label}><strong>{def.name}</strong><span>{def.hint}</span></div>}
         </Html>
       )}
@@ -86,7 +88,8 @@ export function InteractiveObject({ def, children }: { def: InteractiveObjectDef
  * Balão de fala. Na casa da Paloma vira caixa de diálogo de jogo: nome na plaquinha,
  * texto que aparece letra a letra e a setinha de continuar. Com movimento reduzido, o texto vem inteiro.
  */
-function Speech({ name, text }: { name: string; text: string }) {
+function Speech({ name, text, next }: { name: string; text: string; next?: PanelContent }) {
+  const openPanel = useUniverse((s) => s.openPanel);
   const game = useUniverse((s) => s.readyScene === 'quem');
   const reduced = useUniverse((s) => s.reducedMotion);
   const typing = game && !reduced;
@@ -106,6 +109,12 @@ function Speech({ name, text }: { name: string; text: string }) {
       <span className={styles.speaker}>{name}</span>
       <span className={styles.srOnly}>{text}</span>
       <span aria-hidden="true">{text.slice(0, shown)}<span className={styles.ghost}>{text.slice(shown)}</span></span>
+      {next && (
+        // A cena 3D fica fora da árvore de acessibilidade; pelo teclado, a lista "O que tem aqui" abre o pop-up direto.
+        <button type="button" tabIndex={-1} className={styles.more} onClick={() => openPanel(next)}>
+          Saiba mais <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

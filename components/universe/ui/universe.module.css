@@ -221,6 +221,14 @@
 .dialogue[data-done] > span[aria-hidden="true"]::after { content: ''; display: inline-block; width: 0; height: 0; margin-left: 8px; border: 5px solid transparent; border-top: 7px solid var(--jogo-gold);
   vertical-align: -3px; animation: nudge 900ms ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(3px); } }
+/* "Saiba mais": o balão convida a abrir o pop-up. O resto da etiqueta não recebe clique (não atrapalha a câmera). */
+.more { display: flex; min-height: 36px; align-items: center; gap: 2px; margin: 12px 0 0 auto; padding: 0 10px 0 14px; border: 0; border-radius: 18px; pointer-events: auto; cursor: pointer;
+  background: linear-gradient(110deg, #b49a5f 0%, #e6d2a0 30%, #c3a86c 48%, #f2e6c8 64%, #b49a5f 100%); background-size: 240% 100%; background-position: 100% 0; color: #14100e; font-size: 14px; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 14px -8px rgba(0, 0, 0, 0.6); transition: background-position 700ms ease, transform 200ms ease; }
+.more:hover { background-position: 0 0; transform: translateX(2px); }
+.more:focus-visible { outline: 3px solid #efe3cc; outline-offset: 2px; }
+.dialogue:has(.more)[data-done] > span[aria-hidden="true"]::after { display: none; }
+
 
 /* Pop-up: janela de jogo. Moldura ametista, papel creme por dentro, filete e cantoneiras douradas. */
 .sheet[data-theme="jogo"] { padding: 7px; border: 1px solid #b49a5f; border-radius: 10px; background: linear-gradient(160deg, #3c2446, #260a30); color: #14100e; box-shadow: 0 40px 80px -30px rgba(20, 6, 26, 0.8); }
@@ -260,5 +268,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dialogue[data-done] > span[aria-hidden="true"]::after { animation: none; }
+  .more { transition: none; }
   .sheet[data-theme="jogo"] .close, .sheet[data-theme="jogo"] .button, .foundBar > span { transition: none; }
 }

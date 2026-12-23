@@ -27,3 +27,12 @@ export async function locate(page: Page, id: string) {
 export function position(page: Page, name: string) {
   return page.evaluate((id) => window.__universe?.position(id) ?? null, name);
 }
+
+/** Casa da Paloma: o clique mostra o balão; o pop-up abre no "Saiba mais". */
+export async function more(page: Page) {
+  // O balão acompanha a câmera (pode deslizar frações de pixel): espera ele existir e clica sem exigir parada total.
+  const button = page.locator('button', { hasText: 'Saiba mais' });
+  await expect(button).toBeVisible();
+  await button.click({ force: true });
+  await expect(page.locator('dialog[open]')).toHaveCount(1);
+}

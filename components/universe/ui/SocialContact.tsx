@@ -51,6 +51,9 @@ function CallbackForm() {
   const [channelId, setChannelId] = useState<Channel>('whatsapp');
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
   const [name, setName] = useState('');
+  // Só envia depois de a página carregar; antes disso os dados não podem ir parar no endereço (GET).
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const started = useRef(false);
   const feedback = useRef<HTMLDivElement>(null);
   const channel = text.channels.find((item) => item.id === channelId) ?? text.channels[0];
@@ -100,7 +103,7 @@ function CallbackForm() {
   }
 
   return (
-    <form className={styles.card} onSubmit={submit} aria-labelledby={`${id}-titulo`} aria-busy={status === 'sending'}
+    <form className={styles.card} method="POST" action="/__forms.html" onSubmit={submit} aria-labelledby={`${id}-titulo`} aria-busy={status === 'sending'}
       onChange={() => { if (!started.current) { started.current = true; trackTriageStart(tracking); } }}>
       <h3 id={`${id}-titulo`}>{text.title}</h3>
       <p>{text.text}</p>
@@ -130,7 +133,7 @@ function CallbackForm() {
       <label className={styles.consent}>
         <input type="checkbox" name="information_consent" value="yes" required /><span>{text.consent}</span>
       </label>
-      <button type="submit" className={styles.send} disabled={status === 'sending'}>{status === 'sending' ? text.sending : channel.submit}</button>
+      <button type="submit" className={styles.send} disabled={!ready || status === 'sending'}>{status === 'sending' ? text.sending : channel.submit}</button>
       <p className={styles.small}>{text.promise} <a href="/pt/privacidade">{text.privacy}</a></p>
       {status === 'error' && (
         <div ref={feedback} tabIndex={-1} role="alert" className={styles.error}>

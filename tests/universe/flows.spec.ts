@@ -373,6 +373,18 @@ test('página de Social Media: escolher o que mudar, abrir os serviços e comple
   await expect(article.locator('#contato').getByRole('link', { name: 'Escolher um horário' })).toHaveAttribute('href', /calendar\.google\.com/);
 });
 
+test('contato de Social Media: sem JavaScript, os canais funcionam e nenhum dado vai para o endereço', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${CITY}/social-media`);
+  const contact = page.locator('#contato');
+  await expect(contact.getByRole('link', { name: 'Escolher um horário' })).toBeVisible();
+  await expect(contact.getByRole('link', { name: 'WhatsApp', exact: true })).toBeVisible();
+  await expect(contact.locator('form')).toHaveAttribute('method', 'POST');
+  await expect(contact.locator('form button')).toBeDisabled();
+  await context.close();
+});
+
 test('contato de Social Media: a bússola preenche o pedido, que segue pelo canal escolhido', async ({ page }) => {
   // Nenhum envio real: a resposta do servidor é simulada.
   const sent: URLSearchParams[] = [];

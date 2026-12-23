@@ -176,7 +176,7 @@ test('página da Paloma: os dois lados, com as fotos sem fundo', async ({ page }
 
 test('página da Paloma: as fotos ganham vida uma vez e terminam na foto final', async ({ page }) => {
   await open(page, `${CITY}/quem-e-a-paloma`);
-  for (const [name, clip] of [[/Paloma sentada, de blazer/, 'moeda-caindo'], [/Kukki, Oruin e Maron/, 'gatos-entrada']] as const) {
+  for (const [name, clip] of [[/Kukki, Oruin e Maron/, 'gatos-entrada']] as const) {
     const box = page.locator('[data-phase]').filter({ has: page.getByRole('img', { name }) });
     const loaded = page.waitForResponse((response) => response.url().includes(clip) && response.ok());
     await box.scrollIntoViewIfNeeded();

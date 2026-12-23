@@ -3,6 +3,7 @@ const photo = (file: string, width: number, height: number, alt: string) => ({ u
 
 export const photos = {
   retrato: photo('retrato', 1107, 1402, 'Paloma sentada, de blazer preto, com o queixo apoiado na mão, na frente de uma grande moeda dourada'),
+  retratoPrincipal: photo('retrato-principal', 1122, 1402, 'Paloma sentada, de blazer preto, com o queixo apoiado na mão, olhando para o lado'),
   retratoSemMoeda: photo('retrato-sem-moeda', 1000, 1266, 'Paloma sentada, de blazer preto, com o queixo apoiado na mão'),
   gatos: photo('gatos', 312, 312, 'Kukki, Oruin e Maron sentados lado a lado, de frente para a câmera'),
   gatosInicio: photo('gatos-inicio', 312, 312, 'Oruin sentado sozinho, de frente para a câmera'),

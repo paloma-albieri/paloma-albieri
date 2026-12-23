@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AtSign, Mail, MessageCircle } from 'lucide-react';
 import { UNIVERSE_PATH } from '@/lib/universe/establishments';
 import { quemEditorial as copy, type EditorialItem } from '@/lib/universe/quemEditorial';
+import { HeroCoin } from './HeroCoin';
 import { MotionPhoto } from './MotionPhoto';
 import { Photo } from './Photo';
 import { QuemEffects } from './QuemEffects';
@@ -11,6 +12,7 @@ import { Paragraphs } from './RichText';
 import styles from './quem.module.css';
 
 const icons = { whatsapp: MessageCircle, instagram: AtSign, email: Mail };
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 /** Marca um bloco para aparecer ao entrar na tela (QuemEffects); `i` escalona os vizinhos. */
 const reveal = (i = 0, kind: 'up' | 'left' | 'flip' | 'zoom' = 'up') => ({ 'data-reveal': kind, style: { '--i': i } as React.CSSProperties });
@@ -25,7 +27,7 @@ function Words({ text }: { text: string }) {
  * Texto em lib/universe/quemEditorial.ts; a casa 3D tem copy própria.
  */
 export function QuemPage() {
-  const { hero, story, work, values, sides, cats, universe, contact } = copy;
+  const { band, hero, story, work, values, sides, cats, universe, contact } = copy;
   return (
     <article data-place="quem" className={styles.page}>
       <QuemEffects />
@@ -35,8 +37,9 @@ export function QuemPage() {
           <h1><Words text={hero.title} /></h1>
         </div>
         <div className={styles.heroPhoto}>
-          <div className={styles.portrait}>
-            <MotionPhoto id="retrato" start="retratoSemMoeda" startOnTop clip="/assets/universo/paloma/moeda-caindo.webp" duration={3160} priority />
+          <div className={styles.portrait} data-tilt>
+            <HeroCoin className={styles.coin} />
+            <Photo id="retratoPrincipal" className={styles.cutout} priority />
           </div>
         </div>
         <div className={styles.heroBody} {...reveal(4)}>
@@ -50,14 +53,33 @@ export function QuemPage() {
         </div>
       </header>
 
+      <div className={styles.band} aria-hidden="true">
+        {[0, 1].map((row) => (
+          <p key={row} className={styles.bandRow} data-drift={row === 0 ? 1 : -1}>
+            {[...band, ...band, ...band].map((words, i) => <span key={i}>{words}</span>)}
+          </p>
+        ))}
+      </div>
+
       <section id={story.id} className={styles.story} aria-labelledby={`${story.id}-titulo`}>
         <div className={styles.storyHead} {...reveal()}>
           <p className={styles.kicker}>{story.kicker}</p>
           <h2 id={`${story.id}-titulo`}>{story.title}</h2>
-          <Photo id="sobreMim" className={styles.picture} />
+          <figure className={styles.frame} data-tilt><Photo id="sobreMim" className={styles.picture} /><Sheen /></figure>
         </div>
-        <ol className={styles.timeline} data-timeline>{story.items.map((item) => <Entry key={item.title} item={item} {...reveal(0, 'left')} />)}</ol>
+        <ol className={styles.timeline} data-timeline>
+          {story.items.map((item, i) => (
+            <li key={item.title} {...reveal(0, 'left')}>
+              <span className={styles.chapter} aria-hidden="true">{ROMAN[i]}</span>
+              <h3>{item.title}</h3><Paragraphs text={item.text} />
+            </li>
+          ))}
+        </ol>
       </section>
+
+      <figure className={styles.quote} aria-hidden="true" {...reveal(0, 'zoom')}>
+        <blockquote>{story.quote}</blockquote>
+      </figure>
 
       <section id={work.id} className={styles.work} aria-labelledby={`${work.id}-titulo`}>
         <div className={styles.workIntro} {...reveal()}>
@@ -69,11 +91,14 @@ export function QuemPage() {
           <Photo id="codigo" className={styles.picture} />
         </div>
         <ul className={styles.directions}>
-          {work.directions.map(({ title, text, link }, i) => (
-            <li key={title} {...reveal(i)}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <Link href={link.href}>{link.label}</Link>
+          {work.directions.map(({ title, text, link, tone }, i) => (
+            <li key={title} className={styles[tone]} {...reveal(i)}>
+              <div className={styles.card} data-tilt>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Link href={link.href}>{link.label}</Link>
+                <Sheen />
+              </div>
             </li>
           ))}
         </ul>
@@ -116,7 +141,10 @@ export function QuemPage() {
 
       <section id={cats.id} className={styles.cats} aria-labelledby={`${cats.id}-titulo`}>
         <div className={styles.catsPhoto} {...reveal(0, 'zoom')}>
-          <MotionPhoto id="gatos" start="gatosInicio" clip="/assets/universo/paloma/gatos-entrada.webp" duration={2880} />
+          <div className={styles.catsFrame} data-tilt>
+            <MotionPhoto id="gatos" start="gatosInicio" clip="/assets/universo/paloma/gatos-entrada.webp" duration={2880} />
+            <Sheen />
+          </div>
         </div>
         <div className={styles.catsText} {...reveal(1)}>
           <p className={styles.kicker}>{cats.kicker}</p>
@@ -155,6 +183,9 @@ export function QuemPage() {
     </article>
   );
 }
+
+/** Reflexo de luz que segue o mouse nas peças com profundidade (data-tilt). */
+const Sheen = () => <span className={styles.sheen} aria-hidden="true" />;
 
 function Entry({ item, ...rest }: { item: EditorialItem } & React.HTMLAttributes<HTMLLIElement>) {
   return <li {...rest}><h3>{item.title}</h3><Paragraphs text={item.text} /></li>;

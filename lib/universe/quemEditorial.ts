@@ -18,6 +18,9 @@ export const quemEditorial = {
     description: 'Brasileira no Japão, estrategista digital, desenvolvedora e empreendedora. Conheça a história, os valores e a visão por trás do Universo Paloma.'
   },
 
+  /** Faixa entre a abertura e a trajetória: os pares da abertura, só para o olhar. */
+  band: ['Criativa e analítica', 'Estratégia e tecnologia', 'Gente e silêncio'],
+
   hero: {
     kicker: 'Prazer, eu sou a Paloma.',
     title: 'Eu nunca coube em uma única definição.',
@@ -38,7 +41,9 @@ export const quemEditorial = {
       { title: 'Aprendi a entender pessoas. Depois, me aproximei das máquinas.', text: 'Me formei em Marketing e comecei Engenharia da Computação, curso que tranquei quando vim para o Japão. A formação em Marketing me ensinou a compreender pessoas, e o estudo da tecnologia abriu outras possibilidades para colocar minhas ideias em prática.\n\nNunca achei que precisaria abandonar uma área para trabalhar com a outra.' },
       { title: 'O Japão mudou o roteiro.', text: 'Vim em busca de uma vida melhor. Comecei na linha de produção e, com o tempo, passei para a área de tecnologia e me tornei desenvolvedora de sistemas.\n\nRecomeçar em outro país me ensinou a observar, adaptar e aprender. Nem tudo seguiu o plano, mas muita coisa que aprendi no caminho faz parte da profissional que sou hoje.' },
       { title: 'No fim, tudo fez sentido.', text: 'Social media, edição de vídeo, identidade visual, desenvolvimento web, empreendedorismo e inteligência artificial foram encontrando espaço na minha vida.\n\nO que antes parecia uma coleção de interesses se tornou meu maior diferencial: conseguir conectar áreas que muitas vezes são tratadas de forma isolada.\n\nE pensar que eu poderia ter escolhido só uma.' }
-    ] as EditorialItem[]
+    ] as EditorialItem[],
+    /** Citação em destaque (repete uma frase do texto acima, só para o olhar). */
+    quote: 'Nunca achei que precisaria abandonar uma área para trabalhar com a outra.'
   },
 
   work: {
@@ -47,10 +52,10 @@ export const quemEditorial = {
     title: 'Estratégia na cabeça, mão na execução.',
     text: 'Gosto de pensar no digital como parte de um negócio, e não como um conjunto de tarefas soltas. Comunicação, identidade, experiência do cliente e tecnologia precisam conversar entre si.\n\nÉ nesse encontro que eu trabalho. Minha formação me ajuda a enxergar a estratégia; meu lado criativo dá forma às ideias; e a tecnologia me permite construir soluções de verdade.\n\nTambém desenvolvo meus próprios empreendimentos. É uma maneira de continuar criando, aprendendo e colocando minhas convicções em prática.',
     directions: [
-      { title: 'Estratégia e comunicação', text: 'Ajudo a organizar o posicionamento e a presença digital de marcas, para que as pessoas entendam melhor o que elas fazem, por que isso importa e como se relacionar com elas.', link: { label: 'Conheça Social Media', href: hrefFor('social') } },
-      { title: 'Desenvolvimento e tecnologia', text: 'Construo sites, sistemas, automações e soluções com inteligência artificial, sempre a partir do problema que precisa ser resolvido.', link: { label: 'Conheça Sites e Sistemas', href: hrefFor('sites') } },
-      { title: 'Criação de conteúdo para marcas', text: 'Combino olhar criativo, produção e sensibilidade para desenvolver conteúdos que comuniquem com autenticidade e proximidade.', link: { label: 'Conheça UGC Creator', href: hrefFor('ugc') } }
-    ]
+      { title: 'Estratégia e comunicação', text: 'Ajudo a organizar o posicionamento e a presença digital de marcas, para que as pessoas entendam melhor o que elas fazem, por que isso importa e como se relacionar com elas.', link: { label: 'Conheça Social Media', href: hrefFor('social') }, tone: 'ruby' },
+      { title: 'Desenvolvimento e tecnologia', text: 'Construo sites, sistemas, automações e soluções com inteligência artificial, sempre a partir do problema que precisa ser resolvido.', link: { label: 'Conheça Sites e Sistemas', href: hrefFor('sites') }, tone: 'emerald' },
+      { title: 'Criação de conteúdo para marcas', text: 'Combino olhar criativo, produção e sensibilidade para desenvolver conteúdos que comuniquem com autenticidade e proximidade.', link: { label: 'Conheça UGC Creator', href: hrefFor('ugc') }, tone: 'amethyst' }
+    ] as { title: string; text: string; link: EditorialLink; tone: 'ruby' | 'emerald' | 'amethyst' }[]
   },
 
   values: {

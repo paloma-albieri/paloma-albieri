@@ -53,7 +53,7 @@
 .days li::before { content: ''; position: absolute; top: 6px; left: -41px; z-index: 1; width: 13px; height: 13px; border: 2px solid var(--quem-ruby); background: var(--quem-violet); transform: rotate(45deg); }
 .days h3 span { display: block; margin-bottom: 4px; font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; }
 .days p { margin-top: 10px; font-size: 17px; line-height: 1.55; }
-.note { max-width: 62ch; margin-top: 52px; padding-top: 20px; border-top: 1px solid rgba(91, 6, 24, 0.3); }
+.note { max-width: 72ch; margin-top: 44px; padding-top: 16px; border-top: 1px solid rgba(91, 6, 24, 0.3); font-size: 14px; line-height: 1.55; }
 
 /* ---------- serviços ---------- */
 .services { padding: var(--space) var(--gutter); }
@@ -68,14 +68,10 @@
 .cards summary svg { transition: transform 250ms ease; }
 .cards details[open] summary svg { transform: rotate(45deg); }
 .cards li:nth-child(3) :focus-visible { outline-color: var(--quem-cream); }
-.know { max-width: 760px; margin-top: 56px; }
-.know li { padding: 12px 0; border-bottom: 1px solid var(--quem-sand); }
-.know ul { margin-top: 12px; }
-
-/* ---------- prova ---------- */
-.proof { display: grid; gap: 28px; align-items: end; padding: var(--space) var(--gutter); border-top: 1px solid var(--quem-sand); }
-.proof h2 { max-width: 12ch; color: var(--quem-ruby); }
-.proof .lead { margin: 0 0 28px; }
+.know { max-width: 640px; margin-top: 44px; font-size: 14px; line-height: 1.55; }
+.page .know h3 { font-family: var(--font-body); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.page .know li { padding: 7px 0; border-bottom: 1px solid var(--quem-sand); font-size: 14px; line-height: 1.55; }
+.know ul { margin-top: 6px; }
 
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1.15fr 1fr; }
@@ -87,6 +83,5 @@
   .days li { padding-right: 12px; }
   .page .cards { grid-template-columns: repeat(3, 1fr); align-items: start; }
   .cards h3 { min-height: 2.3em; }
-  .proof { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .needle, .point, .options summary, .cards summary svg { transition: none; } }

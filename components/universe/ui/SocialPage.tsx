@@ -14,7 +14,7 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Página escrita de Social Media: base editorial de "Quem é a Paloma?" em rubi. Texto em lib/universe/socialCopy.ts. */
 export function SocialPage() {
-  const { hero, focus, process, services, proof, contact, game } = copy;
+  const { hero, focus, process, services, contact, game } = copy;
   return (
     <article data-place="social" className={`${base.page} ${styles.page}`}>
       <QuemEffects />
@@ -58,15 +58,6 @@ export function SocialPage() {
             <h3>{services.goodToKnow.title}</h3>
             <ul>{services.goodToKnow.items.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
-        </section>
-
-        <section id="trabalhos" className={styles.proof} aria-labelledby="trabalhos-titulo">
-          <h2 id="trabalhos-titulo" {...reveal()}>{proof.title}</h2>
-          <div>
-            <p className={styles.lead}>{proof.text}</p>
-            <a href={proof.link.href} className={base.secondary} target="_blank" rel="noopener noreferrer">{proof.link.label}</a>
-          </div>
-          <ReachAchievement id="prova" />
         </section>
 
         <section id="contato" className={`${base.contact} ${styles.contact}`} aria-labelledby="contato-titulo">

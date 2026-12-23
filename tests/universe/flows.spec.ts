@@ -179,10 +179,11 @@ test('página da Paloma: os dois lados, com as fotos sem fundo', async ({ page }
 });
 
 test('página da Paloma: as fotos ganham vida uma vez e terminam na foto final', async ({ page }) => {
-  await open(page, `${CITY}/quem-e-a-paloma`);
   for (const [name, clip] of [[/Kukki, Oruin e Maron/, 'gatos-entrada']] as const) {
-    const box = page.locator('[data-phase]').filter({ has: page.getByRole('img', { name }) });
+    // Vigia antes de abrir: o vídeo pode carregar assim que a página abre.
     const loaded = page.waitForResponse((response) => response.url().includes(clip) && response.ok());
+    await open(page, `${CITY}/quem-e-a-paloma`);
+    const box = page.locator('[data-phase]').filter({ has: page.getByRole('img', { name }) });
     await box.scrollIntoViewIfNeeded();
     await loaded;
     await expect(box).toHaveAttribute('data-phase', 'playing');
@@ -354,7 +355,7 @@ test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento'
   expect(errors).toEqual([]);
 });
 
-test('página de Social Media: escolher o que mudar, abrir os serviços e completar as cinco conquistas', async ({ page }) => {
+test('página de Social Media: escolher o que mudar, abrir os serviços e completar as quatro conquistas', async ({ page }) => {
   await open(page, `${CITY}/social-media`);
   const article = page.locator('[data-place="social"]');
   await expect(article.getByRole('heading', { level: 1 })).toHaveText('Publicar é apenas uma parte do trabalho.');
@@ -367,6 +368,7 @@ test('página de Social Media: escolher o que mudar, abrir os serviços e comple
   await expect(article).not.toContainText(/R\$|¥|US\$/);
   await article.locator('#contato').scrollIntoViewIfNeeded();
   await expect(article.getByText('Estratégia completa.')).toBeVisible();
+  await expect(article).not.toContainText('prova viva');
   await article.locator('#contato').getByRole('button', { name: 'Pedir orçamento' }).click();
   await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('AGENDA');
 });

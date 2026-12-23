@@ -105,11 +105,6 @@ export const socialPage = {
       ]
     }
   },
-  proof: {
-    title: 'Eu sou a minha maior prova viva.',
-    text: 'Meu perfil é o meu primeiro projeto. É lá que testo ideias, formatos e jeitos de contar uma história antes de levar esse aprendizado para outras marcas.',
-    link: { label: 'Ver @paloma.albieri', href: 'https://www.instagram.com/paloma.albieri' }
-  },
   contact: {
     title: 'O que você quer que mude nos próximos 90 dias?',
     text: 'Me chama no Instagram com a palavra AGENDA e me conta do que a sua empresa precisa. A primeira conversa é gratuita, dura até 15 minutos e serve para entender se eu posso ajudar.',
@@ -125,8 +120,7 @@ export const socialPage = {
       { id: 'pergunta', title: 'Primeira pergunta', clue: 'Chegue à pergunta que abre todo projeto.' },
       { id: 'bussola', title: 'Bússola na mão', clue: 'Escolha o que precisa mudar no seu negócio.' },
       { id: 'mapa', title: '90 dias no mapa', clue: 'Percorra as quatro etapas do ciclo.' },
-      { id: 'apoio', title: 'Apoio encontrado', clue: 'Abra os três serviços.' },
-      { id: 'prova', title: 'Prova viva', clue: 'Chegue aos trabalhos.' }
+      { id: 'apoio', title: 'Apoio encontrado', clue: 'Abra os três serviços.' }
     ],
     final: { title: 'Estratégia completa.', text: 'Agora só falta o seu negócio.' }
   }

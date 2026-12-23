@@ -160,14 +160,6 @@ Na versão de jogo, cada escolha vira uma carta que mostra por onde eu começari
 - Não faço gestão de anúncios pagos.
 - Responder mensagens e gravar presencialmente não estão incluídos. Se você precisar, conversamos à parte.
 
-## Trabalhos e provas
-
-- **Título:** Eu sou a minha maior prova viva. **[site]**
-- **Texto:** Meu perfil é o meu primeiro projeto. É lá que testo ideias, formatos e jeitos de contar uma história antes de levar esse aprendizado para outras marcas.
-- **Botão:** Ver @paloma.albieri
-
-Não incluí clientes, números nem resultados. Se houver um trabalho que você possa mostrar, escreva aqui: contexto, problema, decisão e resultado.
-
 ## Convite final
 
 - **Título:** O que você quer que mude nos próximos 90 dias?
@@ -184,5 +176,4 @@ Mesma ideia de "Quem é a Paloma", em rubi.
   2. **Bússola na mão:** escolheu o que precisa mudar.
   3. **90 dias no mapa:** percorreu as quatro etapas.
   4. **Apoio encontrado:** abriu os três serviços.
-  5. **Prova viva:** chegou aos trabalhos.
 - **Mensagem final:** Estratégia completa. Agora só falta o seu negócio.

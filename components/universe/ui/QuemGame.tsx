@@ -71,14 +71,21 @@ function Tracker() {
     const page = anchor.current?.closest('[data-place]');
     const hero = page?.querySelector('header');
     if (!page || !hero || !('IntersectionObserver' in window)) { setVisible(true); return; }
+    // Numa rolagem rápida chegam vários avisos juntos: vale o último.
+    const latest = (entries: IntersectionObserverEntry[]) => entries[entries.length - 1].isIntersecting;
     let inPage = false;
     let inHero = true;
-    const sync = () => setVisible(inPage && !inHero);
-    const pageObserver = new IntersectionObserver(([entry]) => { inPage = entry.isIntersecting; sync(); }, { rootMargin: '-30% 0px -30% 0px' });
-    const heroObserver = new IntersectionObserver(([entry]) => { inHero = entry.isIntersecting; sync(); }, { rootMargin: '0px 0px -40% 0px' });
+    let inForm = false;
+    const sync = () => setVisible(inPage && !inHero && !inForm);
+    const pageObserver = new IntersectionObserver((entries) => { inPage = latest(entries); sync(); }, { rootMargin: '-30% 0px -30% 0px' });
+    // Um formulário marcado com data-hide-tracker fica livre: o placar sai de cima dos campos.
+    const form = page.querySelector('[data-hide-tracker]');
+    const formObserver = new IntersectionObserver((entries) => { inForm = latest(entries); sync(); });
+    if (form) formObserver.observe(form);
+    const heroObserver = new IntersectionObserver((entries) => { inHero = latest(entries); sync(); }, { rootMargin: '0px 0px -40% 0px' });
     pageObserver.observe(page);
     heroObserver.observe(hero);
-    return () => { pageObserver.disconnect(); heroObserver.disconnect(); };
+    return () => { pageObserver.disconnect(); heroObserver.disconnect(); formObserver.disconnect(); };
   }, []);
 
   return (

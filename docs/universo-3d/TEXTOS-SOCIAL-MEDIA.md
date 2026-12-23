@@ -162,9 +162,31 @@ Na versão de jogo, cada escolha vira uma carta que mostra por onde eu começari
 
 ## Convite final
 
-- **Título:** O que você quer que mude nos próximos 90 dias?
-- **Texto:** Me chama no Instagram com a palavra AGENDA e me conta do que a sua empresa precisa. A primeira conversa é gratuita, dura até 15 minutos e serve para entender se eu posso ajudar.
-- **Botão:** Pedir orçamento **[Notion]**
+- **Título:** Tem gente no seu perfil decidindo se te chama.
+- **Texto:** Quando o caminho não está claro, essa pessoa vai embora e você nem fica sabendo quem era. Em uma conversa gratuita de até 15 minutos, a gente entende o que está travando e qual apoio faz sentido para o seu negócio.
+- **Botão da agenda:** Escolher um horário
+- **Abaixo do botão:** Você marca direto na minha agenda, sem custo e sem compromisso.
+- **Texto no pop-up "Pedir orçamento":** Em uma conversa gratuita de até 15 minutos, a gente entende o que está travando e qual apoio faz sentido para o seu negócio.
+- **Conversa direta:** Prefere escrever?
+
+Canais: WhatsApp e e-mail (com a mensagem já escrita) e Instagram. O LINE entra quando houver o endereço.
+
+### Mini formulário
+
+- **Título:** Quer que eu te chame?
+- **Texto:** Três respostas rápidas e eu continuo a conversa.
+- **Pergunta 1:** O que mais parece com o seu momento?
+- **Opção extra:** Ainda não sei.
+- **Pergunta 2:** Seu nome
+- **Pergunta 3:** Por onde eu te respondo?
+- **Botão, WhatsApp:** Me chama no WhatsApp
+- **Botão, LINE:** Me chama no LINE
+- **Botão, e-mail:** Me responde por e-mail
+- **Autorização:** Autorizo o uso destas informações para a Paloma me responder.
+- **Prazo:** Eu respondo em até 2 dias úteis.
+- **Depois do envio:** Recebi! Agora é comigo.
+- **Se o envio falhar:** Não consegui receber o seu pedido agora. A mensagem já está pronta para ir pelo WhatsApp.
+- **Link nas respostas da bússola:** Quero resolver isso
 
 # Parte 3: a camada de jogo
 

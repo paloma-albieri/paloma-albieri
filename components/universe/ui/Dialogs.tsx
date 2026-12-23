@@ -8,6 +8,7 @@ import { serviceById, serviceHref, serviceSummary, triageHref, type ServiceId } 
 import { servicesCopy } from '@/lib/site/services';
 import { trackContactClick } from '@/lib/tracking';
 import { contactTopics, product } from '@/lib/universe/content';
+import { socialPage } from '@/lib/universe/socialCopy';
 import { establishments, hrefFor } from '@/lib/universe/establishments';
 import { hairCopy, hairStyles } from '@/lib/universe/hair';
 import { gameScene } from '@/lib/universe/gameScenes';
@@ -19,6 +20,7 @@ import { Concierge } from './Concierge';
 import { HairPreview } from './HairPreview';
 import { Photo } from './Photo';
 import { Paragraphs, RichText } from './RichText';
+import { SocialContact } from './SocialContact';
 import styles from './universe.module.css';
 
 /** <dialog> nativo: prende o foco, fecha com Esc e devolve o foco ao fechar. */
@@ -227,24 +229,28 @@ function ContactDialog({ game }: { game: SceneId | null }) {
   return (
     <Dialog open={contact !== null} onClose={closeContact} label="Pedir orçamento" className={styles.sheet} game={game}>
       <h2 className={styles.dialogTitle}>Pedir orçamento</h2>
-      <p>Escolha a frente, copie a mensagem e me envie no Instagram <strong>@paloma.albieri</strong>. Eu respondo com os próximos passos.</p>
+      <p>{topic.id === 'social' ? socialPage.contact.dialog : <>Escolha a frente, copie a mensagem e me envie no Instagram <strong>@paloma.albieri</strong>. Eu respondo com os próximos passos.</>}</p>
       <div className={styles.topics} role="group" aria-label="Assunto">
         {contactTopics.map((item) => (
           <button key={item.id} type="button" aria-pressed={item.id === topic.id} onClick={() => openContact(item.id)}>{item.label}</button>
         ))}
       </div>
-      <p ref={message} className={styles.message}>{topic.message}</p>
-      <div className={styles.actions}>
-        <button type="button" className={styles.button} onClick={copy}>Copiar mensagem</button>
-        <a className={styles.buttonGhost} href="https://www.instagram.com/paloma.albieri" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
-      </div>
-      <p role="status" className={styles.note}>{note}</p>
-      <p className={styles.alternatives}>
-        Prefere outro caminho?{' '}
-        <a href={`https://wa.me/817020122563?text=${encodeURIComponent(topic.message)}`} target="_blank" rel="noopener noreferrer"
-          onClick={() => trackContactClick('whatsapp', 'pt')}>WhatsApp</a>{' '}ou{' '}
-        <Link href="/pt/triagem" onClick={closeContact}>formulário de triagem</Link>.
-      </p>
+      {topic.id === 'social' && contact !== null ? <SocialContact /> : (
+        <>
+          <p ref={message} className={styles.message}>{topic.message}</p>
+          <div className={styles.actions}>
+            <button type="button" className={styles.button} onClick={copy}>Copiar mensagem</button>
+            <a className={styles.buttonGhost} href="https://www.instagram.com/paloma.albieri" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
+          </div>
+          <p role="status" className={styles.note}>{note}</p>
+          <p className={styles.alternatives}>
+            Prefere outro caminho?{' '}
+            <a href={`https://wa.me/817020122563?text=${encodeURIComponent(topic.message)}`} target="_blank" rel="noopener noreferrer"
+              onClick={() => trackContactClick('whatsapp', 'pt')}>WhatsApp</a>{' '}ou{' '}
+            <Link href="/pt/triagem" onClick={closeContact}>formulário de triagem</Link>.
+          </p>
+        </>
+      )}
     </Dialog>
   );
 }

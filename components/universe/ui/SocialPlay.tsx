@@ -3,6 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Plus } from 'lucide-react';
 import { socialPage } from '@/lib/universe/socialCopy';
+import { useUniverse } from '../state/store';
 import { useQuemGame } from './QuemGame';
 import base from './quem.module.css';
 import styles from './social.module.css';
@@ -13,11 +14,13 @@ const STEP = 360 / focus.options.length;
 /** A bússola aponta para o que precisa mudar. Sem JavaScript, as respostas abrem como <details> comuns. */
 export function FocusCompass() {
   const { unlock } = useQuemGame();
+  const setMoment = useUniverse((s) => s.setSocialMoment);
   const [chosen, setChosen] = useState<number | null>(null);
   // Ângulo acumulado: a agulha gira sempre pelo caminho mais curto.
   const [angle, setAngle] = useState(-18);
   const choose = (index: number) => {
     setChosen(index);
+    setMoment(focus.options[index].title);
     setAngle((current) => current + ((((index * STEP - current) % 360) + 540) % 360) - 180);
     unlock('bussola');
   };
@@ -47,7 +50,7 @@ export function FocusCompass() {
               if (!open && chosen === i) setChosen(null);
             }}>
               <summary><span className={styles.mark} aria-hidden="true" />{option.title}</summary>
-              <p className={styles.answer}>{option.text}</p>
+              <div className={styles.answer}><p>{option.text}</p><a href="#contato">{focus.link}</a></div>
             </details>
           </li>
         ))}

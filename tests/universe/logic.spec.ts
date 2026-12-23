@@ -206,7 +206,8 @@ test('cada texto do TEXTOS-SOCIAL-MEDIA.md está no estúdio e na página', () =
     else if (Array.isArray(value)) value.forEach(collect);
     else if (value && typeof value === 'object') Object.values(value).forEach(collect);
   };
-  collect([Object.values(socialPage.game.final).join(' '), socialRoom, socialPage, sceneObjects.social, pages.social.roomSign]);
+  // 'Pedir orçamento' é o botão comum dos pop-ups (Dialogs.tsx), clicado em flows.spec.ts.
+  collect(['Pedir orçamento', Object.values(socialPage.game.final).join(' '), socialRoom, socialPage, sceneObjects.social, pages.social.roomSign]);
   const everything = leaves.join('\n');
   const source = readFileSync('docs/universo-3d/TEXTOS-SOCIAL-MEDIA.md', 'utf8').replace(/\r\n/g, '\n');
   const lines = [...source.matchAll(/^(?:- |\s*\d\. )\*\*(.+?)\*\* ?(.*)$/gm)];

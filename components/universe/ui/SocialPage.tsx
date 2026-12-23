@@ -5,6 +5,7 @@ import { socialPage as copy } from '@/lib/universe/socialCopy';
 import { ContactButton } from './ContactButton';
 import { QuemEffects } from './QuemEffects';
 import { FinalReward, QuemGame, ReachAchievement } from './QuemGame';
+import { SocialContact } from './SocialContact';
 import { FocusCompass, ServiceCards } from './SocialPlay';
 import base from './quem.module.css';
 import styles from './social.module.css';
@@ -61,10 +62,11 @@ export function SocialPage() {
         </section>
 
         <section id="contato" className={`${base.contact} ${styles.contact}`} aria-labelledby="contato-titulo">
-          <h2 id="contato-titulo" {...reveal()}>{contact.title}</h2>
-          <div className={base.text}><p>{contact.text}</p></div>
-          <FinalReward />
-          <ContactButton topic="social" className={base.primary}>{contact.button}</ContactButton>
+          <SocialContact>
+            <h2 id="contato-titulo" {...reveal()}>{contact.title}</h2>
+            <div className={base.text}><p>{contact.text}</p></div>
+            <FinalReward />
+          </SocialContact>
         </section>
       </QuemGame>
     </article>

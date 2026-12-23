@@ -37,6 +37,9 @@ interface UniverseState {
   found: string[];
   /** Faixa da vitrola: uma por frase. `nonce` recomeça a faixa a cada clique. */
   track: { index: number; nonce: number };
+  /** Social Media: a frase escolhida na bússola já chega preenchida no pedido de contato. */
+  socialMoment: string | null;
+  setSocialMoment: (moment: string) => void;
   setZone: (zone: string | null) => void;
   toggleHome: (key: keyof Home) => void;
   callCats: () => void;
@@ -78,6 +81,8 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   home: { night: false, lights: true, music: false },
   catCall: 0,
   found: [],
+  socialMoment: null,
+  setSocialMoment: (socialMoment) => set({ socialMoment }),
   setZone: (zone) => set({ zone }),
   toggleHome: (key) => set({ home: { ...get().home, [key]: !get().home[key] } }),
   track: { index: 0, nonce: 0 },

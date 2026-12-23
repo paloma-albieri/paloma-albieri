@@ -66,6 +66,7 @@ export const socialPage = {
   focus: {
     title: 'O que precisa mudar no seu negócio?',
     text: 'Escolha a frase que mais parece com o seu momento.',
+    link: 'Quero resolver isso',
     options: [
       { title: 'Pouca gente nova me encontra.', text: 'Eu olharia primeiro para quem está vendo os seus conteúdos e se essas pessoas têm o perfil de cliente que você busca.' },
       { title: 'Me seguem, mas não chamam.', text: 'Eu olharia para o caminho entre o perfil e o contato. Está claro o que você oferece e qual é o próximo passo?' },
@@ -106,9 +107,33 @@ export const socialPage = {
     }
   },
   contact: {
-    title: 'O que você quer que mude nos próximos 90 dias?',
-    text: 'Me chama no Instagram com a palavra AGENDA e me conta do que a sua empresa precisa. A primeira conversa é gratuita, dura até 15 minutos e serve para entender se eu posso ajudar.',
-    button: 'Pedir orçamento'
+    title: 'Tem gente no seu perfil decidindo se te chama.',
+    text: 'Quando o caminho não está claro, essa pessoa vai embora e você nem fica sabendo quem era. Em uma conversa gratuita de até 15 minutos, a gente entende o que está travando e qual apoio faz sentido para o seu negócio.',
+    dialog: 'Em uma conversa gratuita de até 15 minutos, a gente entende o que está travando e qual apoio faz sentido para o seu negócio.',
+    button: 'Escolher um horário',
+    buttonHint: 'Você marca direto na minha agenda, sem custo e sem compromisso.',
+    writeTitle: 'Prefere escrever?',
+    /** Endereço do LINE (https://line.me/...). Vazio: o link não aparece. */
+    line: '',
+    form: {
+      title: 'Quer que eu te chame?',
+      text: 'Três respostas rápidas e eu continuo a conversa.',
+      moment: 'O que mais parece com o seu momento?',
+      unsure: 'Ainda não sei.',
+      name: 'Seu nome',
+      reply: 'Por onde eu te respondo?',
+      channels: [
+        { id: 'whatsapp', label: 'WhatsApp', field: 'Seu WhatsApp, com o código do país', type: 'tel', complete: 'tel', submit: 'Me chama no WhatsApp', success: 'Eu te chamo no WhatsApp em até 2 dias úteis. Se quiser adiantar, já escolha um horário.' },
+        { id: 'line', label: 'LINE', field: 'Seu ID do LINE', type: 'text', complete: 'off', submit: 'Me chama no LINE', success: 'Eu te chamo no LINE em até 2 dias úteis. Se quiser adiantar, já escolha um horário.' },
+        { id: 'email', label: 'E-mail', field: 'Seu e-mail', type: 'email', complete: 'email', submit: 'Me responde por e-mail', success: 'Eu te respondo por e-mail em até 2 dias úteis. Se quiser adiantar, já escolha um horário.' }
+      ],
+      consent: 'Autorizo o uso destas informações para a Paloma me responder.',
+      promise: 'Eu respondo em até 2 dias úteis.',
+      privacy: 'Como cuido dos seus dados',
+      sending: 'Enviando...',
+      success: { title: 'Recebi! Agora é comigo.' },
+      error: { text: 'Não consegui receber o seu pedido agora. A mensagem já está pronta para ir pelo WhatsApp.', button: 'Enviar pelo WhatsApp' }
+    }
   },
   game: {
     label: 'Conquistas',

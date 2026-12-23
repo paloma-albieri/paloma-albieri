@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { establishments } from '../../lib/universe/establishments';
 import { homeSocials } from '../../lib/universe/socials';
@@ -351,7 +352,7 @@ test('Social Media: entrar pela praça, entender cada objeto e pedir orçamento'
   for (const service of ['Consultoria', 'Assessoria', 'Gestão']) await expect(page.locator('dialog[open]')).toContainText(service);
   await expect(page.getByRole('meter', { name: 'Descobertas no estúdio' })).toHaveAttribute('aria-valuenow', '7');
   await page.locator('dialog[open]').getByRole('button', { name: 'Pedir orçamento' }).click();
-  await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('social media e assessoria estratégica');
+  await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('Quer que eu te chame?');
   expect(errors).toEqual([]);
 });
 
@@ -369,8 +370,36 @@ test('página de Social Media: escolher o que mudar, abrir os serviços e comple
   await article.locator('#contato').scrollIntoViewIfNeeded();
   await expect(article.getByText('Estratégia completa.')).toBeVisible();
   await expect(article).not.toContainText('prova viva');
-  await article.locator('#contato').getByRole('button', { name: 'Pedir orçamento' }).click();
-  await expect(page.getByRole('dialog', { name: 'Pedir orçamento' })).toContainText('AGENDA');
+  await expect(article.locator('#contato').getByRole('link', { name: 'Escolher um horário' })).toHaveAttribute('href', /calendar\.google\.com/);
+});
+
+test('contato de Social Media: a bússola preenche o pedido, que segue pelo canal escolhido', async ({ page }) => {
+  // Nenhum envio real: a resposta do servidor é simulada.
+  const sent: URLSearchParams[] = [];
+  let status = 500;
+  await page.route('**/__forms.html', (route) => { sent.push(new URLSearchParams(route.request().postData() ?? '')); return route.fulfill({ status, body: '' }); });
+  await open(page, `${CITY}/social-media`);
+  const contact = page.locator('#contato');
+  await page.locator('#o-que-mudar summary', { hasText: 'Me seguem, mas não chamam.' }).click();
+  await page.getByRole('link', { name: 'Quero resolver isso' }).click();
+  await expect(contact.getByRole('radio', { name: 'Me seguem, mas não chamam.' })).toBeChecked();
+  expect(decodeURIComponent(await contact.getByRole('link', { name: 'WhatsApp', exact: true }).getAttribute('href') ?? '')).toContain('Me seguem, mas não chamam.');
+  await contact.getByLabel('Seu nome').fill('Teste');
+  await contact.getByRole('radio', { name: 'LINE' }).check();
+  await contact.getByLabel('Seu ID do LINE').fill('teste-line');
+  await contact.getByRole('button', { name: 'Me chama no LINE' }).click();
+  expect(sent).toHaveLength(0);
+  await contact.getByRole('checkbox').check();
+  await contact.getByRole('button', { name: 'Me chama no LINE' }).click();
+  await expect(contact.getByRole('link', { name: 'Enviar pelo WhatsApp' })).toBeVisible();
+  status = 200;
+  await contact.getByRole('button', { name: 'Me chama no LINE' }).click();
+  await expect(contact.getByRole('status')).toContainText('Eu te chamo no LINE');
+  const body = Object.fromEntries(sent[1]);
+  expect(body).toMatchObject({ 'form-name': 'contact', name: 'Teste', track: 'social', preferred_contact: 'LINE', other_contact: 'LINE: teste-line', information_consent: 'yes' });
+  expect(body.message).toContain('Me seguem, mas não chamam.');
+  const registered = readFileSync('public/__forms.html', 'utf8');
+  for (const field of Object.keys(body)) expect(registered).toContain(`name="${field}"`);
 });
 
 test('PokerCat: entrar no estúdio e abrir aulas, podcast e produtos sem venda', async ({ page }) => {

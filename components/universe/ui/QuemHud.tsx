@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type React from 'react';
 import { Cat, Coffee, Glasses, Heart, Laptop, Palette, Zap } from 'lucide-react';
 import { quemEditorial } from '@/lib/universe/quemEditorial';
+import { useQuemGame } from './QuemGame';
 import styles from './quem.module.css';
 
 const icons = { cat: Cat, laptop: Laptop, palette: Palette, glasses: Glasses };
@@ -19,6 +20,8 @@ export function QuemHud() {
   const [level, setLevel] = useState(energy.start);
   const [fresh, setFresh] = useState(-1);
   const full = level >= energy.max;
+  const { unlocked, unlock } = useQuemGame();
+  useEffect(() => { if (full) unlock('cafe'); }, [full, unlock]);
   const drink = () => {
     if (full) return;
     setFresh(level);
@@ -47,6 +50,12 @@ export function QuemHud() {
           </div>
           <p className={styles.hudNote}>{energy.note}</p>
           <p className={styles.hudMode}><span className={styles.hudLabel}>{hud.mode.label}</span>{hud.mode.value}</p>
+          <div className={styles.hudRow}>
+            <span className={styles.hudLabel}>{quemEditorial.game.label}</span>
+            <span className={styles.pips} role="img" aria-label={`${unlocked.size} de ${quemEditorial.game.achievements.length}`}>
+              {quemEditorial.game.achievements.map(({ id }) => <span key={id} data-on={unlocked.has(id) || undefined} />)}
+            </span>
+          </div>
           <Sheen />
         </div>
       </section>

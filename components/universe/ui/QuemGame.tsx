@@ -1,0 +1,143 @@
+'use client';
+
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Lock, Trophy, X } from 'lucide-react';
+import { quemEditorial, type AchievementId } from '@/lib/universe/quemEditorial';
+import styles from './quem.module.css';
+
+const game = quemEditorial.game;
+const TOTAL = game.achievements.length;
+
+type Game = { unlocked: Set<AchievementId>; unlock: (id: AchievementId) => void; gems: Set<string>; takeGem: (tone: string) => void };
+const GameContext = createContext<Game>({ unlocked: new Set(), unlock: () => undefined, gems: new Set(), takeGem: () => undefined });
+export const useQuemGame = () => useContext(GameContext);
+
+/**
+ * Jogo da página "Quem é a Paloma?": cada seção tem uma missão, e cada missão cumprida
+ * desbloqueia uma conquista, avisada num toast e somada ao placar flutuante.
+ */
+export function QuemGame({ children }: { children: ReactNode }) {
+  const [unlocked, setUnlocked] = useState<Set<AchievementId>>(() => new Set());
+  const [toast, setToast] = useState<{ id: AchievementId; key: number } | null>(null);
+  const unlock = useCallback((id: AchievementId) => {
+    setUnlocked((current) => {
+      if (current.has(id)) return current;
+      setToast({ id, key: Date.now() });
+      return new Set(current).add(id);
+    });
+  }, []);
+  const [gems, setGems] = useState<Set<string>>(() => new Set());
+  const takeGem = useCallback((tone: string) => setGems((current) => (current.has(tone) ? current : new Set(current).add(tone))), []);
+  useEffect(() => { if (gems.size >= 3) unlock('joias'); }, [gems, unlock]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 4800);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const shown = toast && game.achievements.find((a) => a.id === toast.id);
+  return (
+    <GameContext.Provider value={{ unlocked, unlock, gems, takeGem }}>
+      {children}
+      <Tracker />
+      <div className={styles.toastArea} aria-live="polite">
+        {shown && (
+          <div key={toast.key} className={styles.toast}>
+            <span className={styles.trophy} aria-hidden="true"><Trophy size={22} strokeWidth={1.5} /></span>
+            <p><span>{game.unlocked}</span><strong>{shown.title}</strong></p>
+            <span className={styles.toastCount} aria-hidden="true">{unlocked.size}/{TOTAL}</span>
+          </div>
+        )}
+      </div>
+    </GameContext.Provider>
+  );
+}
+
+/** Placar flutuante: aparece enquanto a página escrita está na tela; abre a lista de conquistas e dicas. */
+function Tracker() {
+  const { unlocked } = useQuemGame();
+  const [visible, setVisible] = useState(false);
+  const [open, setOpen] = useState(false);
+  const anchor = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    // Aparece depois da abertura (lá a ficha já mostra as conquistas) e some quando a página sai da tela.
+    const page = anchor.current?.closest('[data-place="quem"]');
+    const hero = page?.querySelector('header');
+    if (!page || !hero || !('IntersectionObserver' in window)) { setVisible(true); return; }
+    let inPage = false;
+    let inHero = true;
+    const sync = () => setVisible(inPage && !inHero);
+    const pageObserver = new IntersectionObserver(([entry]) => { inPage = entry.isIntersecting; sync(); }, { rootMargin: '-30% 0px -30% 0px' });
+    const heroObserver = new IntersectionObserver(([entry]) => { inHero = entry.isIntersecting; sync(); }, { rootMargin: '0px 0px -40% 0px' });
+    pageObserver.observe(page);
+    heroObserver.observe(hero);
+    return () => { pageObserver.disconnect(); heroObserver.disconnect(); };
+  }, []);
+
+  return (
+    <>
+      <span ref={anchor} hidden />
+      <div className={styles.tracker} data-visible={visible || open || undefined}>
+        {open && (
+          <div className={styles.trackerPanel} id="quem-conquistas">
+            <p className={styles.trackerTitle}>{game.label} <strong>{unlocked.size}/{TOTAL}</strong></p>
+            <ol>
+              {game.achievements.map(({ id, title, clue }) => {
+                const done = unlocked.has(id);
+                return (
+                  <li key={id} data-done={done || undefined}>
+                    <span className={styles.trackerIcon} aria-hidden="true">{done ? <Trophy size={16} /> : <Lock size={14} />}</span>
+                    <span><strong>{title}</strong>{done ? null : <><span className={styles.srOnly}>{game.locked}. </span>{clue}</>}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
+        <button type="button" className={styles.trackerButton} aria-expanded={open} aria-controls="quem-conquistas" onClick={() => setOpen(!open)}
+          aria-label={`${open ? game.close : game.open}: ${unlocked.size} de ${TOTAL}`}>
+          {open ? <X size={18} aria-hidden="true" /> : <Trophy size={18} aria-hidden="true" />}
+          <span aria-hidden="true">{unlocked.size}/{TOTAL}</span>
+          <span className={styles.trackerPips} aria-hidden="true">
+            {game.achievements.map(({ id }) => <span key={id} data-on={unlocked.has(id) || undefined} />)}
+          </span>
+        </button>
+      </div>
+    </>
+  );
+}
+
+/** Desbloqueia uma conquista quando a leitura chega a este ponto (fim da trajetória), mesmo num salto. */
+export function ReachAchievement({ id }: { id: AchievementId }) {
+  const { unlock } = useQuemGame();
+  const spot = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const element = spot.current;
+    if (!element) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      if (element.getBoundingClientRect().top > window.innerHeight * 0.9) return;
+      unlock(id);
+      window.removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
+  }, [id, unlock]);
+  return <span ref={spot} className={styles.reach} aria-hidden="true" />;
+}
+
+/** Recompensa final na chamada de contato, quando todas as conquistas foram desbloqueadas. */
+export function FinalReward() {
+  const { unlocked } = useQuemGame();
+  if (unlocked.size < TOTAL) return null;
+  return (
+    <div className={`${styles.reward} ${styles.finalReward}`} role="status">
+      <span className={styles.trophy} aria-hidden="true"><Trophy size={26} strokeWidth={1.5} /></span>
+      <p><strong>{game.final.title}</strong>{game.final.text}</p>
+    </div>
+  );
+}

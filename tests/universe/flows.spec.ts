@@ -209,13 +209,33 @@ test('página da Paloma: as cartas de dois lados viram e, todas descobertas, lib
   await expect(cards).toHaveCount(6);
   await cards.first().click();
   await expect(cards.first()).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('1/6')).toBeVisible();
+  await expect(page.locator('#alem-das-telas').getByText('1/6')).toBeVisible();
   for (let i = 1; i < 6; i++) await cards.nth(i).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Conquista desbloqueada' })).toBeVisible();
+  await expect(page.locator('#alem-das-telas').getByRole('status').filter({ hasText: 'Conquista desbloqueada' })).toBeVisible();
   // Virar de volta não apaga o que já foi descoberto.
   await cards.first().click();
   await expect(cards.first()).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.getByText('6/6')).toBeVisible();
+  await expect(page.locator('#alem-das-telas').getByText('6/6')).toBeVisible();
+});
+
+test('página da Paloma: cada seção tem uma missão; as seis conquistas zeram a página', async ({ page }) => {
+  await open(page, `${CITY}/quem-e-a-paloma`);
+  const coffee = page.getByRole('button', { name: 'Tomar um café e recarregar a energia' });
+  for (let i = 0; i < 3; i++) await coffee.click();
+  await expect(page.getByText('Cafeína em dia').first()).toBeVisible();
+  await page.locator('#o-que-eu-faco').scrollIntoViewIfNeeded();
+  for (const gem of await page.getByRole('button', { name: /Coletar a joia/ }).all()) await gem.click();
+  for (const skill of await page.locator('#como-trabalho summary').all()) await skill.click();
+  for (const card of await page.getByRole('button', { name: /^Virar a carta/ }).all()) await card.click();
+  for (const [name, times] of [['Kukki', 1], ['Oruin', 3], ['Maron', 1]] as const) {
+    for (let i = 0; i < times; i++) await page.getByRole('button', { name: `Fazer carinho no ${name}` }).click();
+  }
+  await expect(page.getByText('Oruin aceitou o carinho. Você entrou na lista VIP.')).toBeVisible();
+  // A trajetória conta quando a leitura passa do fim dela.
+  await page.locator('#contato').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('status').filter({ hasText: 'Página zerada' })).toBeVisible();
+  await page.getByRole('button', { name: /conquistas: 6 de 6/ }).click();
+  await expect(page.locator('#quem-conquistas li[data-done]')).toHaveCount(6);
 });
 
 test('página da Paloma: com movimento reduzido, só as fotos', async ({ page }) => {

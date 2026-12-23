@@ -7,7 +7,9 @@ import { quemEditorial as copy, type EditorialItem } from '@/lib/universe/quemEd
 import { MotionPhoto } from './MotionPhoto';
 import { Photo } from './Photo';
 import { QuemEffects } from './QuemEffects';
+import { FinalReward, QuemGame, ReachAchievement } from './QuemGame';
 import { QuemHud } from './QuemHud';
+import { GemButton, QuemCats, QuemSkills } from './QuemPlay';
 import { QuemSides } from './QuemSides';
 import { Paragraphs } from './RichText';
 import styles from './quem.module.css';
@@ -32,6 +34,7 @@ export function QuemPage() {
   return (
     <article data-place="quem" className={styles.page}>
       <QuemEffects />
+      <QuemGame>
       <header className={styles.hero}>
         <div className={styles.heroHead}>
           <p className={styles.kicker}>{hero.kicker}</p>
@@ -76,6 +79,7 @@ export function QuemPage() {
             </li>
           ))}
         </ol>
+        <ReachAchievement id="historia" />
       </section>
 
       <figure className={styles.quote} aria-hidden="true" {...reveal(0, 'zoom')}>
@@ -95,6 +99,7 @@ export function QuemPage() {
           {work.directions.map(({ title, text, link, tone }, i) => (
             <li key={title} className={styles[tone]} {...reveal(i)}>
               <div className={styles.card} data-tilt>
+                <GemButton tone={tone} />
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <Link href={link.href}>{link.label}</Link>
@@ -111,7 +116,7 @@ export function QuemPage() {
           <h2 id={`${values.id}-titulo`}>{values.title}</h2>
           <div className={styles.text}><Paragraphs text={values.text} /></div>
         </div>
-        <ul className={styles.benefits}>{values.items.map((item, i) => <Entry key={item.title} item={item} {...reveal(i % 2)} />)}</ul>
+        <QuemSkills items={values.items} />
       </section>
 
       <section id={sides.id} className={styles.sides} aria-labelledby={`${sides.id}-titulo`}>
@@ -137,7 +142,7 @@ export function QuemPage() {
           <p className={styles.kicker}>{cats.kicker}</p>
           <h2 id={`${cats.id}-titulo`}>{cats.title}</h2>
           <p>{cats.text}</p>
-          <ul>{cats.items.map((item, i) => <Entry key={item.title} item={item} {...reveal(i)} />)}</ul>
+          <QuemCats items={cats.items} />
           <p className={styles.closing} {...reveal(1)}>{cats.closing}</p>
         </div>
       </section>
@@ -153,6 +158,7 @@ export function QuemPage() {
         <p className={styles.kicker}>{contact.kicker}</p>
         <h2 id={`${contact.id}-titulo`} {...reveal()}>{contact.title}</h2>
         <div className={styles.text}><Paragraphs text={contact.text} /></div>
+        <FinalReward />
         <ul className={styles.channels}>
           {contact.links.map(({ channel, label, href }, i) => {
             const Icon = icons[channel];
@@ -167,13 +173,10 @@ export function QuemPage() {
           })}
         </ul>
       </section>
+      </QuemGame>
     </article>
   );
 }
 
 /** Reflexo de luz que segue o mouse nas peças com profundidade (data-tilt). */
 const Sheen = () => <span className={styles.sheen} aria-hidden="true" />;
-
-function Entry({ item, ...rest }: { item: EditorialItem } & React.HTMLAttributes<HTMLLIElement>) {
-  return <li {...rest}><h3>{item.title}</h3><Paragraphs text={item.text} /></li>;
-}

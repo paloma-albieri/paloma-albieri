@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type React from 'react';
 import { Armchair, BookOpen, Compass, Dumbbell, Feather, House, IceCreamCone, Megaphone, Moon, Paintbrush, RotateCw, Tent, Trophy, Utensils } from 'lucide-react';
 import { quemEditorial, type SideCard, type SideIcon } from '@/lib/universe/quemEditorial';
+import { useQuemGame } from './QuemGame';
 import styles from './quem.module.css';
 
 const icons: Record<SideIcon, typeof Moon> = {
@@ -36,6 +37,8 @@ export function QuemSides() {
 
   const found = seen.filter(Boolean).length;
   const total = sides.pairs.length;
+  const { unlock } = useQuemGame();
+  useEffect(() => { if (found === total) unlock('lados'); }, [found, total, unlock]);
   const turn = (i: number) => {
     setFlipped((list) => list.map((value, k) => (k === i ? !value : value)));
     setSeen((list) => list.map((value, k) => value || k === i));

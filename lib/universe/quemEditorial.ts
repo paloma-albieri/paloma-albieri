@@ -7,6 +7,7 @@ import { hrefFor, UNIVERSE_PATH } from './establishments';
  * Parágrafos separados por linha em branco.
  */
 
+export type AchievementId = 'cafe' | 'historia' | 'joias' | 'habilidades' | 'lados' | 'gatos';
 export interface EditorialLink { label: string; href: string }
 export interface EditorialItem { title: string; text: string }
 export type SideIcon = 'dumbbell' | 'feather' | 'compass' | 'house' | 'tent' | 'armchair' | 'book' | 'brush' | 'icecream' | 'utensils' | 'megaphone' | 'moon';
@@ -14,6 +15,37 @@ export interface SideCard { title: string; text: string; icon: SideIcon }
 export interface SidePair { left: SideCard; right: SideCard }
 
 export const quemEditorial = {
+  /**
+   * Jogo da página: cada seção tem uma missão; cada missão cumprida desbloqueia uma conquista.
+   * Ordem = ordem na página. Tudo opcional: o texto continua acessível sem jogar.
+   */
+  game: {
+    label: 'Conquistas',
+    open: 'Ver conquistas',
+    close: 'Fechar conquistas',
+    unlocked: 'Conquista desbloqueada',
+    locked: 'Bloqueada',
+    achievements: [
+      { id: 'cafe', title: 'Cafeína em dia', clue: 'Encha a energia com o café do inventário.' },
+      { id: 'historia', title: 'Fora do roteiro', clue: 'Leia a minha trajetória até o fim.' },
+      { id: 'joias', title: 'Três joias', clue: 'Colete as joias das três frentes em O que eu faço.' },
+      { id: 'habilidades', title: 'Habilidades reveladas', clue: 'Abra as seis formas como eu trabalho.' },
+      { id: 'lados', title: 'Por inteiro', clue: 'Vire todas as cartas de contrastes.' },
+      { id: 'gatos', title: 'Aprovação felina', clue: 'Faça carinho nos três gatos.' }
+    ] as { id: AchievementId; title: string; clue: string }[],
+    final: { title: 'Página zerada', text: 'Agora a próxima fase começa com você. Me conta a sua história.' },
+    gem: (name: string) => `Coletar a joia ${name}`,
+    gemNames: { ruby: 'rubi', emerald: 'esmeralda', amethyst: 'ametista' },
+    skillHint: 'Toque em cada habilidade para revelar.',
+    pet: (name: string) => `Fazer carinho no ${name}`,
+    /** Reação de cada gato a cada carinho. O Oruin precisa de três: carinho é privilégio. */
+    reactions: {
+      Kukki: ['Kukki ronronou alto.'],
+      Oruin: ['Oruin te observou de longe.', 'Oruin está pensando no assunto.', 'Oruin aceitou o carinho. Você entrou na lista VIP.'],
+      Maron: ['Maron ronronou baixinho e voltou a cochilar.']
+    } as Record<string, string[]>
+  },
+
   seo: {
     title: 'Quem é Paloma Albieri | Estratégia, criatividade e tecnologia',
     description: 'Brasileira no Japão, estrategista digital, desenvolvedora e empreendedora. Conheça a história, os valores e a visão por trás do Universo Paloma.'

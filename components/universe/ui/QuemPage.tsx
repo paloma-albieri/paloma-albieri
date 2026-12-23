@@ -8,6 +8,7 @@ import { MotionPhoto } from './MotionPhoto';
 import { Photo } from './Photo';
 import { QuemEffects } from './QuemEffects';
 import { QuemHud } from './QuemHud';
+import { QuemSides } from './QuemSides';
 import { Paragraphs } from './RichText';
 import styles from './quem.module.css';
 
@@ -122,21 +123,7 @@ export function QuemPage() {
           </div>
           <Photo id="oculos" className={styles.picture} />
         </div>
-        <ul className={styles.pairs}>
-          {sides.pairs.map(({ left, right, photo }) => (
-            <li key={left.title} className={styles.pair}>
-              <div className={styles.sideA} {...reveal(0, 'left')}>
-                {photo && <Photo id={photo} className={styles.detail} />}
-                <h3>{left.title}</h3>
-                <p>{left.text}</p>
-              </div>
-              <div className={styles.sideB} {...reveal(1, 'flip')}>
-                <h3>{right.title}</h3>
-                <p>{right.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <QuemSides />
       </section>
 
       <section id={cats.id} className={styles.cats} aria-labelledby={`${cats.id}-titulo`}>

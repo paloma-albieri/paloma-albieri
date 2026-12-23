@@ -1,5 +1,4 @@
 import { hrefFor, UNIVERSE_PATH } from './establishments';
-import type { PhotoId } from './photos';
 
 /**
  * Página escrita "Quem é a Paloma?", abaixo da casa.
@@ -10,7 +9,9 @@ import type { PhotoId } from './photos';
 
 export interface EditorialLink { label: string; href: string }
 export interface EditorialItem { title: string; text: string }
-export interface SidePair { left: EditorialItem; right: EditorialItem; photo?: PhotoId }
+export type SideIcon = 'dumbbell' | 'feather' | 'compass' | 'house' | 'tent' | 'armchair' | 'book' | 'brush' | 'icecream' | 'utensils' | 'megaphone' | 'moon';
+export interface SideCard { title: string; text: string; icon: SideIcon }
+export interface SidePair { left: SideCard; right: SideCard }
 
 export const quemEditorial = {
   seo: {
@@ -95,20 +96,24 @@ export const quemEditorial = {
     id: 'alem-das-telas',
     kicker: 'A mulher por trás dos projetos',
     title: 'Sou feita de contrastes, não de contradições.',
-    text: 'Não sou feita apenas de estratégias, códigos, reuniões e projetos. Algumas das coisas que mais gosto de fazer nem sequer envolvem uma tela. E, sinceramente, acho muito mais interessante conhecer pessoas por inteiro.',
+    text: 'Algumas das coisas que mais gosto de fazer nem envolvem uma tela. Vire as cartas e conheça os dois lados.',
+    hint: 'Toque em uma carta para ver o outro lado.',
+    flip: (a: string, b: string) => `Virar a carta ${a} e ${b}`,
+    progress: 'Lados descobertos',
+    reward: { title: 'Conquista desbloqueada', text: 'Agora você me conhece por inteiro.' },
     pairs: [
-      { left: { title: 'Força.', text: 'O pole dance me desafiou a confiar mais em mim mesma, a explorar o movimento e a desenvolver a minha força.' },
-        right: { title: 'Delicadeza.', text: 'Também é onde minha mente desacelera, encontro a minha feminilidade e vivo o momento. Pelo menos ali, o que gira é meu corpo, não os meus projetos.' } },
-      { left: { title: 'Rua.', text: 'Adoro sair para comer, conhecer restaurantes e descobrir lugares novos.' },
-        right: { title: 'Casa.', text: 'Estar em casa com os meus gatos é uma das minhas maneiras favoritas de aproveitar a vida. Sair é bom. Voltar também.' } },
-      { left: { title: 'Estrada.', text: 'Amo viajar, natureza, paisagens bonitas e dormir ao ar livre.' },
-        right: { title: 'Descanso.', text: 'Tenho espírito aventureiro, só não tenho necessariamente as pernas de uma aventureira. Se houver uma vista bonita e um lugar confortável, pode contar comigo.' } },
-      { left: { title: 'Papel.', text: 'Gosto de ler, amo papelaria e atualmente estou na minha fase de desenhos e pinturas.' },
-        right: { title: 'Tinta.', text: 'Meus hobbies mudam com o humor, com a estação do ano e, aparentemente, com a quantidade de materiais novos que encontro na papelaria.' } },
-      { left: { title: 'Doce.', text: "Chocolate, mocha com chantilly, sorvete com M&M's e Nutella estão na minha lista de pequenas felicidades." },
-        right: { title: 'Salgado.', text: 'Batatas, em praticamente qualquer formato. Não me peça para escolher. A vida já exige decisões difíceis demais.' }, photo: 'cafe' },
-      { left: { title: 'Barulho.', text: 'Sou de conversa, de criação e de muitas ideias ao mesmo tempo.' },
-        right: { title: 'Silêncio.', text: 'Também amo dormir, descansar e simplesmente existir. Minha produtividade tem modo avião, e o Maron concorda plenamente.' } }
+      { left: { title: 'Força.', text: 'O pole dance me ensinou a confiar mais em mim.', icon: 'dumbbell' },
+        right: { title: 'Delicadeza.', text: 'Também é onde desacelero e vivo o momento.', icon: 'feather' } },
+      { left: { title: 'Rua.', text: 'Restaurantes novos e lugares para descobrir.', icon: 'compass' },
+        right: { title: 'Casa.', text: 'Eu e meus gatos. Sair é bom. Voltar também.', icon: 'house' } },
+      { left: { title: 'Estrada.', text: 'Viagens, natureza e dormir ao ar livre.', icon: 'tent' },
+        right: { title: 'Descanso.', text: 'Espírito aventureiro. Pernas, nem tanto.', icon: 'armchair' } },
+      { left: { title: 'Papel.', text: 'Livros, papelaria e minha fase de desenho.', icon: 'book' },
+        right: { title: 'Tinta.', text: 'Hobbies que mudam com o humor e a estação.', icon: 'brush' } },
+      { left: { title: 'Doce.', text: "Mocha com chantilly e sorvete com M&M's.", icon: 'icecream' },
+        right: { title: 'Salgado.', text: 'Batatas, em qualquer formato. Não me peça para escolher.', icon: 'utensils' } },
+      { left: { title: 'Barulho.', text: 'Conversa, criação e muitas ideias ao mesmo tempo.', icon: 'megaphone' },
+        right: { title: 'Silêncio.', text: 'Modo avião ativado. O Maron aprova.', icon: 'moon' } }
     ] as SidePair[]
   },
 

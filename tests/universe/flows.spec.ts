@@ -203,6 +203,21 @@ test('página da Paloma: o café do inventário enche a energia, um gomo por vez
   await expect(meter).toHaveAttribute('aria-valuenow', '10');
 });
 
+test('página da Paloma: as cartas de dois lados viram e, todas descobertas, liberam a conquista', async ({ page }) => {
+  await open(page, `${CITY}/quem-e-a-paloma`);
+  const cards = page.getByRole('button', { name: /^Virar a carta/ });
+  await expect(cards).toHaveCount(6);
+  await cards.first().click();
+  await expect(cards.first()).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('1/6')).toBeVisible();
+  for (let i = 1; i < 6; i++) await cards.nth(i).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Conquista desbloqueada' })).toBeVisible();
+  // Virar de volta não apaga o que já foi descoberto.
+  await cards.first().click();
+  await expect(cards.first()).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByText('6/6')).toBeVisible();
+});
+
 test('página da Paloma: com movimento reduzido, só as fotos', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const clips: string[] = [];

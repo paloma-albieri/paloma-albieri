@@ -9,7 +9,7 @@ export function TrackPage({ lang, trackKey }: { lang: Locale; trackKey: TrackKey
   const isPresence = trackKey === 'presenca';
 
   return (
-    <main className="pt-20">
+    <main id="conteudo-principal" tabIndex={-1} className="pt-32 xl:pt-20">
       <section
         className={isPresence ? 'bg-paper-rose text-ink-dark' : 'bg-paper-2 text-ink'}
         style={isPresence ? undefined : { background: 'var(--plum)' }}
@@ -46,6 +46,11 @@ export function TrackPage({ lang, trackKey }: { lang: Locale; trackKey: TrackKey
                 <ScrollReveal key={service} delay="short">
                   <div className="border border-line bg-paper-2 p-5">
                     <p className="font-display text-3xl font-semibold leading-none">{service}</p>
+                    {(service === 'Sites & Experiencias Web' || service === 'Webサイト・Web体験') && (
+                      <a href={`/${lang}/servicos/sites-experiencias-web`} className="mt-4 inline-block text-sm underline underline-offset-4">
+                        {lang === 'pt' ? 'Conhecer o serviço' : 'サービスの詳細を見る'}
+                      </a>
+                    )}
                   </div>
                 </ScrollReveal>
               ))}

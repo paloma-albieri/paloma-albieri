@@ -19,7 +19,7 @@ export default function PortfolioPage({ params }: { params: { lang: Locale } }) 
 
   return (
     <PortfolioMotionProvider>
-      <main className="bg-paper pt-32 text-ink lg:pt-28 xl:pt-20">
+      <main id="conteudo-principal" tabIndex={-1} className="bg-paper pt-32 text-ink lg:pt-28 xl:pt-20">
         <PortfolioHero />
         <EpisodesExplorer episodes={episodes} />
         <section className="border-t border-line bg-paper-2">

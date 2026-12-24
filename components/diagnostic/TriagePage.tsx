@@ -11,7 +11,7 @@ export function TriagePage({ lang, track = 'home' }: { lang: Locale; track?: Con
   const steps = t.raw('steps') as { title: string; text: string }[];
 
   return (
-    <main className="bg-paper-light pt-32 text-ink-dark lg:pt-28 xl:pt-20">
+    <main id="conteudo-principal" tabIndex={-1} className="bg-paper-light pt-32 text-ink-dark lg:pt-28 xl:pt-20">
       <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
         <ScrollReveal>
           <p className="label-mono mb-5 text-accent">{t('badge')}</p>

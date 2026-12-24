@@ -11,7 +11,8 @@ export function Footer({ lang }: { lang: Locale }) {
   const t = useTranslations('footer');
   const links = [
     ...footerLinks,
-    ['portfolio', t('portfolio'), `/${lang}/portfolio`, false]
+    ['portfolio', t('portfolio'), `/${lang}/portfolio`, false],
+    ['privacy', t('privacy'), `/${lang}/privacidade`, false]
   ] as const;
 
   return (

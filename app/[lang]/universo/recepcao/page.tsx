@@ -19,8 +19,7 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ReceptionPage({ params, searchParams }: Props) {
   const lang = locale(params.lang);
   const copy = receptionCopy[lang];
-  // Social Media fica de fora até a oferta ser decidida (docs/universo-3d/DIVERGENCIAS.md).
-  const others = lang === 'pt' ? establishments.filter((item) => item.key !== 'sites' && item.key !== 'social' && item.status === 'open') : [];
+  const others = lang === 'pt' ? establishments.filter((item) => item.key !== 'sites' && item.status === 'open') : [];
   return (
     <>
       <header className={styles.hero}>

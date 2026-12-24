@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Sparkles } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending, Color, MathUtils, type Group, type Mesh, type MeshBasicMaterial, type PointLight } from 'three';
-import type { Vec3 } from '@/lib/universe/types';
+import type { SceneId, Vec3 } from '@/lib/universe/types';
 import { CanvasPlane, type Draw2D } from '../assets/CanvasPlane';
 import { Blockout } from '../assets/Model';
 import type { PartBuilder } from '../assets/PartBuilder';
@@ -15,8 +15,8 @@ import { useUniverse } from '../state/store';
 
 const step = (delta: number) => Math.min(delta, 0.1);
 
-/** Os móveis chegam um a um, de cima, quando a casa abre. */
-export function PopIn({ at, children }: { at: Vec3; children: ReactNode }) {
+/** Os móveis chegam um a um, de cima, quando a sala abre. */
+export function PopIn({ at, scene = 'quem', children }: { at: Vec3; scene?: SceneId; children: ReactNode }) {
   const group = useRef<Group>(null);
   const clock = useRef(0);
   const done = useRef(false);
@@ -26,7 +26,7 @@ export function PopIn({ at, children }: { at: Vec3; children: ReactNode }) {
     const node = group.current;
     if (!node || done.current) return;
     const { readyScene, reducedMotion } = useUniverse.getState();
-    if (readyScene !== 'quem' && !reducedMotion) return;
+    if (readyScene !== scene && !reducedMotion) return;
     clock.current += step(delta);
     const t = reducedMotion ? 1 : MathUtils.clamp((clock.current - delay) / 0.55, 0, 1);
     // Leve passada do tamanho final, como quem pousa a peça na maquete.

@@ -67,6 +67,7 @@ export const assetManifest: readonly AssetEntry[] = [
   { ...own, id: 'prop.content-calendar', label: 'Calendário de conteúdo', dimensions: [2.9, 2.1, 0.15], triangleBudget: 2500, nodes: ['INTERACT_main'] },
   { ...own, id: 'prop.clapperboard', label: 'Claquete e câmera', dimensions: [2.3, 1.75, 1.4], triangleBudget: 4000, nodes: ['INTERACT_main'] },
   { ...own, id: 'prop.results-screen', label: 'Painel de resultados', dimensions: [2.7, 3.45, 0.8], triangleBudget: 2500, nodes: ['INTERACT_main'] },
+  { ...own, id: 'prop.speaker', label: 'Caixa de som', dimensions: [0.8, 1.4, 0.6], triangleBudget: 2000, nodes: ['INTERACT_main'] },
   { ...own, id: 'prop.ring-light', label: 'Ring light', dimensions: [1.1, 2.6, 0.6], triangleBudget: 2000, nodes: ['INTERACT_main'] },
   { ...own, id: 'prop.talk-table', label: 'Mesa de conversa com poltronas', dimensions: [2.3, 1, 2.3], triangleBudget: 5000, nodes: ['INTERACT_main'] },
   { ...own, id: 'building.pokercat', label: 'Estúdio do PokerCat', dimensions: [6.4, 5.7, 5.8], triangleBudget: 12000, nodes: ['INTERACT_main'] },

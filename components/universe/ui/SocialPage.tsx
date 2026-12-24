@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { UNIVERSE_PATH } from '@/lib/universe/establishments';
 import { socialPage as copy } from '@/lib/universe/socialCopy';
 import { ContactButton } from './ContactButton';
+import { reveal, Sheen, WordBand, Words } from './Editorial';
 import { QuemEffects } from './QuemEffects';
 import { FinalReward, QuemGame, ReachAchievement } from './QuemGame';
 import { SocialContact } from './SocialContact';
@@ -10,12 +11,11 @@ import { FocusCompass, ServiceCards } from './SocialPlay';
 import base from './quem.module.css';
 import styles from './social.module.css';
 
-const reveal = (i = 0) => ({ 'data-reveal': 'up', style: { '--i': i } as CSSProperties });
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Página escrita de Social Media: base editorial de "Quem é a Paloma?" em rubi. Texto em lib/universe/socialCopy.ts. */
 export function SocialPage() {
-  const { hero, focus, process, services, contact, game } = copy;
+  const { band, hero, focus, process, services, contact, game } = copy;
   return (
     <article data-place="social" className={`${base.page} ${styles.page}`}>
       <QuemEffects />
@@ -23,25 +23,30 @@ export function SocialPage() {
         <header className={styles.hero}>
           <div>
             <p className={base.kicker}>{hero.kicker}</p>
-            <h1>{hero.title}</h1>
+            <h1><Words text={hero.title} /></h1>
             <p className={styles.lead}>{hero.text}</p>
             <ContactButton topic="social" className={base.primary}>{hero.button}</ContactButton>
             <Link href={UNIVERSE_PATH} className={base.back}>Voltar ao mapa</Link>
           </div>
-          <ol className={styles.board} aria-label="Partes do trabalho" data-tilt>
-            {hero.board.map((part, i) => <li key={part} data-on={part === hero.highlight || undefined} style={{ '--i': i } as CSSProperties}>{part}</li>)}
-          </ol>
+          <div className={styles.boardFrame} data-tilt>
+            <ol className={styles.board} aria-label="Partes do trabalho">
+              {hero.board.map((part, i) => <li key={part} data-on={part === hero.highlight || undefined} style={{ '--i': i } as CSSProperties}>{part}</li>)}
+            </ol>
+            <Sheen />
+          </div>
         </header>
+
+        <WordBand words={band} />
 
         <section id="o-que-mudar" className={styles.focus} aria-labelledby="o-que-mudar-titulo">
           <ReachAchievement id="pergunta" />
-          <h2 id="o-que-mudar-titulo" {...reveal()}>{focus.title}</h2>
+          <h2 id="o-que-mudar-titulo" {...reveal(0, 'left')}>{focus.title}</h2>
           <p className={styles.lead}>{focus.text}</p>
           <FocusCompass />
         </section>
 
         <section id="como-eu-trabalho" className={styles.process} aria-labelledby="como-eu-trabalho-titulo">
-          <h2 id="como-eu-trabalho-titulo" {...reveal()}>{process.title}</h2>
+          <h2 id="como-eu-trabalho-titulo" {...reveal(0, 'left')}>{process.title}</h2>
           <p className={styles.lead}>{process.text}</p>
           <ol className={styles.days} data-timeline>
             {process.steps.map((step, i) => (

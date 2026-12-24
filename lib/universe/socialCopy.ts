@@ -6,6 +6,21 @@
 export const socialRoom = {
   hint: 'Cada objeto responde a uma dúvida de quem quer contratar.',
   found: 'Descobertas no estúdio',
+  /** Frase pintada na parede, uma linha por item. */
+  wall: ['Postar e sair correndo', 'não é estratégia.', 'É cardio.'],
+  zones: {
+    objetivo: { name: 'Objetivo', text: 'Antes do post, a pergunta. Antes da pergunta, um café.' },
+    planejamento: { name: 'Planejamento', text: 'Aqui toda ideia ganha um motivo e uma data. As outras ganham um abraço.' },
+    resultados: { name: 'Resultados', text: 'Onde os números contam a verdade e ninguém briga com eles.' },
+    gravacao: { name: 'Gravação', text: 'Um roteiro, uma luz boa e a coragem de apertar o botão.' },
+    conversa: { name: 'Conversa', text: 'O melhor lugar para contar o que está travando.' }
+  },
+  callCat: 'Convocar o diretor',
+  catCall: 'Maron! Reunião de pauta. Tem petisco!',
+  speaker: {
+    name: 'Caixa de som', hint: 'Escolher a trilha da gravação',
+    lines: ['Som na caixa. Se sair dancinha, foi pesquisa de campo.', 'Essa é para editar no ritmo. Corte seco, café quente.', 'Silêncio no estúdio! Menos para a música.']
+  },
   welcome: 'Pode entrar! Antes de falar de post, me conta: o que precisa mudar no seu negócio?',
   opinion: 'Nem todo negócio precisa postar todos os dias.',
   objects: {
@@ -54,6 +69,8 @@ export const socialRoom = {
 };
 
 export const socialPage = {
+  /** Faixa que desliza com a rolagem (enfeite: não é lida em voz alta). */
+  band: ['Pergunta antes do post', 'Direção antes da pressa', 'Conversa antes da curtida'],
   hero: {
     kicker: 'Social Media',
     title: 'Publicar é apenas uma parte do trabalho.',
@@ -80,7 +97,7 @@ export const socialPage = {
     text: 'Na assessoria e na gestão, recomendo um ciclo inicial de 90 dias. É tempo para conhecer o negócio, colocar o plano em prática e comparar resultados.',
     steps: [
       { when: 'Dias 1 a 15', title: 'entender', text: 'estudo o seu negócio, o seu público, os concorrentes e o que os dados atuais mostram.' },
-      { when: 'Dias 15 a 30', title: 'planejar', text: 'definimos o objetivo e montamos a estratégia e o primeiro calendário para você aprovar.' },
+      { when: 'Dias 16 a 30', title: 'planejar', text: 'definimos o objetivo e montamos a estratégia e o primeiro calendário para você aprovar.' },
       { when: 'Segundo mês', title: 'testar', text: 'os conteúdos vão ao ar e eu acompanho os indicadores toda semana.' },
       { when: 'Terceiro mês', title: 'ajustar', text: 'comparamos os períodos e decidimos o que manter, mudar ou parar de fazer.' }
     ],
@@ -113,8 +130,6 @@ export const socialPage = {
     button: 'Escolher um horário',
     buttonHint: 'Você marca direto na minha agenda, sem custo e sem compromisso.',
     writeTitle: 'Prefere escrever?',
-    /** Endereço do LINE (https://line.me/...). Vazio: o link não aparece. */
-    line: '',
     form: {
       title: 'Quer que eu te chame?',
       text: 'Três respostas rápidas e eu continuo a conversa.',
@@ -124,7 +139,6 @@ export const socialPage = {
       reply: 'Por onde eu te respondo?',
       channels: [
         { id: 'whatsapp', label: 'WhatsApp', field: 'Seu WhatsApp, com o código do país', type: 'tel', complete: 'tel', submit: 'Me chama no WhatsApp', success: 'Eu te chamo no WhatsApp em até 2 dias úteis. Se quiser adiantar, já escolha um horário.' },
-        { id: 'line', label: 'LINE', field: 'Seu ID do LINE', type: 'text', complete: 'off', submit: 'Me chama no LINE', success: 'Eu te chamo no LINE em até 2 dias úteis. Se quiser adiantar, já escolha um horário.' },
         { id: 'email', label: 'E-mail', field: 'Seu e-mail', type: 'email', complete: 'email', submit: 'Me responde por e-mail', success: 'Eu te respondo por e-mail em até 2 dias úteis. Se quiser adiantar, já escolha um horário.' }
       ],
       consent: 'Autorizo o uso destas informações para a Paloma me responder.',

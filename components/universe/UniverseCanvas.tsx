@@ -8,6 +8,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { SceneId } from '@/lib/universe/types';
 import { CameraRig } from './camera/CameraRig';
 import { roomLoaders } from './rooms/loaders';
+import { gameScene } from '@/lib/universe/gameScenes';
 import { useUniverse, type Quality } from './state/store';
 
 const scenes = { city: lazy(roomLoaders.city), quem: lazy(roomLoaders.quem), social: lazy(roomLoaders.social), sites: lazy(roomLoaders.sites), inzaggi: lazy(roomLoaders.inzaggi), pokercat: lazy(roomLoaders.pokercat), ugc: lazy(roomLoaders.ugc), kukki: lazy(roomLoaders.kukki) };
@@ -76,9 +77,9 @@ function Lights({ scene, mapSize }: { scene: SceneId; mapSize: number }) {
     night: { sky: new Color('#6F7FB8'), ground: new Color('#3B2C3F'), sun: new Color('#8FA3E0') }
   }), [mood]);
 
-  // Na casa da Paloma, o interruptor de noite escurece tudo aos poucos.
+  // Nas salas com jogo, o interruptor de noite escurece tudo aos poucos.
   useFrame((_, delta) => {
-    if (scene !== 'quem' || !sky.current || !sun.current) return;
+    if (!gameScene(scene) || !sky.current || !sun.current) return;
     const { home: { night }, reducedMotion } = useUniverse.getState();
     const goal = night ? 1 : 0;
     if (dark.current === goal) return;

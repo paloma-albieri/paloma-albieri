@@ -373,6 +373,41 @@ test('página de Social Media: escolher o que mudar, abrir os serviços e comple
   await expect(article.locator('#contato').getByRole('link', { name: 'Escolher um horário' })).toHaveAttribute('href', /calendar\.google\.com/);
 });
 
+test('estúdio de Social Media: cantos, interruptores e o Maron que atende ao chamado', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, `${CITY}/social-media?debug=1`);
+  await waitScene(page, 'social');
+  const corners = page.getByRole('navigation', { name: 'Cantos do estúdio' });
+  for (const [name, text] of [['Gravação', 'Um roteiro, uma luz boa e a coragem de apertar o botão.'], ['Conversa', 'O melhor lugar para contar o que está travando.']]) {
+    await corners.getByRole('button', { name }).click();
+    await expect(page.getByText(text)).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Redefinir câmera' }).click();
+  await expect(corners.getByRole('button', { name: 'Estúdio todo' })).toHaveAttribute('aria-pressed', 'true');
+  for (const name of ['Modo noturno', 'Colocar uma trilha sonora']) {
+    const toggle = page.getByRole('switch', { name });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  }
+  await expect(page.locator('[data-scene="social"]')).toHaveAttribute('data-night', 'true');
+  await expect(page.getByText('Som na caixa. Se sair dancinha, foi pesquisa de campo.').first()).toBeVisible();
+  await page.getByRole('switch', { name: 'Colocar uma trilha sonora' }).click();
+  const maron = await position(page, 'corrida-#7E6B57');
+  await page.getByRole('button', { name: 'Convocar o diretor' }).click();
+  await expect(page.getByText('Maron! Reunião de pauta. Tem petisco!').first()).toBeVisible();
+  await expect.poll(async () => {
+    const now = await position(page, 'corrida-#7E6B57');
+    return Math.hypot(now![0] - maron![0], now![2] - maron![2]);
+  }).toBeGreaterThan(0.8);
+  expect(errors).toEqual([]);
+});
+
+test('recepção: Social Media aparece entre os endereços', async ({ page }) => {
+  await page.goto(`${CITY}/recepcao`);
+  await expect(page.locator('main, body').first().getByRole('link', { name: /Social Media/ }).last()).toHaveAttribute('href', '/pt/universo/social-media');
+});
+
 test('contato de Social Media: sem JavaScript, os canais funcionam e nenhum dado vai para o endereço', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -397,18 +432,18 @@ test('contato de Social Media: a bússola preenche o pedido, que segue pelo cana
   await expect(contact.getByRole('radio', { name: 'Me seguem, mas não chamam.' })).toBeChecked();
   expect(decodeURIComponent(await contact.getByRole('link', { name: 'WhatsApp', exact: true }).getAttribute('href') ?? '')).toContain('Me seguem, mas não chamam.');
   await contact.getByLabel('Seu nome').fill('Teste');
-  await contact.getByRole('radio', { name: 'LINE' }).check();
-  await contact.getByLabel('Seu ID do LINE').fill('teste-line');
-  await contact.getByRole('button', { name: 'Me chama no LINE' }).click();
+  await contact.getByRole('radio', { name: 'E-mail' }).check();
+  await contact.getByLabel('Seu e-mail').fill('teste@example.com');
+  await contact.getByRole('button', { name: 'Me responde por e-mail' }).click();
   expect(sent).toHaveLength(0);
   await contact.getByRole('checkbox').check();
-  await contact.getByRole('button', { name: 'Me chama no LINE' }).click();
+  await contact.getByRole('button', { name: 'Me responde por e-mail' }).click();
   await expect(contact.getByRole('link', { name: 'Enviar pelo WhatsApp' })).toBeVisible();
   status = 200;
-  await contact.getByRole('button', { name: 'Me chama no LINE' }).click();
-  await expect(contact.getByRole('status')).toContainText('Eu te chamo no LINE');
+  await contact.getByRole('button', { name: 'Me responde por e-mail' }).click();
+  await expect(contact.getByRole('status')).toContainText('Eu te respondo por e-mail');
   const body = Object.fromEntries(sent[1]);
-  expect(body).toMatchObject({ 'form-name': 'contact', name: 'Teste', track: 'social', preferred_contact: 'LINE', other_contact: 'LINE: teste-line', information_consent: 'yes' });
+  expect(body).toMatchObject({ 'form-name': 'contact', name: 'Teste', track: 'social', preferred_contact: 'E-mail', email: 'teste@example.com', information_consent: 'yes' });
   expect(body.message).toContain('Me seguem, mas não chamam.');
   const registered = readFileSync('public/__forms.html', 'utf8');
   for (const field of Object.keys(body)) expect(registered).toContain(`name="${field}"`);

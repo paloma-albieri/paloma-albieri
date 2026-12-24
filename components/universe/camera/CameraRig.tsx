@@ -5,7 +5,7 @@ import { CameraControls } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import CameraControlsImpl from 'camera-controls';
 import { Box3, MathUtils, Vector3 } from 'three';
-import { homeZone } from '@/lib/universe/homeZones';
+import { findZone, gameScene } from '@/lib/universe/gameScenes';
 import { objectDef } from '@/lib/universe/objects';
 import type { SceneId, Vec3 } from '@/lib/universe/types';
 import { useUniverse } from '../state/store';
@@ -47,7 +47,7 @@ export function CameraRig({ scene }: { scene: SceneId }) {
   const entering = useUniverse((s) => s.entering);
   const reduced = useUniverse((s) => s.reducedMotion);
   const ready = useUniverse((s) => s.readyScene === scene);
-  const zone = useUniverse((s) => (scene === 'quem' ? s.zone : null));
+  const zone = useUniverse((s) => (gameScene(scene) ? s.zone : null));
   const view = views[scene];
   const fitZoom = Math.min(width / view.fit[0], height / view.fit[1]);
   const framed = useRef<string | null>(null);
@@ -55,7 +55,7 @@ export function CameraRig({ scene }: { scene: SceneId }) {
   /** Leva a câmera ao cantinho em foco ou à casa toda. */
   const frameZone = (animate: boolean) => {
     const api = controls.current;
-    const spot = homeZone(useUniverse.getState().zone);
+    const spot = findZone(scene, useUniverse.getState().zone);
     if (!api || !spot) return false;
     // Em tela em pé, aceita cortar as laterais para o cantinho aparecer maior.
     const wide = width < height ? spot.fit[0] * 0.62 : spot.fit[0];
@@ -72,17 +72,17 @@ export function CameraRig({ scene }: { scene: SceneId }) {
     api.minZoom = fitZoom * view.zoom[0];
     api.maxZoom = fitZoom * view.zoom[1];
     api.setBoundary(new Box3(new Vector3(...view.bounds.min), new Vector3(...view.bounds.max)));
-    if (scene === 'quem' && frameZone(false)) return;
+    if (frameZone(false)) return;
     void api.setLookAt(...eye(view.target), ...view.target, false);
     void api.zoomTo(fitZoom, false);
     // frameZone lê a tela atual; depende das mesmas medidas.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fitZoom, view]);
 
-  // A casa abre como uma maquete: a câmera desce girando até o enquadramento.
+  // As salas com jogo abrem como uma maquete: a câmera desce girando até o enquadramento.
   useEffect(() => {
     const api = controls.current;
-    if (!api || !ready || scene !== 'quem' || reduced) return;
+    if (!api || !ready || !gameScene(scene) || reduced) return;
     void api.setLookAt(...eye(view.target, rad(18), rad(47)), ...view.target, false);
     void api.zoomTo(fitZoom * 0.82, false);
     api.smoothTime = 0.9;

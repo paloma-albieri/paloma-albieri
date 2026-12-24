@@ -11,6 +11,24 @@ Os trechos marcados com **[Notion]** vêm da sua área de Social Media no Notion
 - **Placa da porta:** Salinha Social Media **[site]**
 - **Fala da Paloma ao entrar:** Pode entrar! Antes de falar de post, me conta: o que precisa mudar no seu negócio?
 - **Dica no topo:** Cada objeto responde a uma dúvida de quem quer contratar.
+- **Frase na parede:** Postar e sair correndo não é estratégia. É cardio.
+
+## Cantos do estúdio
+
+A câmera passeia até cada um.
+
+- **Objetivo:** Antes do post, a pergunta. Antes da pergunta, um café.
+- **Planejamento:** Aqui toda ideia ganha um motivo e uma data. As outras ganham um abraço.
+- **Resultados:** Onde os números contam a verdade e ninguém briga com eles.
+- **Gravação:** Um roteiro, uma luz boa e a coragem de apertar o botão.
+- **Conversa:** O melhor lugar para contar o que está travando.
+
+## Interruptores
+
+Os três primeiros são iguais aos da casa: Modo noturno, Acender as luzes e Colocar uma trilha sonora.
+
+- **Botão do gato:** Convocar o diretor
+- **Fala da Paloma ao chamar:** Maron! Reunião de pauta. Tem petisco!
 
 ## Objetos
 
@@ -84,6 +102,15 @@ Só balão.
 - **Etiqueta ao passar o mouse:** Acender a ring light **[site]**
 - **Balão de fala:** Luz, câmera, estratégia! **[site, sem as reticências]**
 
+### Caixa de som
+
+Só balão. Cada clique troca a fala e a música.
+
+- **Etiqueta ao passar o mouse:** Escolher a trilha da gravação
+- **Balão 1:** Som na caixa. Se sair dancinha, foi pesquisa de campo.
+- **Balão 2:** Essa é para editar no ritmo. Corte seco, café quente.
+- **Balão 3:** Silêncio no estúdio! Menos para a música.
+
 ### Paloma
 
 Só balão.
@@ -108,6 +135,12 @@ Só balão. O gato usa a pelagem do Maron, então proponho que seja ele mesmo.
 - **Texto:** Antes de criar conteúdo, quero entender o que sua empresa precisa conquistar. **[Notion]** Depois a gente decide o que dizer, para quem e em qual formato.
 - **Botão:** Falar comigo **[Notion]**
 
+Faixa de palavras que desliza com a rolagem:
+
+- **Frase 1:** Pergunta antes do post
+- **Frase 2:** Direção antes da pressa
+- **Frase 3:** Conversa antes da curtida
+
 ## O que precisa mudar no seu negócio?
 
 - **Texto:** Escolha a frase que mais parece com o seu momento.
@@ -126,7 +159,7 @@ Na versão de jogo, cada escolha vira uma carta que mostra por onde eu começari
 - **Texto:** Na assessoria e na gestão, recomendo um ciclo inicial de 90 dias. É tempo para conhecer o negócio, colocar o plano em prática e comparar resultados.
 
 1. **Dias 1 a 15, entender:** estudo o seu negócio, o seu público, os concorrentes e o que os dados atuais mostram.
-2. **Dias 15 a 30, planejar:** definimos o objetivo e montamos a estratégia e o primeiro calendário para você aprovar.
+2. **Dias 16 a 30, planejar:** definimos o objetivo e montamos a estratégia e o primeiro calendário para você aprovar.
 3. **Segundo mês, testar:** os conteúdos vão ao ar e eu acompanho os indicadores toda semana.
 4. **Terceiro mês, ajustar:** comparamos os períodos e decidimos o que manter, mudar ou parar de fazer.
 
@@ -169,7 +202,7 @@ Na versão de jogo, cada escolha vira uma carta que mostra por onde eu começari
 - **Texto no pop-up "Pedir orçamento":** Em uma conversa gratuita de até 15 minutos, a gente entende o que está travando e qual apoio faz sentido para o seu negócio.
 - **Conversa direta:** Prefere escrever?
 
-Canais: WhatsApp e e-mail (com a mensagem já escrita) e Instagram. O LINE entra quando houver o endereço.
+Canais: WhatsApp e e-mail (com a mensagem já escrita) e Instagram.
 
 ### Mini formulário
 
@@ -180,7 +213,6 @@ Canais: WhatsApp e e-mail (com a mensagem já escrita) e Instagram. O LINE entra
 - **Pergunta 2:** Seu nome
 - **Pergunta 3:** Por onde eu te respondo?
 - **Botão, WhatsApp:** Me chama no WhatsApp
-- **Botão, LINE:** Me chama no LINE
 - **Botão, e-mail:** Me responde por e-mail
 - **Autorização:** Autorizo o uso destas informações para a Paloma me responder.
 - **Prazo:** Eu respondo em até 2 dias úteis.

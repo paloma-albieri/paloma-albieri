@@ -1,6 +1,7 @@
+import { socialRoom } from './socialCopy';
 import type { Vec3 } from './types';
 
-/** Cantinhos da casa da Paloma. A câmera passeia até cada um, como numa maquete. */
+/** Cantinhos das salas com jogo. A câmera passeia até cada um, como numa maquete. */
 export interface HomeZone {
   id: string;
   name: string;
@@ -22,4 +23,11 @@ export const homeZones: HomeZone[] = [
   { id: 'quarto', name: 'Quarto', text: 'Meu pequeno refúgio do mundo. O Maron provavelmente chegou primeiro.', target: [-4.9, 3, 3.7], fit: [11.8, 8.7], azimuth: 56, polar: 62 }
 ];
 
-export const homeZone = (id: string | null) => homeZones.find((zone) => zone.id === id) ?? null;
+const { zones } = socialRoom;
+export const socialZones: HomeZone[] = [
+  { id: 'objetivo', ...zones.objetivo, target: [-4.2, 1, 0.8], fit: [13, 10], azimuth: 60, polar: 58 },
+  { id: 'planejamento', ...zones.planejamento, target: [-2.3, 1.9, -4.2], fit: [11.6, 9.4], azimuth: 30, polar: 60 },
+  { id: 'resultados', ...zones.resultados, target: [3.5, 1.7, -4], fit: [10.6, 8.8], azimuth: 32, polar: 60 },
+  { id: 'gravacao', ...zones.gravacao, target: [4.2, 1.1, -0.2], fit: [10.6, 8.6], azimuth: 36, polar: 60 },
+  { id: 'conversa', ...zones.conversa, target: [-0.3, 0.7, 1.9], fit: [10.6, 8.4], azimuth: 45, polar: 58 }
+];

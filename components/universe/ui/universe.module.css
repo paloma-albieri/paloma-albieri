@@ -154,7 +154,7 @@
 .hairs button[aria-pressed="true"] { border-color: #8e1b32; background: #fff; }
 .hairs span { width: 44px; height: 34px; flex: none; border-radius: 9px; }
 
-/* ---------- casa da Paloma: cômodos, interruptores e noite ---------- */
+/* ---------- salas com jogo: cantos, interruptores e noite ---------- */
 .viewport::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#1f1438, #3c2446 65%, #37060e); opacity: 0; transition: opacity 900ms ease; }
 .stage[data-night="true"] .viewport::before { opacity: 1; }
 .zoneTitle { display: grid; gap: 2px; max-width: 340px; padding: 10px 16px 12px; border-radius: 16px; background: rgba(250, 246, 236, 0.92); color: var(--brown); font-size: 14px; box-shadow: 0 4px 14px rgba(74, 52, 40, 0.18); animation: rise 420ms ease both; }
@@ -172,8 +172,8 @@
 .rooms button { min-height: 40px; flex: none; padding: 0 14px; border: 0; border-radius: 20px; background: none; color: var(--brown); font-size: 14px; font-weight: 600; transition: background 200ms, color 200ms; }
 .rooms button:hover { background: var(--cream); }
 .rooms button[aria-pressed="true"] { background: #5b0618; color: var(--cream); }
-.stage[data-scene="quem"] .objects { bottom: 80px; }
-@media (min-width: 900px) { .stage[data-scene="quem"] .objects { bottom: 16px; } }
+.stage[data-tone] .objects { bottom: 80px; }
+@media (min-width: 900px) { .stage[data-tone] .objects { bottom: 16px; } }
 @media (max-width: 899px) {
   .switches { top: 164px; padding: 4px; }
   .switches i { display: none; }

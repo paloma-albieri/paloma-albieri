@@ -141,6 +141,7 @@ Imagens enviadas pela Paloma, recortadas e reduzidas em `public/assets/universo/
 95. `prop.kukki-counter`
 96. `prop.story-album`
 97. `prop.suitcase`
+98. `prop.speaker`
 
 **Fase 4, ainda fora do manifesto:** prédio e sala dos outros seis endereços, e os seis produtos da INZAGGI (precisam de fotos ou medidas reais).
 

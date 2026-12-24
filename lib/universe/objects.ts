@@ -420,6 +420,11 @@ const socialObjects: InteractiveObjectDef[] = [
     action: { egg: { text: socialRoom.ringLight.line, fx: 'glow' } }
   },
   {
+    id: 'caixa-som', name: socialRoom.speaker.name, hint: socialRoom.speaker.hint, type: 'device', model: 'prop.speaker',
+    position: [-5.7, 0, -2.5], rotation: [0, Math.PI / 2 - 0.35, 0], hitArea: { size: [0.9, 1.5, 0.8], offset: [0, 0.75, 0] }, markerY: 1.75, animation: 'none',
+    action: { music: true, egg: { text: socialRoom.speaker.lines[0], fx: 'glow', more: socialRoom.speaker.lines.slice(1) } }
+  },
+  {
     id: 'mesa-social', name: 'Mesa de conversa', hint: socialRoom.table.hint, type: 'furniture', model: 'prop.talk-table',
     position: [-0.5, 0, 1.5], hitArea: { size: [1.5, 1, 1.5], offset: [0, 0.5, 0] }, markerY: 1.6, animation: 'none',
     action: { egg: { text: socialRoom.table.line, fx: 'glow' }, panel: { kicker: socialRoom.table.kicker, title: socialRoom.table.title, eyebrow: true, items: socialRoom.table.items, contact: 'social' } }

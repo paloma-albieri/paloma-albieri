@@ -3,13 +3,12 @@ import type { ServiceId } from '@/lib/content/services';
 import type { HairId } from '@/lib/universe/hair';
 import type { ContactTopic, EggFx, EstablishmentKey, InteractiveObjectDef, PanelContent, SceneId } from '@/lib/universe/types';
 import { gameScene } from '@/lib/universe/gameScenes';
-import { homeCopy } from '@/lib/universe/homeCopy';
 
 export type Quality = 'low' | 'medium' | 'high';
 /** `next`: pop-up que o balão oferece em "Saiba mais" (salas com jogo). */
 type EggEvent = { objectId: string; text: string; fx: EggFx; nonce: number; next?: PanelContent };
 type CameraCommand = 'reset' | 'in' | 'out';
-/** Interruptores da casa da Paloma. */
+/** Interruptores das salas com jogo (casa da Paloma e estúdio de Social Media). */
 export interface Home { night: boolean; lights: boolean; music: boolean }
 
 export type Panel = PanelContent | { service: ServiceId; quote?: string } | { product: string } | 'directory' | 'concierge' | 'hair';
@@ -86,7 +85,10 @@ export const useUniverse = create<UniverseState>((set, get) => ({
   setZone: (zone) => set({ zone }),
   toggleHome: (key) => set({ home: { ...get().home, [key]: !get().home[key] } }),
   track: { index: 0, nonce: 0 },
-  callCats: () => set({ catCall: ++nonce, zone: 'gatos', egg: { objectId: 'paloma-casa', text: homeCopy.catCall, fx: 'glow', nonce: ++nonce } }),
+  callCats: () => {
+    const call = gameScene(get().readyScene)?.call;
+    if (call) set({ catCall: ++nonce, zone: call.zone, egg: { objectId: call.objectId, text: call.text, fx: 'glow', nonce: ++nonce } });
+  },
   setReady: (readyScene) => set({ readyScene }),
   setHovered: (hovered) => { if (get().hovered !== hovered) set({ hovered }); },
   setHair: (hair) => set({ hair }),

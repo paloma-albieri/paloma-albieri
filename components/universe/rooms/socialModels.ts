@@ -1,3 +1,4 @@
+import { socialRoom } from '@/lib/universe/socialCopy';
 import type { Draw2D } from '../assets/CanvasPlane';
 import type { PartBuilder } from '../assets/PartBuilder';
 import { roomShell } from './shell';
@@ -54,11 +55,13 @@ export function drawCompass(b: PartBuilder) {
       const flat = Math.cos(angle) * 0.47;
       b.ball(i % 3 ? 0.022 : 0.042, { at: [Math.sin(angle) * 0.47, 0.2 - flat * 0.41, 0.09 + flat * 0.91], color: i % 3 ? GOLD : WINE, seg: 8 });
     }
-    for (const [side, color] of [[-1, '#C9364B'], [1, '#6E8E9A']] as const) {
-      b.box([0.13, 0.03, 0.38], { at: [0.03 * side, 0.225 - side * 0.075, 0.1 + side * 0.17], color, rot: [0.42, 0.18, 0], r: 0.01, mat: 'satin' });
-    }
-    b.ball(0.055, { at: [0, 0.2, 0.1], color: BRASS, mat: 'satin' });
   });
+}
+
+/** Agulha solta da bússola, deitada, com o eixo na origem: gira no clique. */
+export function drawNeedle(b: PartBuilder) {
+  for (const [side, color] of [[-1, '#C9364B'], [1, '#6E8E9A']] as const) b.box([0.13, 0.03, 0.38], { at: [0, 0, side * 0.19], color, r: 0.01, mat: 'satin' });
+  b.ball(0.055, { at: [0, -0.02, 0], color: BRASS, mat: 'satin' });
 }
 
 /** Quadro do calendário: cartões coloridos ligados por um caminho. */
@@ -83,8 +86,6 @@ export function drawClapper(b: PartBuilder) {
     b.group([0, 1.26, 0], 0, () => {
       b.box([1, 0.15, 0.09], { at: [0, 0, 0], color: '#FFFDF6', r: 0.02 });
       for (let i = 0; i < 4; i++) b.box([0.13, 0.15, 0.095], { at: [-0.36 + i * 0.25, 0, 0], color: DARK, rot: [0, 0, 0.0] });
-      b.box([1, 0.15, 0.09], { at: [0.03, 0.24, 0], color: '#FFFDF6', rot: [0, 0, 0.24], r: 0.02 });
-      for (let i = 0; i < 4; i++) b.box([0.13, 0.15, 0.095], { at: [-0.34 + i * 0.25, 0.15 + i * 0.061, 0], color: DARK, rot: [0, 0, 0.24] });
     });
     for (let i = 0; i < 3; i++) b.box([0.72 - i * 0.16, 0.05, 0.02], { at: [-0.08 * i, 1.04 - i * 0.17, 0.045], color: ['#FFFDF6', PINK, HONEY][i] });
   });
@@ -101,6 +102,42 @@ export function drawClapper(b: PartBuilder) {
     b.ball(0.03, { at: [0.2, 1.38, 0.17], color: '#FF6B6B', mat: 'glow', seg: 8 });
   });
 }
+
+/** Régua de cima da claquete, com a dobradiça na origem: bate no clique. */
+export function drawClapArm(b: PartBuilder) {
+  b.box([1, 0.15, 0.09], { at: [0.5, 0, 0], color: '#FFFDF6', r: 0.02 });
+  for (let i = 0; i < 4; i++) b.box([0.13, 0.15, 0.095], { at: [0.14 + i * 0.25, 0, 0], color: DARK });
+}
+
+/** Caixa de som de chão, com dois alto-falantes. */
+export function drawSpeaker(b: PartBuilder) {
+  b.box([0.7, 1.3, 0.54], { at: [0, 0.06, 0], color: WINE, r: 0.07, mat: 'satin' });
+  b.box([0.58, 1.16, 0.03], { at: [0, 0.13, 0.27], color: DARK, r: 0.01 });
+  for (const [y, size] of [[0.42, 0.22], [0.98, 0.14]]) {
+    b.cyl(size, size, 0.04, { at: [0, y, 0.28], color: BRASS, rot: [Math.PI / 2, 0, 0], seg: 28, mat: 'satin' });
+    b.cyl(size * 0.82, size * 0.82, 0.05, { at: [0, y, 0.285], color: '#5C2030', rot: [Math.PI / 2, 0, 0], seg: 28 });
+    b.ball(size * 0.34, { at: [0, y - size * 0.34, 0.32], color: BRASS, seg: 14, mat: 'satin' });
+  }
+  for (const x of [-0.24, 0.24]) for (const z of [-0.16, 0.16]) b.cyl(0.05, 0.04, 0.07, { at: [x, 0, z], color: DARK });
+}
+
+/** Janela redonda: moldura e travessas. O céu é um CanvasPlane. */
+export function drawWindowFrame(b: PartBuilder) {
+  b.torus(0.86, 0.07, { at: [0, 0, 0], color: '#FFF7EA' });
+  b.box([0.05, 1.7, 0.05], { at: [0, -0.85, 0.02], color: '#FFF7EA' });
+  b.box([1.7, 0.05, 0.05], { at: [0, -0.025, 0.02], color: '#FFF7EA' });
+}
+
+export const drawDaySky: Draw2D = (ctx, w, h) => {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2); ctx.clip();
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#F1A9B0'); sky.addColorStop(1, '#FFE9CC');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#FFF9EC';
+  for (const [x, y, size] of [[0.3, 0.34, 0.09], [0.4, 0.3, 0.12], [0.51, 0.35, 0.08], [0.66, 0.6, 0.07], [0.75, 0.57, 0.1]]) { ctx.beginPath(); ctx.arc(w * x, h * y, w * size, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+};
 
 /** Suporte do painel de resultados. O gráfico é um CanvasPlane. */
 export function drawChartFrame(b: PartBuilder) {
@@ -173,13 +210,13 @@ export const drawChart: Draw2D = (ctx, w, h, fonts) => {
 
 /** Frase grande na parede: é a primeira coisa que o visitante lê. */
 export const drawManifesto: Draw2D = (ctx, w, h, fonts) => {
+  const [first, second, punchline] = socialRoom.wall;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#7A1226';
   ctx.font = `700 ${h * 0.235}px ${fonts.display}`;
-  ctx.fillText('Postar de qualquer jeito', w / 2, h * 0.17, w * 0.98);
-  ctx.fillText('não é estratégia.', w / 2, h * 0.43, w * 0.98);
+  ctx.fillText(first, w / 2, h * 0.17, w * 0.98);
+  ctx.fillText(second, w / 2, h * 0.43, w * 0.98);
   ctx.fillStyle = '#A8324A';
-  ctx.font = `600 ${h * 0.13}px ${fonts.body}`;
-  ctx.fillText('É perda de clientes', w / 2, h * 0.7, w * 0.98);
-  ctx.fillText('e de dinheiro.', w / 2, h * 0.87, w * 0.98);
+  ctx.font = `600 ${h * 0.19}px ${fonts.body}`;
+  ctx.fillText(punchline, w / 2, h * 0.76, w * 0.98);
 };

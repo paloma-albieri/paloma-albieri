@@ -7,9 +7,8 @@ import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { ArrowLeft, Minus, Plus, RotateCcw } from 'lucide-react';
 import { pages } from '@/lib/universe/content';
 import { byKey, bySlug, hrefFor, UNIVERSE_PATH } from '@/lib/universe/establishments';
-import { gameScene } from '@/lib/universe/gameScenes';
+import { findZone, gameScene } from '@/lib/universe/gameScenes';
 import { homeCopy } from '@/lib/universe/homeCopy';
-import { homeZone } from '@/lib/universe/homeZones';
 import { sceneObjects } from '@/lib/universe/objects';
 import { socialRoom } from '@/lib/universe/socialCopy';
 import type { SceneId } from '@/lib/universe/types';
@@ -131,10 +130,10 @@ function Stage({ scene }: { scene: SceneId }) {
   const city = scene === 'city';
   const hint = { city: 'Comece pela casa da Paloma ou peça ajuda na recepção!', quem: homeCopy.hint, social: socialRoom.hint, sites: 'psst… clica nos objetos da salinha', inzaggi: 'psst… clica nos produtinhos da salinha', pokercat: 'O gato está no ar. Clique no estúdio!', ugc: 'Cada canto é uma área. Clique na sua!', kukki: 'A loja abre em breve. Pode mexer em tudo!' }[scene];
   const objects = sceneObjects[scene];
-  const spot = scene === 'quem' ? homeZone(zone) : null;
+  const spot = findZone(scene, zone);
 
   return (
-    <section ref={host} className={styles.stage} data-scene={scene} data-tone={gameScene(scene) ? scene : undefined} data-ready={ready} data-quality={quality} data-night={scene === 'quem' && home.night}
+    <section ref={host} className={styles.stage} data-scene={scene} data-tone={gameScene(scene) ? scene : undefined} data-ready={ready} data-quality={quality} data-night={gameScene(scene) !== undefined && home.night}
       aria-label={scene === 'city' ? 'Praça do Universo Paloma em 3D' : `${pages[scene].roomSign} em 3D`}>
       <div className={styles.viewport}>
         {supported && !failed && (
@@ -170,7 +169,7 @@ function Stage({ scene }: { scene: SceneId }) {
               <button type="button" onClick={() => camera('reset')} aria-label="Redefinir câmera"><RotateCcw size={18} aria-hidden="true" /></button>
             </div>
 
-            {scene === 'quem' && ready && <HomeControls />}
+            {gameScene(scene) && ready && <HomeControls scene={scene} />}
 
             <div className={styles.objects}>
               {listOpen && (

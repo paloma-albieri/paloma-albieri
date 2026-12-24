@@ -34,7 +34,6 @@ export function SocialContact({ children }: { children?: ReactNode }) {
         <p className={styles.or}>{copy.writeTitle}</p>
         <ul className={styles.links}>
           <li><a href={whatsappHref(message)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          {copy.line && <li><a href={copy.line} target="_blank" rel="noopener noreferrer">LINE</a></li>}
           <li><a href="https://www.instagram.com/paloma.albieri" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li><a href={`mailto:contato@palomaalbieri.com?subject=${encodeURIComponent('Social Media')}&body=${encodeURIComponent(message)}`}>E-mail</a></li>
         </ul>

@@ -44,10 +44,10 @@ O jogo (avisos, placar, moldura dos pop-ups) é o mesmo da casa, trocando ametis
 
 - **Dica no topo:** "Cada objeto responde a uma dúvida de quem quer contratar."
 - **Regra do clique:** o clique mostra o balão; "Saiba mais" abre o pop-up. A lista "O que tem aqui", usada pelo teclado, abre o pop-up direto.
-- **Placar:** "Descobertas no estúdio", de 1 a 10, dentro dos pop-ups.
+- **Placar:** "Descobertas no estúdio", de 1 a 11, dentro dos pop-ups.
 - Uma personagem da equipe anda pela sala. Ela é cenário e não recebe clique.
 
-### Mapa de cliques: os 10 objetos
+### Mapa de cliques: os 11 objetos
 
 | Objeto | Balão | "Saiba mais" |
 | --- | --- | --- |
@@ -59,10 +59,29 @@ O jogo (avisos, placar, moldura dos pop-ups) é o mesmo da casa, trocando ametis
 | Painel de resultados | Curtida é gostosa. Só não paga boleto. | Está funcionando? |
 | Mesa de conversa | Senta aqui. O café já está na mesa. | Os três serviços |
 | Ring light | Luz, câmera, estratégia! | Só balão |
+| Caixa de som | Três falas, cada uma com a sua música | Só balão |
 | Paloma | Boas-vindas; no segundo clique, "Nem todo negócio precisa postar todos os dias." | Só balão |
 | Maron, diretor de conteúdo | Prrrr... pauta aprovada. Agora, soneca. | Só balão |
 
 Todo pop-up termina em **"Pedir orçamento"**, que abre as opções de contato da seção 5.
+
+### Efeitos vivos do estúdio
+
+Os mesmos da casa da Paloma, com o assunto do estúdio.
+
+| Efeito | Gatilho | O que acontece |
+| --- | --- | --- |
+| Entrada | Ao abrir | Os objetos pousam um a um e a câmera desce girando |
+| Cantos do estúdio | Botões embaixo | A câmera vai a Objetivo, Planejamento, Resultados, Gravação ou Conversa e mostra uma frase |
+| Modo noturno | Interruptor | Escurece, a janela mostra lua e estrelas, surgem pontos de luz e as luminárias acendem |
+| Acender as luzes | Interruptor | Diminui tudo que brilha |
+| Trilha sonora | Interruptor ou caixa de som | Toca uma faixa original curta, a caixa pulsa, notas sobem e a Paloma balança |
+| Convocar o diretor | Botão | A Paloma chama e o Maron corre até ela |
+| Bússola | Clique | A agulha dá voltas e para em outra direção |
+| Claquete | Clique | A régua sobe e bate |
+| Ring light | Clique | A luz fica forte |
+
+**Frase na parede:** "Postar e sair correndo não é estratégia. É cardio."
 
 ---
 
@@ -89,7 +108,11 @@ Com as quatro, o convite final mostra **"Estratégia completa. Agora só falta o
 
 ### Efeitos
 
-- Títulos e cartões surgem uma vez ao entrar na tela.
+- O título da abertura sobe palavra a palavra, e as nove partes do trabalho chegam uma a uma.
+- Faixa de palavras em duas linhas, que deslizam em sentidos opostos com a rolagem.
+- Quadro, bússola e cartões de serviço inclinam na direção do mouse, com reflexo dourado (só no computador).
+- Títulos e cartões surgem uma vez ao entrar na tela. Um traço se desenha sob o título dos serviços.
+- Os marcadores dos 90 dias acendem em dourado.
 - A agulha gira sempre pelo caminho mais curto.
 - Botões dourados têm brilho no hover.
 - Com "reduzir movimento" ligado, nada anima e todo o conteúdo aparece.
@@ -104,12 +127,11 @@ Com as quatro, o convite final mostra **"Estratégia completa. Agora só falta o
 | **WhatsApp** | Conversa com a mensagem já escrita |
 | **E-mail** | Mensagem com assunto e texto prontos |
 | **Instagram** | Perfil @paloma.albieri |
-| **LINE** | No formulário já funciona. O botão direto espera o endereço (`contact.line`, em `socialCopy.ts`) |
 | **"Quer que eu te chame?"** | Mini formulário: momento do negócio, nome e canal de resposta |
 
 **Automático**
 - A frase escolhida na bússola entra marcada no formulário e na mensagem do WhatsApp e do e-mail.
-- O texto do botão acompanha o canal: "Me chama no WhatsApp", "Me chama no LINE", "Me responde por e-mail".
+- O texto do botão acompanha o canal: "Me chama no WhatsApp" ou "Me responde por e-mail".
 - Depois do envio, a página oferece a agenda. Se o envio falhar, oferece o WhatsApp com a mensagem pronta.
 
 **Recebimento:** usa o mesmo formulário da triagem oficial (`contact`, na Netlify), identificado por `track = social`. O prazo informado é o do site: até 2 dias úteis. A página de privacidade já descreve este pedido.
@@ -125,8 +147,9 @@ O mesmo bloco aparece no pop-up "Pedir orçamento" quando o assunto é Social Me
 3. **Estudos de caso só com resultado.** Por enquanto, a página mostra como o trabalho é pensado e estruturado.
 4. **Seção "Eu sou a minha maior prova viva" retirada** por soar clichê. A quinta conquista saiu junto.
 5. **Notas em letras pequenas:** "Não prometo vendas..." e "Bom saber".
-6. **Convite refeito:** saiu "me chama no Instagram com a palavra AGENDA"; entraram agenda, WhatsApp, e-mail, LINE e mini formulário.
-7. **Sem promessas:** nada de resultado garantido, vaga limitada ou urgência inventada.
+6. **Convite refeito:** saiu "me chama no Instagram com a palavra AGENDA"; entraram agenda, WhatsApp, e-mail e mini formulário. O LINE saiu por enquanto, a pedido da Paloma.
+7. **O site oficial não é referência para esta página** (Paloma, 24/12/2026). A oferta que vale é a descrita aqui.
+8. **Sem promessas:** nada de resultado garantido, vaga limitada ou urgência inventada.
 
 ---
 
@@ -136,26 +159,29 @@ O mesmo bloco aparece no pop-up "Pedir orçamento" quando o assunto é Social Me
 | --- | --- |
 | `docs/universo-3d/TEXTOS-SOCIAL-MEDIA.md` | Texto oficial, para a Paloma editar |
 | `lib/universe/socialCopy.ts` | Os textos no código |
-| `lib/universe/objects.ts` | Os 10 objetos e suas ações |
+| `lib/universe/objects.ts` | Os 11 objetos e suas ações |
 | `lib/universe/gameScenes.ts` | Salas com linguagem de jogo |
-| `components/universe/rooms/SocialRoom.tsx`, `socialModels.ts` | O estúdio e os modelos provisórios |
+| `components/universe/rooms/SocialRoom.tsx`, `socialModels.ts`, `socialProps.tsx` | O estúdio e os modelos provisórios |
 | `components/universe/ui/SocialPage.tsx` | A página |
 | `components/universe/ui/SocialPlay.tsx` | Bússola e cartões |
 | `components/universe/ui/SocialContact.tsx` | Convite, canais e formulário |
 | `components/universe/ui/social.module.css`, `socialContact.module.css` | Estilos |
-| `components/universe/ui/QuemGame.tsx`, `QuemEffects.tsx` | Jogo e efeitos, divididos com "Quem é a Paloma" |
+| `components/universe/rooms/homeLife.tsx`, `ui/HomeControls.tsx` | Efeitos vivos e interruptores, divididos com a casa |
+| `components/universe/ui/QuemGame.tsx`, `QuemEffects.tsx`, `Editorial.tsx` | Jogo e efeitos, divididos com "Quem é a Paloma" |
 
 ---
 
 ## 8. Testes automáticos
 
 - **Estúdio:** entrar pela praça, balão antes do pop-up nos seis temas, mesa com os três serviços, placar e pedido de orçamento.
+- **Efeitos:** cantos, noite, música e a corrida do Maron.
+- **Recepção:** Social Media aparece entre os endereços.
 - **Página:** bússola, serviços, quatro conquistas, sem preços e link da agenda.
 - **Contato:** a bússola preenche o pedido; falha no envio leva ao WhatsApp; o envio usa só campos registrados. O teste simula o servidor e não envia nada.
 - **Contato sem JavaScript:** os canais funcionam e nenhum dado vai para o endereço da página.
 - **Textos:** cada linha do arquivo oficial existe no site.
 
-Última rodada: 50 testes de navegador e lógica, 29 de textos e 5 de medição, todos aprovados.
+Última rodada: 52 testes de navegador e lógica, 29 de textos e 5 de medição, todos aprovados.
 
 ---
 
@@ -182,13 +208,13 @@ O mesmo bloco aparece no pop-up "Pedir orçamento" quando o assunto é Social Me
 - **Placar do jogo:** em rolagem rápida, podia ficar escondido por engano. Valia também para "Quem é a Paloma".
 - **Dicas do TikTok e do LinkedIn** no `TEXTOS-CASA.md`, que ainda diziam "Em breve".
 
-### Decisões que faltam (Paloma)
+### Resolvido depois da auditoria (24/12/2026)
 
-1. **O site oficial contradiz esta página.** A home, na parte do que "NÃO fazemos", diz: "Não fazemos gestão diária de feed/stories, agendamento rotineiro de posts ou criação de conteúdo contínuo sem infraestrutura estratégica." Aqui, a Gestão inclui produção, programação e publicação. É preciso ajustar o texto oficial antes do lançamento.
-2. **A recepção não indica Social Media.** Ela esperava a definição da oferta, que já aconteceu.
-3. **Etapas de 90 dias:** "Dias 1 a 15" e "Dias 15 a 30" repetem o dia 15. Sugestão: "Dias 16 a 30".
-4. **Frase na parede do estúdio:** "Postar de qualquer jeito não é estratégia. É perda de clientes e de dinheiro." veio do protótipo e não passou pela revisão de textos.
-5. **LINE:** falta o endereço para o botão direto.
+- **Recepção:** Social Media entrou na lista de endereços.
+- **Etapas:** a segunda passou a ser "Dias 16 a 30".
+- **Parede do estúdio:** frase nova, bem-humorada.
+- **LINE:** retirado do convite e do formulário.
+- **Site oficial:** a Paloma decidiu não levá-lo em consideração.
 
 ### Pendências técnicas
 
@@ -229,4 +255,4 @@ O mesmo bloco aparece no pop-up "Pedir orçamento" quando o assunto é Social Me
 3. **Contato sem obstáculo:** agenda, mensagem pronta e formulário curto. O bloco `SocialContact` pode ser adaptado.
 4. **Evitar frases de efeito gastas** e provas sem resultado.
 5. **Letras pequenas para condições,** grandes para o que decide a compra.
-6. **Conferir a oferta no site oficial** antes de publicar, para um lugar não desmentir o outro.
+6. **Reaproveitar os efeitos.** Cantos, interruptores e chamado dos gatos agora são configurados por sala, em `gameScenes.ts`.

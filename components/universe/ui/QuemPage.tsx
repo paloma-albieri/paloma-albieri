@@ -1,9 +1,8 @@
-import { Fragment } from 'react';
-import type React from 'react';
 import Link from 'next/link';
 import { AtSign, Mail, MessageCircle } from 'lucide-react';
 import { UNIVERSE_PATH } from '@/lib/universe/establishments';
 import { quemEditorial as copy, type EditorialItem } from '@/lib/universe/quemEditorial';
+import { reveal, Sheen, WordBand, Words } from './Editorial';
 import { MotionPhoto } from './MotionPhoto';
 import { Photo } from './Photo';
 import { QuemEffects } from './QuemEffects';
@@ -16,14 +15,6 @@ import styles from './quem.module.css';
 
 const icons = { whatsapp: MessageCircle, instagram: AtSign, email: Mail };
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-
-/** Marca um bloco para aparecer ao entrar na tela (QuemEffects); `i` escalona os vizinhos. */
-const reveal = (i = 0, kind: 'up' | 'left' | 'flip' | 'zoom' = 'up') => ({ 'data-reveal': kind, style: { '--i': i } as React.CSSProperties });
-
-/** Título da abertura com cada palavra numa caixinha, para subirem uma a uma. */
-function Words({ text }: { text: string }) {
-  return <>{text.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className={styles.word} style={{ '--i': i } as React.CSSProperties}><span>{word}</span></span></Fragment>)}</>;
-}
 
 /**
  * Página escrita "Quem é a Paloma?": apresentação pessoal, não portfólio.
@@ -57,13 +48,7 @@ export function QuemPage() {
         </div>
       </header>
 
-      <div className={styles.band} aria-hidden="true">
-        {[0, 1].map((row) => (
-          <p key={row} className={styles.bandRow} data-drift={row === 0 ? 1 : -1}>
-            {[...band, ...band, ...band].map((words, i) => <span key={i}>{words}</span>)}
-          </p>
-        ))}
-      </div>
+      <WordBand words={band} />
 
       <section id={story.id} className={styles.story} aria-labelledby={`${story.id}-titulo`}>
         <div className={styles.storyHead} {...reveal()}>
@@ -177,6 +162,3 @@ export function QuemPage() {
     </article>
   );
 }
-
-/** Reflexo de luz que segue o mouse nas peças com profundidade (data-tilt). */
-const Sheen = () => <span className={styles.sheen} aria-hidden="true" />;

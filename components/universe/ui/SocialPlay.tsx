@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { socialPage } from '@/lib/universe/socialCopy';
 import { useUniverse } from '../state/store';
+import { reveal, Sheen } from './Editorial';
 import { useQuemGame } from './QuemGame';
 import base from './quem.module.css';
 import styles from './social.module.css';
@@ -26,6 +27,7 @@ export function FocusCompass() {
   };
   return (
     <div className={styles.focusGrid}>
+      <div {...reveal(0, 'zoom')}><div className={styles.compassFrame} data-tilt>
       <svg className={styles.compass} viewBox="0 0 400 400" aria-hidden="true">
         <circle cx="200" cy="200" r="192" className={styles.rim} />
         <circle cx="200" cy="200" r="176" className={styles.face} />
@@ -41,6 +43,8 @@ export function FocusCompass() {
         </g>
         <circle cx="200" cy="200" r="11" className={styles.pin} />
       </svg>
+      <Sheen />
+      </div></div>
       <ul className={styles.options}>
         {focus.options.map((option, i) => (
           <li key={option.title}>
@@ -68,7 +72,7 @@ export function ServiceCards() {
   return (
     <ul className={styles.cards}>
       {services.items.map((item, i) => (
-        <li key={item.title} data-reveal="up" style={{ '--i': i } as CSSProperties}>
+        <li key={item.title} {...reveal(i)}><div className={styles.service} data-tilt>
           <h3>{item.title}</h3>
           <p className={styles.kind}>{item.kind}</p>
           <p><strong>{labels.who}:</strong> {item.who}</p>
@@ -77,7 +81,8 @@ export function ServiceCards() {
             <p>{item.gets.charAt(0).toUpperCase() + item.gets.slice(1)}</p>
             <p><strong>{labels.runs}:</strong> {item.runs}</p>
           </details>
-        </li>
+          <Sheen />
+        </div></li>
       ))}
     </ul>
   );
